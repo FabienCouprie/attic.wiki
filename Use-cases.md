@@ -72,4 +72,13 @@ Just try the
 
 <img width="917" height="708" alt="image" src="https://github.com/user-attachments/assets/ac4ebb9e-4aae-4aac-8b24-b49ccba6b318" />
 
+# Use case 7
+
+**I want to separate voice from instruments on my track.
+
+Use the AI separator component
+
+<img width="271" height="341" alt="image" src="https://github.com/user-attachments/assets/1cb59ad8-f929-4c92-8d01-5545ef7caabb" />
+
+
 
