@@ -46,6 +46,9 @@ Building random AI generator scripts
 
 <img width="905" height="763" alt="image" src="https://github.com/user-attachments/assets/bf4fc423-7968-46cd-a35d-e818b8839c20" />
 
+# I want to project my songs on a city map
+
+<img width="1068" height="813" alt="image" src="https://github.com/user-attachments/assets/dc2e32f7-0401-46f2-86cc-8dfea10c26fd" />
 
 
 
