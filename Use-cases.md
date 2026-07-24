@@ -48,6 +48,11 @@ Building random AI generator scripts
 
 # I want to project my songs on a city map
 
+Let's try the sound map component
+
+<img width="220" height="136" alt="image" src="https://github.com/user-attachments/assets/50b41151-5fdf-4b08-8d6e-aa9fa507c697" />
+
+
 <img width="1068" height="813" alt="image" src="https://github.com/user-attachments/assets/dc2e32f7-0401-46f2-86cc-8dfea10c26fd" />
 
 
