@@ -72,7 +72,7 @@ Just try the
 
 <img width="917" height="708" alt="image" src="https://github.com/user-attachments/assets/ac4ebb9e-4aae-4aac-8b24-b49ccba6b318" />
 
-# Use case 7
+# Use case 8
 
 **I want to separate voice from instruments on my track.
 
