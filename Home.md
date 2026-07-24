@@ -17,10 +17,9 @@ At the top of the component, you have 4 icons:
 * A red cross icon that allows you to remove the component from the palette.
 
 # User interface
-<img width="2544" height="1291" alt="userinterface" src="https://github.com/user-attachments/assets/b8faabc7-15ff-49e1-a2f9-7594e76e962c" />
-
 
 Explore the top menu: these are the generic functions:
+<img width="685" height="39" alt="image" src="https://github.com/user-attachments/assets/e2b122f8-5f8f-4b1f-b1c1-27dca40098ba" />
 
 * Save current work
 * Import workflow (a bunch of components linked together)
@@ -32,4 +31,20 @@ Explore the top menu: these are the generic functions:
 * Convert interface to French or English
 * Sound bank websites
 
+On the left pannel you have the catalog menu with all the components :
+
+* inputs (mp3,midi,text)
+* processing (reverb, change pitch,etc)
+* vizualisation (spectrogram, waveform viewer,...)
+* outputs (soundtracks, text, image, midi)
+* collections (mass conversion mp3 <-> wave)
+* meta-components (components made by the user blending native components)
+* others (experimental, work in progress)
+
+<img width="264" height="739" alt="image" src="https://github.com/user-attachments/assets/c60a8586-5dee-43ab-869d-0a3d02037d56" />
+
+
+On the right pannel, the inspector, you can find there the parameters of a component
+
+<img width="279" height="553" alt="image" src="https://github.com/user-attachments/assets/fb4cd1dc-daaf-4eff-bf34-ce2fdfeba612" />
 
