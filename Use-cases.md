@@ -1,0 +1,44 @@
+# Use case 1
+
+I work on Suno. I want to make a new track in the same mood as an older track of mine.
+
+Just add an entry component, audio input, then add an audio inverter component as output use the Wav -> MP3 component. Upload your file on Suno, choose the same prompt and same model as the original. The audio inverter will simply play your audio track in reverse. In this way, you keep the key, tempo, and chords.
+
+<img width="769" height="266" alt="image" src="https://github.com/user-attachments/assets/a3f24f58-4dd5-4cd8-9db5-f7ced59e2735" />
+
+# Use case 2
+
+I want to create a melody played with waterdrop sounds
+
+There are a lot of solutions here. What you have to do is to isolate a sound with a unique waterdop sound in mp3 or wav format. There is one under the installation directory of the attic software : \Attic\resources\music collection\waterdop.mp3
+
+Then we will use a « Melody sequencer » component  then chain it with a « Midi sampler », then we apply a « convolutional reverb » effect.
+
+<img width="1043" height="422" alt="image" src="https://github.com/user-attachments/assets/4a1366a5-b96b-4801-8e26-d6f6fcd732cb" />
+
+# Use case 3 
+
+My workflow is too big there are components everywhere !
+
+
+Just click on components maintaining the Control key of your keyboard. Their borders will change their color.
+
+<img width="1011" height="382" alt="image" src="https://github.com/user-attachments/assets/a3ae16bd-da6b-4a9f-b553-6c61ea7db8b6" />
+
+Then click on group :
+<img width="892" height="304" alt="image" src="https://github.com/user-attachments/assets/bb0c90cc-0d28-4159-97f6-30935f910b65" />
+
+Don't forget to rename your new meta component.
+
+<img width="833" height="524" alt="image" src="https://github.com/user-attachments/assets/7fd82870-6bd0-48d5-aeb1-18300fab9f93" />
+
+**You will find it in the Meta-components catalog menu. It's now reusable.**
+
+
+
+
+
+
+
+
+
