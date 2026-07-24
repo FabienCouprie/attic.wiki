@@ -11,3 +11,13 @@ In order to select zones you select with your mouse when you defined that way a 
 This node is useful when you want to :
 * cut zones
 * add external sounds at a particular moment of the track
+
+## Examples
+<img width="1623" height="852" alt="zonemask" src="https://github.com/user-attachments/assets/72ea50af-e94f-4fa5-886a-115d98db8054" />
+
+A zone has been selected, the component zone mask cut the zone. You can see that in the second graphic.
+The zone mask component has a option, it's removing the selected zones or it can keep them only.
+
+
+
+
