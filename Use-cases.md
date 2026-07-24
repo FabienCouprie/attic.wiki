@@ -1,6 +1,6 @@
 # Use case 1
 
-** I work on Suno. I want to make a new track in the same mood as an older track of mine.
+**I work on Suno. I want to make a new track in the same mood as an older track of mine.
 
 Just add an entry component, audio input, then add an audio inverter component as output use the Wav -> MP3 component. Upload your file on Suno, choose the same prompt and same model as the original. The audio inverter will simply play your audio track in reverse. In this way, you keep the key, tempo, and chords.
 
