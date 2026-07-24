@@ -56,6 +56,11 @@ Let's try the sound map component
 <img width="1068" height="813" alt="image" src="https://github.com/user-attachments/assets/dc2e32f7-0401-46f2-86cc-8dfea10c26fd" />
 
 
+Use case 6 
+
+I want to change my voice into a robot one.
+
+<img width="747" height="313" alt="image" src="https://github.com/user-attachments/assets/ad9f57ad-4fb5-4624-80bb-5fcdc224aa6b" />
 
 
 
