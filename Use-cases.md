@@ -8,7 +8,8 @@ Just add an entry component, audio input, then add an audio inverter component a
 
 Or, you can use the "random slice" component.
 
-<img width="425" height="329" alt="image" src="https://github.com/user-attachments/assets/ad2815d5-b5a7-46ae-b1da-c8265a2986f1" />
+<img width="298" height="231" alt="image" src="https://github.com/user-attachments/assets/46130ede-53be-4360-8072-d0f5fd929e4b" />
+
 
 
 # Use case 2
