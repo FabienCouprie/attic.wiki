@@ -13,7 +13,7 @@ Or, you can use the "random slice" component.
 
 # Use case 2
 
-**I want to create a melody played with waterdrop sounds
+**I want to create a melody played with waterdrop sounds**
 
 There are a lot of solutions here. What you have to do is to isolate a sound with a unique waterdop sound in mp3 or wav format. There is one under the installation directory of the attic software : \Attic\resources\music collection\waterdop.mp3
 
