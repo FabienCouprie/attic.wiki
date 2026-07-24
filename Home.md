@@ -18,7 +18,8 @@ Some sounds produced :
 Each component has a specific function, for example, the Music Explorer allows you to add all MP3 files contained in a user-selected directory to a list.
 
 
-<img width="520" height="475" alt="component" src="https://github.com/user-attachments/assets/506207d0-123e-49ec-890d-88cd8ea3f731" />
+<img width="325" height="78" alt="image" src="https://github.com/user-attachments/assets/847e554e-5a41-4f6e-9498-d4213197dfd3" />
+
 
 At the top of the component, you have 4 icons:
 <img width="325" height="78" alt="image" src="https://github.com/user-attachments/assets/79fb0a92-7851-4e14-ae53-cec6fe923970" />
