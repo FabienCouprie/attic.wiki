@@ -37,7 +37,7 @@ Don't forget to rename your new meta component.
 
 # Use case 4
 
-Building random Suno scripts
+Building random AI generator scripts
 
 <img width="905" height="763" alt="image" src="https://github.com/user-attachments/assets/bf4fc423-7968-46cd-a35d-e818b8839c20" />
 
