@@ -21,6 +21,8 @@ Each component has a specific function, for example, the Music Explorer allows y
 <img width="520" height="475" alt="component" src="https://github.com/user-attachments/assets/506207d0-123e-49ec-890d-88cd8ea3f731" />
 
 At the top of the component, you have 4 icons:
+<img width="325" height="78" alt="image" src="https://github.com/user-attachments/assets/79fb0a92-7851-4e14-ae53-cec6fe923970" />
+
 * A green arrow (Run) that activates the function and sends the result to an output port (the green dot at the bottom-right).
 * A reset button that returns the component to its starting point.
 * A question mark icon that allows you to view the component’s documentation, which is also accessible in the inspector on the right side.
