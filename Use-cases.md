@@ -74,7 +74,7 @@ Just try the
 
 # Use case 8
 
-**I want to separate voice from instruments on my track.
+**I want to separate voice from instruments on my track.**
 
 Use the AI separator component
 
