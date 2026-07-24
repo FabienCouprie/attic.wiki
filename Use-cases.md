@@ -6,6 +6,11 @@ Just add an entry component, audio input, then add an audio inverter component a
 
 <img width="769" height="266" alt="image" src="https://github.com/user-attachments/assets/a3f24f58-4dd5-4cd8-9db5-f7ced59e2735" />
 
+Or, you can use the "random slice" component.
+
+<img width="425" height="329" alt="image" src="https://github.com/user-attachments/assets/ad2815d5-b5a7-46ae-b1da-c8265a2986f1" />
+
+
 # Use case 2
 
 I want to create a melody played with waterdrop sounds
