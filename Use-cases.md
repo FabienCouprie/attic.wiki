@@ -1,6 +1,6 @@
 # Use case 1
 
-I work on Suno. I want to make a new track in the same mood as an older track of mine.
+** I work on Suno. I want to make a new track in the same mood as an older track of mine.
 
 Just add an entry component, audio input, then add an audio inverter component as output use the Wav -> MP3 component. Upload your file on Suno, choose the same prompt and same model as the original. The audio inverter will simply play your audio track in reverse. In this way, you keep the key, tempo, and chords.
 
@@ -13,7 +13,7 @@ Or, you can use the "random slice" component.
 
 # Use case 2
 
-I want to create a melody played with waterdrop sounds
+** I want to create a melody played with waterdrop sounds
 
 There are a lot of solutions here. What you have to do is to isolate a sound with a unique waterdop sound in mp3 or wav format. There is one under the installation directory of the attic software : \Attic\resources\music collection\waterdop.mp3
 
@@ -23,7 +23,7 @@ Then we will use a « Melody sequencer » component  then chain it with a «�
 
 # Use case 3 
 
-My workflow is too big there are components everywhere !
+**My workflow is too big there are components everywhere !**
 
 
 Just click on components maintaining the Control key of your keyboard. Their borders will change their color.
@@ -42,7 +42,7 @@ Don't forget to rename your new meta component.
 
 # Use case 4
 
-Building random AI generator scripts
+**Building random AI generator scripts**
 
 <img width="905" height="763" alt="image" src="https://github.com/user-attachments/assets/bf4fc423-7968-46cd-a35d-e818b8839c20" />
 
@@ -60,7 +60,7 @@ Let's try the sound map component
 
 # Use case 6 
 
-I want to change my voice into a robot one.
+**I want to change my voice into a robot one.**
 
 <img width="747" height="313" alt="image" src="https://github.com/user-attachments/assets/ad9f57ad-4fb5-4624-80bb-5fcdc224aa6b" />
 
