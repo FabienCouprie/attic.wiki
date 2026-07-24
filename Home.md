@@ -5,9 +5,9 @@ This software is a sound processing studio designed for non-professionals. It is
 Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy 2G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some are heavy, so just be patient. It's only the first time. It is particularly the case with the Whisper multilingual speech to text (hours needed). You can use the software without them at all. It is only 5 components among 170.
 
 Some sounds produced : 
-[airplane.mp3](https://github.com/user-attachments/files/30341049/airplane.mp3)
-[waterdrop.mp3](https://github.com/user-attachments/files/30341055/sortie.mp3)
-[example.mp3](https://github.com/user-attachments/files/30341067/example.mp3)
+1. [airplane.mp3](https://github.com/user-attachments/files/30341049/airplane.mp3)
+1. [waterdrop.mp3](https://github.com/user-attachments/files/30341055/sortie.mp3)
+1. [example.mp3](https://github.com/user-attachments/files/30341067/example.mp3)
 
 
 # What is a component ?
