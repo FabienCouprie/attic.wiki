@@ -41,7 +41,7 @@ This component collects as many inputs as desired and positions different tracks
 
 If you want a track to begin at a certain point just add silence before with the component « add silence ».
 
-<img width="801" height="386" alt="image" src="https://github.com/user-attachments/assets/8c10a5b9-91e2-4058-8e46-0198349a8f60" />
+<img width="632" height="302" alt="image" src="https://github.com/user-attachments/assets/1666e2d8-38a1-4733-b2eb-50cfdc79115c" />
 
 
 An other solution is to calibrate one track on the length of the other with the « **Track aligner** » component.
