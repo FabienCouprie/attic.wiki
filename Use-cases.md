@@ -46,7 +46,9 @@ Building random AI generator scripts
 
 <img width="905" height="763" alt="image" src="https://github.com/user-attachments/assets/bf4fc423-7968-46cd-a35d-e818b8839c20" />
 
-# I want to project my songs on a city map
+# Use case 5
+
+I want to project my songs on a city map
 
 Let's try the sound map component
 
@@ -62,6 +64,11 @@ I want to change my voice into a robot one.
 
 <img width="747" height="313" alt="image" src="https://github.com/user-attachments/assets/ad9f57ad-4fb5-4624-80bb-5fcdc224aa6b" />
 
+# Use case 7
+I want to make a web gallery with all my songs
+Just try the 
+<img width="232" height="115" alt="image" src="https://github.com/user-attachments/assets/2128cde4-06d9-4d23-9b68-6027b0534537" />
 
+<img width="917" height="708" alt="image" src="https://github.com/user-attachments/assets/ac4ebb9e-4aae-4aac-8b24-b49ccba6b318" />
 
 
