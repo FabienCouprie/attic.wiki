@@ -89,6 +89,7 @@ Just try the
 
 I want my voice sounds like a trumpet
 
-<img width="1091" height="539" alt="image" src="https://github.com/user-attachments/assets/df9e2209-2f7c-4209-9684-257770f50db3" />
+<img width="782" height="357" alt="image" src="https://github.com/user-attachments/assets/b1c9c4ba-ac5f-4146-8d69-cda965b84a5c" />
+
 
 
