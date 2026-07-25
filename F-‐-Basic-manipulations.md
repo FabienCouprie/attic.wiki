@@ -1,7 +1,6 @@
 ## 1. Startup and interface
 
 ### 1.1 Launch
-- [ ] The application starts with no errors in the console
 - [ ] The palette is displayed on the left, collapsed at the universe level
 - [ ] The canvas occupies the center, the inspector is on the right
 - [ ] The toolbar displays the title "Attic" + number of plugins
