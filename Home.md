@@ -1,8 +1,8 @@
 Welcome to the attic wiki!
 
-This software is a sound processing studio designed for non-professionals. It is based on the principle of visual programming, meaning no code is required—users arrange function components on a palette directly by drag and drop. It is intended to blend sound functions that are dispersed among different open source tools and make them communicate. We have now more than 170 different components included in the software.
+This software is a sound processing studio designed for non-professionals. It is based on the principle of visual programming, meaning no code is required—users arrange function components on a palette directly by drag and drop. It is intended to blend sound functions that are dispersed among different open source tools and make them communicate. We have now more than 180 different components included in the software.
 
-Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy around 1G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some are heavy, so just be patient. It's only the first time. It is particularly the case with the Whisper multilingual speech to text (hours needed). You can use the software without them at all. It is only 5 components among 170.
+Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy around 1G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some are heavy, so just be patient. It's only the first time. It is particularly the case with the Whisper multilingual speech to text (hours needed). You can use the software without them at all. It is only 5 components among 180.
 
 setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v1.2.6/Attic-Setup-1.2.6.exe)
 
