@@ -1,18 +1,26 @@
 # Use case 1
 
-**I work on Suno. I want to make a new track in the same mood as an older track of mine.**
+When using a soundfont, I hear some clicking sounds.
 
-Just add an entry component, audio input, then add an audio inverter component as output use the Wav -> MP3 component. Upload your file on Suno, choose the same prompt and same model as the original. The audio inverter will simply play your audio track in reverse. In this way, you keep the key, tempo, and chords.
+Use the filter response component with the default parameters, if it doesn't work adjust the parameters
 
-<img width="769" height="266" alt="image" src="https://github.com/user-attachments/assets/a3f24f58-4dd5-4cd8-9db5-f7ced59e2735" />
-
-Or, you can use the "random slice" component.
-
-<img width="298" height="231" alt="image" src="https://github.com/user-attachments/assets/46130ede-53be-4360-8072-d0f5fd929e4b" />
-
-
+<img width="1104" height="387" alt="image" src="https://github.com/user-attachments/assets/9b854a39-90cd-4128-8b44-efe7ebbb38f4" />
 
 # Use case 2
+
+**I want to separate voice from instruments on my track.**
+
+Use the AI separator component
+
+<img width="271" height="341" alt="image" src="https://github.com/user-attachments/assets/1cb59ad8-f929-4c92-8d01-5545ef7caabb" />
+
+# Use case 3
+
+**I want to change my voice into a robot one.**
+
+<img width="747" height="313" alt="image" src="https://github.com/user-attachments/assets/ad9f57ad-4fb5-4624-80bb-5fcdc224aa6b" />
+
+# Use case 4
 
 **I want to create a melody played with waterdrop sounds**
 
@@ -22,7 +30,7 @@ Then we will use a « Melody sequencer » component  then chain it with a «�
 
 <img width="1043" height="422" alt="image" src="https://github.com/user-attachments/assets/4a1366a5-b96b-4801-8e26-d6f6fcd732cb" />
 
-# Use case 3 
+# Use case 5
 
 **My workflow is too big there are components everywhere !**
 
@@ -40,14 +48,25 @@ Don't forget to rename your new meta component.
 
 **You will find it in the Meta-components catalog menu. It's now reusable.**
 
+# Use case 6
 
-# Use case 4
+**I work on Suno. I want to make a new track in the same mood as an older track of mine.**
+
+Just add an entry component, audio input, then add an audio inverter component as output use the Wav -> MP3 component. Upload your file on Suno, choose the same prompt and same model as the original. The audio inverter will simply play your audio track in reverse. In this way, you keep the key, tempo, and chords.
+
+<img width="769" height="266" alt="image" src="https://github.com/user-attachments/assets/a3f24f58-4dd5-4cd8-9db5-f7ced59e2735" />
+
+Or, you can use the "random slice" component.
+
+<img width="298" height="231" alt="image" src="https://github.com/user-attachments/assets/46130ede-53be-4360-8072-d0f5fd929e4b" />
+
+# Use case 7
 
 **Building random AI generator scripts**
 
 <img width="905" height="763" alt="image" src="https://github.com/user-attachments/assets/bf4fc423-7968-46cd-a35d-e818b8839c20" />
 
-# Use case 5
+# Use case 8
 
 I want to project my songs on a city map
 
@@ -58,34 +77,13 @@ Let's try the sound map component
 
 <img width="1068" height="813" alt="image" src="https://github.com/user-attachments/assets/dc2e32f7-0401-46f2-86cc-8dfea10c26fd" />
 
-
-# Use case 6 
-
-**I want to change my voice into a robot one.**
-
-<img width="747" height="313" alt="image" src="https://github.com/user-attachments/assets/ad9f57ad-4fb5-4624-80bb-5fcdc224aa6b" />
-
-# Use case 7
+# Use case 9
 I want to make a web gallery with all my songs
 Just try the 
 <img width="232" height="115" alt="image" src="https://github.com/user-attachments/assets/2128cde4-06d9-4d23-9b68-6027b0534537" />
 
 <img width="917" height="708" alt="image" src="https://github.com/user-attachments/assets/ac4ebb9e-4aae-4aac-8b24-b49ccba6b318" />
 
-# Use case 8
 
-**I want to separate voice from instruments on my track.**
-
-Use the AI separator component
-
-<img width="271" height="341" alt="image" src="https://github.com/user-attachments/assets/1cb59ad8-f929-4c92-8d01-5545ef7caabb" />
-
-# Use case 9
-
-When using a soundfont, I hear some clicking sounds.
-
-Use the filter response component with the default parameters, if it doesn't work adjust the parameters
-
-<img width="1104" height="387" alt="image" src="https://github.com/user-attachments/assets/9b854a39-90cd-4128-8b44-efe7ebbb38f4" />
 
 
