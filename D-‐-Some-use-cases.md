@@ -85,5 +85,10 @@ Just try the
 <img width="917" height="708" alt="image" src="https://github.com/user-attachments/assets/ac4ebb9e-4aae-4aac-8b24-b49ccba6b318" />
 
 
+# Use case 10
+
+I want my voice sounds like a trumpet
+
+<img width="1091" height="539" alt="image" src="https://github.com/user-attachments/assets/df9e2209-2f7c-4209-9684-257770f50db3" />
 
 
