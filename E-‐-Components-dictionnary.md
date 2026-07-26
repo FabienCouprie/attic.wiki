@@ -1,68 +1,8 @@
 # Component Dictionary (English)
 
-This document lists all **180** components available in the Attic catalog, grouped by category and subcategory. Names, descriptions and parameter documentation are in English only.
+This document lists all **194** components available in the Attic catalog, grouped by category and subcategory. Names, descriptions and parameter documentation are in English only.
 
-## Collections
-
-### Conversion
-
-- **MIDI→MP3 conversion** `collection-midi-vers-mp3`
-  - Summary: Converts a folder of MIDI files to MP3.
-  - Documentation: Batch-processes a folder: synthesizes all MIDI files and exports them as MP3 in the output folder (Electron).
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Input folder (folder) default "" — Folder containing the files to process.
-    - Output folder (folder) default "" — Folder where the converted files are written.
-    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
-    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
-    - Quality (number) default 192 kbps [64..320] — MP3 encoding bitrate, in kbps (higher = better quality, larger file).
-
-- **MP3→WAV conversion** `collection-mp3-vers-wav`
-  - Summary: Converts a folder of MP3 files to WAV.
-  - Documentation: Batch-processes a folder: converts all MP3 files to WAV in the output folder (Electron).
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Input folder (folder) default "" — Folder containing the files to process.
-    - Output folder (folder) default "" — Folder where the converted files are written.
-
-- **WAV→MP3 conversion** `collection-vers-mp3`
-  - Summary: Converts a folder of audio files to MP3.
-  - Documentation: Batch-processes a folder: converts all audio files (WAV, OGG…) to MP3 in the output folder (Electron).
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Input folder (folder) default "" — Folder containing the files to process.
-    - Output folder (folder) default "" — Folder where the converted files are written.
-    - Quality (number) default 192 kbps [64..320] — MP3 encoding bitrate, in kbps (higher = better quality, larger file).
-
-### Export
-
-- **Exhibition Gallery** `galerie-exposition`
-  - Summary: Generates a visual HTML gallery with procedural cover art from a directory of MP3 files.
-  - Documentation: Generates a visual HTML gallery with cover art from a directory of MP3 files. Each track cover is extracted from the MP3's ID3 tag if available, otherwise procedurally generated (SVG). Requires Electron.
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Title (text) default "My gallery" — Title displayed at the top of the gallery.
-    - MP3 directory (folder) default "" — Path to the directory containing MP3 files (.mp3 only).
-    - Output directory (folder) default "" — Directory where to generate the gallery (index.html + copied MP3s).
-    - Visual seed (number) default 0 [0..99999] step 1 — Seed for procedural cover art (0 = random). Same seed = same covers.
-
-- **Sound Map** `carte-sonore`
-  - Summary: Loads an audio folder and generates an interactive HTML map of a fictional city, openable in a browser.
-  - Documentation: Loads a folder of audio files and generates a fictional city map on each run. Colored points are placed on the map: click a point to hear the associated sound. Parameters: Path (folder), Seed (reproducibility of the city), Points (maximum number of sounds shown). Requires Electron.
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Path (folder) default "music collection" — Source audio folder.
-    - Output folder (folder) default "" — Folder where index.html and the sounds will be generated.
-    - Title (text) default "Sound Map" — Title of the HTML page.
-    - Seed (slider) default 0 [0..9999] step 1 — City seed (0 = new city each run).
-    - Points (slider) default 20 [1..200] step 1 — Maximum number of sound points on the map.
-
-## Inputs
+## Entrées
 
 ### Audio
 
@@ -72,7 +12,7 @@ This document lists all **180** components available in the Attic catalog, group
   - Inputs: none
   - Outputs: Audio (audio / stereo)
   - Parameters:
-    - Path (text) default ""
+    - Path (text) default "" — Path of the audio file loaded from the inspector.
 
 - **MIDI Player** `lecteur-midi`
   - Summary: Loads a MIDI file from the inspector, synthesizes it and passes the MIDI along.
@@ -80,7 +20,7 @@ This document lists all **180** components available in the Attic catalog, group
   - Inputs: none
   - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
-    - Path (text) default ""
+    - Path (text) default "" — Path of the MIDI file loaded from the inspector.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
 
@@ -97,14 +37,18 @@ This document lists all **180** components available in the Attic catalog, group
   - Documentation: Records from the microphone or line input. Pick the device, start then stop recording: the captured sound becomes the block's audio source.
   - Inputs: none
   - Outputs: Audio (audio / stereo)
+  - Parameters:
+    none
 
 - **System Audio Capture** `capture-systeme-audio`
   - Summary: Captures system audio (other app, browser, etc.).
   - Documentation: Captures system audio (what comes out of the speakers). On start, Windows opens a screen share dialog: select the screen or window, and make sure « Share audio » is checked. Audio from any application (browser, player, game) is then captured. Click Stop to finish.
   - Inputs: none
   - Outputs: Audio (audio / stereo)
+  - Parameters:
+    none
 
-### Generation
+### Génération
 
 - **Cantor Rhythm** `rythme-cantor`
   - Summary: Generates a self-similar rhythmic groove by recursively removing beats from a grid.
@@ -121,13 +65,38 @@ This document lists all **180** components available in the Attic catalog, group
     - Swing (number) default 0 % [0..100] — Offset of odd beats for a swing/shuffle feel.
     - Volume (number) default 80 % [0..100] — Output volume of the groove.
 
+- **Cellular automaton** `automate-cellulaire`
+  - Summary: Generates a musical sequence from a 1D or 2D cellular automaton.
+  - Documentation: Generates a musical sequence from a 1D cellular automaton (Wolfram rules 30, 90, 110, 126, 150). Each cell generation becomes a time step. Active cells are mapped to a chosen scale and key to form chords (Polyphony mode) or a melody (Melody mode). Audio + MIDI output. Rules 90 and 150 produce fractal structures; rules 30 and 110 yield more chaotic patterns.
+  - Inputs: none
+  - Outputs: Audio (audio / stereo), MIDI (midi)
+  - Parameters:
+    - Topology (choice) default "1D" options: 1D / 2D Conway / 2D Highlife — 1D: elementary rules 0-255. 2D Conway/Highlife: Game of Life and variants.
+    - Rule (choice) default "90" options: Custom / 18 / 22 / 26 / 30 / 45 / 54 / 60 / 62 / 73 / 90 / 102 / 105 / 110 / 122 / 126 / 150 / 160 / 184 / 204 / 225 / 232 / 240 / 250 — Classic 1D rule. Choose Custom to use the numeric value below.
+    - Custom rule (number) default 90 [0..255] step 1 — 1D rule number used when Rule = Custom. Ignored in 2D mode.
+    - Voice mode (choice) default "Polyphony" options: Polyphony / Melody / Arpeggio — Polyphony plays all active cells. Melody picks one per step. Arpeggio plays them in order.
+    - Mapping (choice) default "Pitch" options: Pitch / Velocity / Duration / Pitch + velocity — What the position of active cells represents. Pitch + velocity combines both.
+    - Width (number) default 16 cellules [4..64] step 1 — Number of cells per row.
+    - Height (number) default 16 cellules [4..64] step 1 — Grid height in 2D mode. In 1D, use Generations.
+    - Generations (number) default 32 pas [4..256] step 1 — Number of steps / generations of the automaton (1D) or grid iterations (2D).
+    - Seed (number) default 0 [0..9999] step 1 — 0 = simple centered seed. Otherwise random initialization.
+    - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Root note (tonic) of the scale.
+    - Scale (choice) default "Major pentatonic" options: Major / Natural minor / Major pentatonic / Minor pentatonic / Chromatic — Scale used to pick notes (major, minor, pentatonic…).
+    - Octave (number) default 4 [1..6] step 1
+    - Note duration (number) default 0.2 s [0.05..2] step 0.05 — Base duration of each step in seconds.
+    - Velocity (number) default 100 [1..127] step 1
+    - Volume (number) default 80 % [0..100] step 1 — Output level, from 0 (silence) to 100%.
+    - Max density (number) default 4 [1..16] step 1 — Maximum number of simultaneous notes in polyphony mode.
+    - Mutation probability (number) default 0 [0..0.5] step 0.01 — Probability of randomly flipping a cell at each generation.
+    - Synthesis (choice) default "FM/Oscillators" options: FM/Oscillators / SoundFont — Synthesis engine: FM/Oscillators (local) or SoundFont (samples).
+
 - **Chord Generator** `generateur-accords`
   - Summary: Generates a chord progression.
   - Documentation: Generates a chord progression from the key, scale and genre. Each chord is arpeggiated across three octaves.
   - Inputs: none
   - Outputs: Audio (audio)
   - Parameters:
-    - Key (choice) default "1/4" options: 1/4 / 1/8 / 1/16 / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / A / A# / B — Root note (tonic) of the scale.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
     - Scale (choice) default "major" options: Major / minor — Scale used to pick notes (major, minor, pentatonic…).
     - Genre (choice) default "pop" options: Pop / Rock / Jazz / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / Custom — Style determines the chord progression.
     - Progression (text) default "I-IV-V-I" — Custom progression in Roman numerals. I=tonic, IV=subdominant, V=dominant. Ex: I-IV-V-I, ii-V-I, I-V-vi-IV.
@@ -142,7 +111,7 @@ This document lists all **180** components available in the Attic catalog, group
   - Inputs: none
   - Outputs: Audio (audio)
   - Parameters:
-    - Key (choice) default "C" options: Rock / Four-on-the-floor / Funk / Hip-hop / Jazz / Reggae / Samba / House / Techno / Drum & Bass / Trap / Disco — Root note (tonic) of the scale.
+    - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Root note (tonic) of the scale.
     - Scale (choice) default "Major" options: Major / Natural minor / Harmonic minor / Major pentatonic / Minor pentatonic — Scale used to pick notes (major, minor, pentatonic…).
     - Tempo (number) default 100 BPM [40..240] — Speed in beats per minute (BPM).
     - Duration (number) default 4 s [1..60] — Generated duration, in seconds.
@@ -169,7 +138,7 @@ This document lists all **180** components available in the Attic catalog, group
   - Outputs: Audio (audio)
   - Parameters:
     - Tempo (number) default 120 BPM [40..240] — Speed in beats per minute (BPM).
-    - Steps (choice) default "Square" options: Triangle / Square / Saw — Steps per bar (rhythmic resolution).
+    - Steps (choice) default "16" options: 8 / 16 / 32 — Steps per bar (rhythmic resolution).
     - Swing (number) default 0 % [0..60] — Slightly delays off-beats for a shuffle groove.
     - Bars (number) default 2 [1..8] step 1 — Number of pattern repetitions.
     - Volume (number) default 90 % [0..100] — Output level, from 0 (silence) to 100%.
@@ -193,7 +162,7 @@ This document lists all **180** components available in the Attic catalog, group
     - Release (number) default 0.5 s [0..3] step 0.01 — Envelope release time after the note ends.
 
 - **Fractal Music** `generateur-fractal`
-  - Summary: Generates fractal music.
+  - Summary: Generates a fractal melody from a repeated motif and scale.
   - Documentation: Builds a piece by recursively applying an interval motif over several depth levels, producing a self-similar structure. Audio output + MIDI output for chaining to other MIDI nodes.
   - Inputs: none
   - Outputs: Audio (audio), MIDI (midi)
@@ -203,7 +172,7 @@ This document lists all **180** components available in the Attic catalog, group
     - Depth (number) default 3 [1..6] step 1 — Number of recursion levels (higher = denser structure).
     - Duration (number) default 8 s [2..60] — Generated duration, in seconds.
     - Tempo (number) default 80 BPM [40..240] — Speed in beats per minute (BPM).
-    - Key (choice) default "C" options: Rock / Four-on-the-floor / Funk / Hip-hop / Jazz / Reggae / Samba / House / Techno / Drum & Bass / Trap / Disco — Root note (tonic) of the scale.
+    - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Root note (tonic) of the scale.
     - Scale (choice) default "Major" options: Major / Natural minor / Harmonic minor / Major pentatonic / Minor pentatonic — Scale used to pick notes (major, minor, pentatonic…).
     - Timbre (choice) default "Soft" options: Soft / Bright / Percussive — Tone color of the synthesis (soft, bright, percussive).
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
@@ -297,12 +266,12 @@ This document lists all **180** components available in the Attic catalog, group
   - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
     - Tempo (number) default 120 BPM [40..240] — Speed in beats per minute.
-    - Steps (choice) default "Square" options: Triangle / Square / Saw — Steps per bar (rhythmic resolution).
+    - Steps (choice) default "16" options: 8 / 16 / 32 — Steps per bar (rhythmic resolution).
     - Swing (number) default 0 % [0..60] — Slightly delays off-beats for a shuffle groove.
     - Bars (number) default 2 [1..8] step 1 — Number of pattern repetitions.
     - Volume (number) default 85 % [0..100] — Output level, from 0 (silence) to 100%.
-    - Key (choice) default "1/4" options: 1/4 / 1/8 / 1/16 / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / A / A# / B — Root note (tonic) of the scale.
-    - Scale (choice) default "major" options: Major / minor / major pentatonic / minor pentatonic / blues — Scale used for the available notes in the grid.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues — Scale used for the available notes in the grid.
     - Octave (number) default 3 [2..6] step 1 — Starting octave (rows span about 2 octaves above).
     - Timbre (choice) default "Triangle" options: Triangle / Square / Saw / Sine — Synthesis waveform. Triangle = soft ; Square = 8-bit/retro ; Saw = rich/harmonic ; Sine = pure.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
@@ -355,7 +324,7 @@ This document lists all **180** components available in the Attic catalog, group
   - Outputs: Audio (audio)
   - Parameters:
     - Tempo (number) default 120 BPM [40..240] step 1 — Speed in beats per minute.
-    - Time signature (choice) default "Click" options: Click / Woodblock / Beep / 6/8 / 5/4 / 7/8 — Time signature. The first beat of each bar is accented.
+    - Time signature (choice) default "4/4" options: 4/4 / 3/4 / 2/4 / 6/8 / 5/4 / 7/8 — Time signature. The first beat of each bar is accented.
     - Duration (number) default 10 s [1..60] step 1 — Total duration of the metronome.
     - Timbre (choice) default "Click" options: Click / Woodblock / Beep — Click sound. Click = short transient; Woodblock = woody resonance; Beep = brief sine.
     - Volume (number) default 90 % [0..100] — Output level, from 0 (silence) to 100%.
@@ -366,8 +335,8 @@ This document lists all **180** components available in the Attic catalog, group
   - Inputs: none
   - Outputs: Audio (audio)
   - Parameters:
-    - Key (choice) default "1/4" options: 1/4 / 1/8 / 1/16 / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / A / A# / B — Root note (tonic) of the scale.
-    - Scale (choice) default "major" options: Major / minor / major pentatonic / minor pentatonic / blues — Scale used to map activations to notes.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues — Scale used to map activations to notes.
     - Tempo (number) default 120 BPM [40..240] step 1 — Speed in beats per minute.
     - Resolution (choice) default "1/8" options: 1/4 / 1/8 / 1/16 — Time division. 1/4 = quarter, 1/8 = eighth, 1/16 = sixteenth.
     - Bars (number) default 4 [1..64] step 1 — Number of bars to generate.
@@ -393,7 +362,7 @@ This document lists all **180** components available in the Attic catalog, group
   - Outputs: Audio (audio / stereo)
   - Parameters:
     - Genre (choice) default "pop" options: pop / rock / jazz / blues / classic / electro / hip hop / reggae / ambient — Musical style, which guides the harmonic and rhythmic choices.
-    - Key (choice) default "1/4" options: 1/4 / 1/8 / 1/16 / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / A / A# / B — Root note (tonic) of the scale.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
     - Scale (choice) default "major" options: Major / minor — Scale used to pick notes (major, minor, pentatonic…).
     - Tempo (number) default 120 BPM [40..240] — Speed in beats per minute (BPM).
     - Duration (number) default 30 s [4..120] — Generated duration, in seconds.
@@ -423,8 +392,8 @@ This document lists all **180** components available in the Attic catalog, group
     - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons. Low = simple patterns; high = dense patterns.
     - Memory (number) default 30 % [0..100] step 1 — Leaking rate. High = long memory, slowly evolving patterns; low = brief reactions.
     - Spectral radius (number) default 90 % [50..150] step 1 — Network spectral radius. <100% = stable (converges); >100% = chaotic (diverges). 90% = melodic sweet spot.
-    - Key (choice) default "1/4" options: 1/4 / 1/8 / 1/16 / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / A / A# / B — Root note (tonic) of the scale.
-    - Scale (choice) default "major" options: Major / minor / major pentatonic / minor pentatonic / blues / chromatic — Scale used to map network activations to notes.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues / chromatic — Scale used to map network activations to notes.
     - Octave (number) default 4 [2..6] step 1 — Starting octave (notes can span 2 octaves above).
     - Tempo (number) default 120 BPM [40..240] step 1 — Speed in beats per minute.
     - Resolution (choice) default "1/8" options: 1/4 / 1/8 / 1/16 — Time division. 1/4 = quarter, 1/8 = eighth, 1/16 = sixteenth.
@@ -446,8 +415,8 @@ This document lists all **180** components available in the Attic catalog, group
     - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons. Low = simple patterns; high = dense patterns.
     - Memory (number) default 30 % [0..100] step 1 — Leaking rate. High = long memory, slowly evolving patterns; low = brief reactions.
     - Spectral radius (number) default 90 % [50..150] step 1 — Network spectral radius. <100% = stable (converges); >100% = chaotic (diverges). 90% = melodic sweet spot.
-    - Key (choice) default "1/4" options: 1/4 / 1/8 / 1/16 / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / A / A# / B — Root note (tonic) of the scale.
-    - Scale (choice) default "major" options: Major / minor / major pentatonic / minor pentatonic / blues / chromatic — Scale used to map network activations to notes.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues / chromatic — Scale used to map network activations to notes.
     - Octave (number) default 4 [2..6] step 1 — Starting octave (notes can span 2 octaves above).
     - Tempo (number) default 120 BPM [40..240] step 1 — Speed in beats per minute.
     - Resolution (choice) default "1/8" options: 1/4 / 1/8 / 1/16 — Time division. 1/4 = quarter, 1/8 = eighth, 1/16 = sixteenth.
@@ -513,9 +482,9 @@ This document lists all **180** components available in the Attic catalog, group
   - Inputs: none
   - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
-    - Key (choice) default "C" options: Rock / Four-on-the-floor / Funk / Hip-hop / Jazz / Reggae / Samba / House / Techno / Drum & Bass / Trap / Disco — Root note (tonic) of the scale.
+    - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Root note (tonic) of the scale.
     - Scale (choice) default "Major" options: Major / Natural minor / Harmonic minor / Major pentatonic / Minor pentatonic — Scale used to pick notes (major, minor, pentatonic…).
-    - Time signature (choice) default "4/4" options: Click / Woodblock / 6/8 — Time signature (4/4, 3/4, 6/8…).
+    - Time signature (choice) default "4/4" options: 4/4 / 3/4 / 6/8 — Time signature (4/4, 3/4, 6/8…).
     - Tempo (number) default 100 BPM [40..240] — Speed in beats per minute (BPM).
     - Bars (number) default 4 [1..32] step 1 — Number of bars to generate.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
@@ -557,6 +526,18 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: Loads an image file (PNG, JPEG…) from the inspector and passes it on its 'Image' output. Connect it to an Image Renderer to preview, to a Pixeltone to sonify, or to an Image Export to save.
   - Inputs: none
   - Outputs: Image (image)
+  - Parameters:
+    - Path (text) default "" — Path of the image file loaded from the inspector.
+
+- **SVG Reader** `lecteur-svg`
+  - Summary: Loads an SVG file and rasterizes it to a PNG image.
+  - Documentation: Loads an SVG file from the inspector and rasterizes it to a PNG image at the chosen dimensions. The 'Image' output can be connected to an Image Renderer, a Pixeltone, or an Image Export.
+  - Inputs: none
+  - Outputs: Image (image)
+  - Parameters:
+    - Path (text) default "" — Path to the SVG file (updated automatically by the file selector).
+    - Width (number) default 512 px [1..4096] step 1 — Width of the output PNG image.
+    - Height (number) default 512 px [1..4096] step 1 — Height of the output PNG image.
 
 ### Text to Speech
 
@@ -567,6 +548,14 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: Audio (audio)
   - Parameters:
     - Language (choice) default "English" options: English / French / Spanish / German / Italian / Portuguese / Dutch / Romanian / Polish / Russian — Language of the text to synthesize. Determines which MMS model is used.
+
+- **Piper TTS** `tts-piper`
+  - Summary: Local multilingual text-to-speech via Piper TTS (ONNX).
+  - Documentation: Local multilingual text-to-speech using Piper TTS (ONNX). Connect a « Text Source » node to the text input (blue port). Choose a voice (Russian, English, French, German, Spanish). The ONNX voice model downloads from HuggingFace on first use (~60 MB, cached). Runs in a Web Worker. Russian voices are particularly well supported.
+  - Inputs: Text (text)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Voice (choice) default "ru_RU-irina-medium" options: Irina (Russian, medium) / Ruslan (Russian, medium) / LibriTTS (English, medium) / Siwis (French, medium) / Thorsten (German, medium) / Davefx (Spanish, medium) — Piper voice to use. Russian voices are recommended for Russian. The ONNX model downloads from HuggingFace on first use.
 
 - **SpeechT5 TTS** `tts-speecht5`
   - Summary: High-quality text-to-speech (Microsoft SpeechT5, English).
@@ -584,429 +573,9 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Parameters:
     - Text (text) default "Hello, this is a test text." — Text to output. Will be sent on the text output (blue port).
 
-## Meta-components
+## Traitement
 
-### Boundary
-
-- **▸ Exposed input** `__entree-frontiere`
-  - Summary: Exposed input point of a meta-component.
-  - Documentation: Inside a meta-component, connect this block to an inner node's input: it creates an exposed input on the meta. Type is inherited from the connected port.
-  - Inputs: none
-  - Outputs: Input (audio)
-
-- **Exposed output ◂** `__sortie-frontiere`
-  - Summary: Exposed output point of a meta-component.
-  - Documentation: Inside a meta-component, connect an inner node's output to this block: it creates an exposed output on the meta. Type is inherited from the connected port.
-  - Inputs: Output (audio)
-  - Outputs: none
-
-## Others
-
-### Generation
-
-- **Color → Sound AI** `couleur-suno-ia`
-  - Summary: Generates a Suno/Udio script via AI from 1 or 2 colors with variability.
-  - Documentation: Generates a Suno/Udio script via AI by combining color psychology and a LLM (DistilGPT-2). Select 1 or 2 colors — each color is mapped to a musical profile (emotion, mode, tempo, instruments, styles, vocals). The structured profile is then enriched by the LLM which generates a creative and unique prompt. Variability (0-100%) controls the LLM temperature: high = very creative and different scripts each time; low = scripts close to the template. The seed ensures reproducibility. The final script combines the structured profile + AI prompt + tags. Dependency: @huggingface/transformers (model download on first use, ~330 MB, cached).
-  - Inputs: none
-  - Outputs: Script (text)
-  - Parameters:
-    - Color 1 (choice) default "Blue" options: Red / Orange / Yellow / Green / Blue / Purple / Pink / Black / White / Brown / Grey — First color (psychological mapping → emotion, mode, tempo, instruments, styles).
-    - Color 2 (choice) default "(none)" options: (none) / Red / Orange / Yellow / Green / Blue / Purple / Pink / Black / White / Brown / Grey — Optional second color. If present, profiles are fused.
-    - Variability (number) default 70 % [0..100] step 1 — Controls variability of generated scripts. High = LLM is more creative; low = stays close to template.
-    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new script each run). Same seed = same script.
-
-- **Julia Processor** `julia-processor`
-  - Summary: Julia code editor with syntax highlighting for audio processing.
-  - Documentation: Julia code editor with syntax highlighting for audio, MIDI and text processing. Same architecture as the Python Processor. Variables: ARGS[2] = input WAV, ENV["ATTIC_OUTPUT_PATH"] = output WAV, ENV["ATTIC_SAMPLE_RATE"], ENV["ATTIC_CHANNELS"]. Requires Julia + WAV.jl package installed.
-  - Inputs: Audio (audio), MIDI (midi), Text (text)
-  - Outputs: Audio (audio), MIDI (midi), Text (text)
-  - Parameters:
-    - Code (text)
-
-- **Pixeltone** `pixeltone`
-  - Summary: Converts an image to sound by mapping R, G, B to frequencies.
-  - Documentation: Converts an image to sound following the pixeltone.js principle: each pixel becomes a short sound slice whose red, green and blue channels are mapped to three frequency ranges. Adjust the duration per pixel and the RGB ranges to sculpt the result. Connect an image (generated or imported) to the input and get the audio on the output. Requires a browser environment to decode the image.
-  - Inputs: Image (image)
-  - Outputs: Audio (audio)
-  - Parameters:
-    - Pixel duration (number) default 0.01 s [0.001..0.5] step 0.001 — Duration in seconds assigned to each image pixel. Lower values make the sound shorter.
-    - Max width (number) default 256 px [32..1024] step 1 — Maximum width of the resized image before sonification. Controls the total audio duration.
-    - Red (Hz) (text) default "100,1000" — Frequency range for the red channel, comma-separated.
-    - Green (Hz) (text) default "500,3000" — Frequency range for the green channel, comma-separated.
-    - Blue (Hz) (text) default "1000,5000" — Frequency range for the blue channel, comma-separated.
-    - Scan (choice) default "Horizontal" options: Horizontal / Vertical / Zigzag — Pixel reading order: row by row, column by column, or horizontal zigzag.
-    - Channels (choice) default "Stereo" options: Mono / Stereo — Number of output audio channels.
-    - Volume (number) default 80 % [0..100] — Output volume of the sound.
-
-- **Python Processor** `python-processor`
-  - Summary: Python code editor with syntax highlighting for audio processing.
-  - Documentation: Python code editor with syntax highlighting for audio processing. Input audio is converted to a temporary WAV and passed to the script via sys.argv[1]. The script must write the result to the path given by os.environ['ATTIC_OUTPUT_PATH']. Available variables: ATTIC_SAMPLE_RATE, ATTIC_CHANNELS. The default code reads the WAV, doubles the volume and writes the result. Requires Python + numpy installed on the machine. Python detection is automatic (python, python3, py) or via the ATTIC_PYTHON environment variable. Adjustable timeout (5-120s).
-  - Inputs: Audio (audio), MIDI (midi), Text (text)
-  - Outputs: Audio (audio), MIDI (midi), Text (text)
-  - Parameters:
-    - Code (text) 
-
-### Installation
-
-- **Node Manager** `gestion-nodes`
-  - Summary: Exports a node as .zip or imports a node from a .zip.
-  - Documentation: Exports an existing node as a .zip archive or imports a node from a .zip. To export: enter the node ID, the system extracts the manifest, executer code, notice and detects dependencies, then generates a .zip. To import: select a .zip, the system decompresses, checks dependencies and installs the node in the catalog. Installed nodes are persisted and survive restarts.
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Action (choice) default "Export" options: Export / Import — Export = create a .zip of an existing node. Import = install a node from a .zip.
-    - Node to export (choice) default "" options:  — Select the node to export from the 5 most recently created. The list updates on each run.
-
-### Magenta
-
-- **Magenta Continuation** `magenta-continuation`
-  - Summary: Continues a MIDI melody with MusicRNN (melody_rnn).
-  - Documentation: Continues a MIDI melody with @magenta/music (MusicRNN melody_rnn). The model downloads on first use (~3-4 MB). Connect a MIDI file to the input; the node appends the requested steps after the input melody. Adjustable temperature, steps and quantization.
-  - Inputs: MIDI (midi)
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Continuation creativity.
-    - Steps to generate (slider) default 32 [16..128] step 1 — Number of steps to generate (1 bar 4/4 = 16 steps).
-    - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution applied to the input melody before continuation.
-
-- **Magenta Drums** `magenta-drums`
-  - Summary: Generates a neural drum loop with MusicVAE (2 bars, repeatable).
-  - Documentation: Generates a neural drum loop with @magenta/music (MusicVAE drums_2bar_nade_9_q2). The model downloads on first use (~28 MB). MIDI output; connect to a MIDI Output to listen. Temperature, Tempo and Bars parameters control the style and length.
-  - Inputs: none
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Sampling creativity. 0 = deterministic, 1 = creative, >1 = unpredictable.
-    - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
-    - Bars (slider) default 2 [1..8] step 1 — Number of bars generated. The model produces and concatenates 2-bar chunks.
-
-- **Magenta Generate Drums** `magenta-generer-batterie`
-  - Summary: Generates a drum loop with MusicVAE. An optional MIDI seed can guide the style.
-  - Documentation: Generates a drum loop with @magenta/music (MusicVAE drums_2bar_nade). The model downloads on first use (~28 MB). Without input, the node generates a random pattern. With a MIDI seed, it produces a variation. Adjustable: temperature, tempo, bars, similarity.
-  - Inputs: MIDI (optional) (midi)
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Sampling creativity.
-    - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
-    - Bars (slider) default 2 [1..8] step 1 — Number of bars generated (ignored when a seed is connected).
-    - Similarity (slider) default 0.5 [0..1] step 0.05 — Resemblance to the MIDI seed (0 = random, 1 = close to the seed).
-
-- **Magenta Generate Melody** `magenta-generer-melodie`
-  - Summary: Generates a melody from a seed MIDI file with MusicRNN (melody_rnn).
-  - Documentation: Generates a melody from a seed MIDI file with @magenta/music (MusicRNN melody_rnn). The model downloads on first use (~13 MB). Connect a MIDI to the input; the node appends the requested steps after the seed. Adjustable temperature, steps and quantization.
-  - Inputs: MIDI (midi)
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Generation creativity.
-    - Steps to generate (slider) default 32 [16..128] step 1 — Number of steps generated after the MIDI seed.
-    - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution applied to the MIDI seed before generation.
-
-- **Magenta Humanize Groove** `magenta-humaniser-groove`
-  - Summary: Humanizes a MIDI drum pattern with GrooVAE (velocity and timing variations).
-  - Documentation: Humanizes a MIDI drum pattern with @magenta/music (GrooVAE). The model downloads on first use (~16 MB). Connect a drum MIDI to the input; the node adds velocity and timing variations. Adjustable temperature and quantization.
-  - Inputs: MIDI (midi)
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Temperature (slider) default 0.5 [0..1.5] step 0.05 — Amount of variation applied (0 = little, 1.5 = very expressive).
-    - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution of the input pattern.
-
-- **Magenta Improvisation** `magenta-improvisation`
-  - Summary: Generates a piano improvisation with Piano Genie (8 virtual buttons).
-  - Documentation: Generates a piano improvisation with @magenta/music (Piano Genie). The model downloads on first use (~100 MB). Eight virtual buttons are driven by a pattern (random, walk, up, down, arpeggio) and mapped to 88 piano keys. MIDI output; connect to a MIDI Output to listen. Adjustable: duration, tempo, temperature, mode and seed.
-  - Inputs: none
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Duration (slider) default 8 s [1..30] step 0.5 — Improvisation duration in seconds.
-    - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
-    - Temperature (slider) default 1 [0..1.5] step 0.05 — Sampling creativity (0 = argmax, 1 = standard, >1 = random).
-    - Mode (choice) default "Random" options: Random / Walk / Up / Down / Arpeggio — Piano Genie button sequence (0-7). Random = random buttons, Walk = drift, Up/Down/Arpeggio = patterns.
-    - Seed (slider) default 0 [0..1000] step 1 — Random seed. 0 = random on every run.
-
-- **Magenta Interpolate MIDI** `magenta-interpoler-midi`
-  - Summary: Generates an intermediate MIDI file between two MIDI files with MusicVAE.
-  - Documentation: Generates an intermediate MIDI file between two MIDI files with @magenta/music (MusicVAE mel_2bar_small). The model downloads on first use (~18 MB). Connect two MIDI files to inputs A and B; choose the number of interpolations and the position. MIDI output.
-  - Inputs: MIDI A (midi), MIDI B (midi)
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Interpolation creativity.
-    - Interpolations (slider) default 5 [3..11] step 2 — Number of interpolation steps between the two MIDI files (odd recommended).
-    - Position (slider) default 0.5 [0..1] step 0.05 — Position of the intermediate between MIDI A (0) and MIDI B (1).
-
-### Text
-
-- **AI Script Generator** `generateur-script-ia`
-  - Summary: Generates a prompt for a music AI (Suno, Udio…) by randomly combining instruments, styles, emotions and vocal ranges.
-  - Documentation: Generates a structured prompt for a music AI app (Suno, Udio…). Connect the text outputs of « Instrument Names », « Musical Styles », « Emotions » and « Vocal Ranges » nodes to the 4 corresponding inputs. The node randomly picks a configurable number of items from each list and composes a script with: style, instruments, emotions, vocals, a sentence prompt and tags. A seed allows reproducing a draw. Inputs are optional — if one is not connected, it is simply ignored.
-  - Inputs: Instruments (text), Styles (text), Emotions (text), Tessituras (text)
-  - Outputs: Script (text)
-  - Parameters:
-    - Instruments (number) default 3 [0..10] step 1 — Number of instruments to randomly pick from the input.
-    - Styles (number) default 2 [0..5] step 1 — Number of musical styles to pick.
-    - Emotions (number) default 2 [0..5] step 1 — Number of emotions to pick.
-    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = random each run).
-
-- **Cover Art Generator** `generateur-pochette`
-  - Summary: Generates procedural album cover art from a prompt + title.
-  - Documentation: Generates procedural album cover art via canvas synthesis — offline, instant, no GPU or download. Enter a prompt (colors derived from keywords: fire/red, water/blue, nature/green, night/black, day/yellow, dream/purple, earth/brown…), a title and artist (inserted in the image with typography), choose a visual style (minimalist, geometric, waves, grain, concentric, bauhaus) and a seed. The canvas generates a downloadable 512×512 PNG. Ideal for quickly creating stylish covers in the indie/minimalist spirit. The seed allows reproducing the exact same cover.
-  - Inputs: none
-  - Outputs: none
-  - Parameters:
-    - Prompt (text) default "dark ambient night mysterious" — Style description (colors derived from keywords: fire/red, water/blue, nature/green, night/black, day/yellow, dream/purple, earth/brown…).
-    - Title (text) default "Album" — Album title (inserted in the image).
-    - Artist (text) default "" — Artist name (inserted below the title).
-    - Style (choice) default "bauhaus" options: Minimalist / Geometric / Waves / Grain / Concentric / Bauhaus — Visual style. Minimalist = simple gradient; Geometric = shape grid; Waves = layered waves; Grain = noisy texture; Concentric = circles; Bauhaus = primary shapes.
-    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new each run). Same seed = same cover.
-
-- **DistilGPT-2** `gpt2-paroles`
-  - Summary: Generates text via AI (DistilGPT-2, English).
-  - Documentation: Generates text via AI using DistilGPT-2 (Transformers.js, ONNX). Connect a « Text Source » or enter a prompt directly. The model generates text from the prompt (English for best results). Adjust length (30-300 tokens), creativity (temperature 0.1-1.5) and repetition penalty. The model downloads from HuggingFace on first use (~330 MB, cached). Runs in a Web Worker. Ideal for sparking inspiration or generating unusual text.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - Prompt (text) default "Write a creative text about love and rain:
-" — Seed prompt (English for best results). E.g. « Write a creative text about the ocean: »
-    - Length (number) default 100  tokens [30..300] step 10 — Maximum number of generated tokens (~0.75 word/token).
-    - Temperature (number) default 0.9 [0.1..1.5] step 0.1 — Temperature. High = more creative/random; low = more predictable.
-    - Repetition penalty (number) default 1.3 [1..2] step 0.1 — Repetition penalty. High = avoids repeating the same words.
-
-- **Emotions** `emotions`
-  - Summary: Outputs a collection of human emotions by category as text.
-  - Documentation: Outputs a collection of human emotions on its « Text » output (about 160, grouped by category: joy/happiness, sadness/melancholy, anger/frustration, fear/anxiety, love/tenderness, surprise/wonder, disgust/rejection, mixed/complex). Handy for track tagging, sentiment classification or as a text source.
-  - Inputs: none
-  - Outputs: Text (text)
-  - Parameters:
-    - Category (choice) default "All" options: All / Joy/Happiness / Sadness/Melancholy / Anger/Frustration / Fear/Anxiety / Love/Tenderness / Surprise/Wonder / Disgust/Rejection / Mixed/Complex — Filters the list by emotion category.
-    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
-
-- **Instrument Names** `noms-instruments`
-  - Summary: Outputs a long list of musical instrument names as text.
-  - Documentation: Outputs a list of musical instrument names on its « Text » output (about a hundred, grouped by family: strings, woodwinds, brass, percussion, keyboards, electronic, voice & world). Pick a family to filter, and the format (comma, newline, bullets). Handy as a text or reference source.
-  - Inputs: none
-  - Outputs: Text (text)
-  - Parameters:
-    - Family (choice) default "All" options: All / Strings / Woodwinds / Brass / Percussion / Keyboards / Electronic / Voice & World — Filters the list by instrument family.
-    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
-
-- **Lyrics Generator** `generateur-paroles`
-  - Summary: Generates structured song lyrics (verse, chorus, bridge) without AI.
-  - Documentation: Generates structured song lyrics (verse, chorus, bridge, outro) without an AI model — using templates and random word selection from dictionaries. Enter a theme, an emotion, choose the language (FR/EN) and the number of lines per section. The structure varies randomly (4 models). Each line is generated from 12 sentence templates combining subjects, verbs, objects, adjectives, places, emotions and connectors. The seed allows reproducing the exact same lyrics. Instant, offline, no download. Output to connect to a Text Output or TTS node.
-  - Inputs: none
-  - Outputs: Text (text)
-  - Parameters:
-    - Theme (text) default "Love" — Main theme of the song (e.g. love, the sea, freedom).
-    - Emotion (text) default "hope" — Dominant emotion (e.g. hope, sadness, anger).
-    - Language (choice) default "French" options: French / English — Language of generated lyrics.
-    - Lines/section (number) default 4 [2..8] step 1 — Number of lines per section (verse, chorus).
-    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new each run). Same seed = same lyrics.
-
-- **Multilingual Lyrics (AI)** `nllb-paroles`
-  - Summary: Generates lyrics in English via DistilGPT-2 then translates them to the chosen language.
-  - Documentation: Generates multilingual lyrics via AI in two steps: (1) DistilGPT-2 generates lyrics in English from the prompt, (2) OPUS-MT translates the lyrics to the chosen target language (French, Spanish, German, Italian, Portuguese, Russian, Japanese, Chinese, Arabic, Hindi). Connect a « Text Input » or enter a prompt in English for best results. First use downloads DistilGPT-2 (~330 MB) then the translation model (~30 MB), both cached. If translation fails, the English lyrics are returned. Runs in Web Workers.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - Prompt (text) default "Write a song about the sea and freedom:
-" — Seed prompt (English for best results).
-    - Target language (choice) default "French" options: French / Spanish / German / Italian / Portuguese / Russian / Japanese / Chinese / Arabic / Hindi — Translation language. Lyrics are generated in English then translated.
-    - Length (number) default 80  tokens [30..200] step 10 — Maximum number of generated tokens.
-    - Temperature (number) default 0.9 [0.1..1.5] step 0.1 — Temperature. High = more creative; low = more predictable.
-
-- **Musical Styles** `styles-musicaux`
-  - Summary: Outputs a large collection of musical styles by category as text.
-  - Documentation: Outputs a large collection of musical styles on its « Text » output (over 200, grouped by category: rock, metal, pop, electronic, hip-hop/rap, jazz, blues/soul/funk, country/folk, reggae/latin, classical/contemporary, world/traditional). Pick a category to filter, and the format (comma, newline, bullets). Handy as a text source, for tagging or classification.
-  - Inputs: none
-  - Outputs: Text (text)
-  - Parameters:
-    - Category (choice) default "All" options: All / Rock / Metal / Pop / Electronic / Hip-Hop/Rap / Jazz / Blues/Soul/Funk / Country/Folk / Reggae/Latin / Classical/Contemporary / World/Traditional — Filters the list by musical style category.
-    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
-
-- **Ollama LLM** `ollama-llm`
-  - Summary: Generates text via a local Ollama model (Llama, Qwen, Mistral…).
-  - Documentation: Queries a local Ollama server (port 11434). Install Ollama (ollama.com), run « ollama serve », then pull a model: « ollama pull llama3.2 » or « ollama pull qwen2.5 ». The prompt comes from the parameter, or from the text input if connected. Attic downloads no model — Ollama manages everything, outside the renderer.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - Model (text) default "qwen3:4b" — Installed Ollama model name (see « ollama list »). E.g. llama3.2, qwen3:4b, mistral, phi3.
-    - Prompt (text) default "Write the lyrics of a short song about the sea and freedom." — Instruction sent to the model. Ignored if a text input is connected.
-    - Temperature (number) default 0.8 [0..2] step 0.1 — Creativity. High = more varied/random; low = more deterministic.
-    - Max tokens (number) default 4096 [32..8192] step 32 — Maximum response length (num_predict). Models with thinking mode (Qwen3) need more tokens.
-    - Timeout (number) default 600 s [30..1800] step 30 — Timeout before aborting. The FIRST call to a model must load it into memory: allow several minutes for a large model (Qwen3.6 = 24 GB). Subsequent calls are much faster while the model stays resident.
-
-- **OPUS-MT Translation** `traduction-opus`
-  - Summary: Translates text between language pairs (OPUS-MT, lightweight model).
-  - Documentation: Translates text between language pairs using OPUS-MT (Helsinki-NLP, Marian models). Connect a « Text Source » node to the input (blue port). Choose the language pair (18 pairs available: French↔English, English↔Spanish, German, Italian, Japanese, Chinese, Russian, Portuguese, Dutch, Arabic, Hindi). Each pair uses a dedicated lightweight model (~30 MB) that downloads on first use and is cached. Runs in a Web Worker. Fast direct text→text translation.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - Pair (choice) default "fr-en" options: French → English / English → French / English → Spanish / Spanish → English / English → German / German → English / English → Italian / Italian → English / English → Japanese / Japanese → English / English → Chinese / Chinese → English / English → Russian / Russian → English / English → Portuguese / English → Dutch / English → Arabic / English → Hindi — Source → target language pair. Each pair uses a dedicated OPUS-MT model (~30 MB).
-
-- **Prompt → graph** `prompt-vers-graphe`
-  - Summary: Generates a node graph from a natural language text prompt.
-  - Documentation: Generates a node graph on the canvas from a natural language prompt. Enter a description (e.g. « stereo delay with short feedback on a hall reverb then compressor and output ») or connect a « Text Source » node. The parser recognizes ~40 keywords in French and English: sources (audio input, noise, oscillator, sequencers, reservoir, MusicGen…), effects (delay, reverb, distortion, compressor, filter, EQ, bitcrusher, gate, de-esser, ring mod…), analysis (spectrum, spectrogram, VU-meter, chords…) and outputs (audio output, MP3, WAV, listening point). Detected nodes are chained (source → effects → analysis → output) and added to the canvas. Magical for discovering the app's possibilities without knowing the catalog.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - Prompt (text) default "stereo delay with feedback on hall reverberation, then compressor and audio output" — Natural language description of the graph to generate. The parser automatically recognizes all installed nodes (names, synonyms, aliases). Newly installed nodes (.zip or meta-components) are recognized without restart.
-
-- **Qwen2.5-0.5B** `qwen2.5-lyrics`
-  - Summary: Generates text via AI using the Qwen2.5-0.5B model (multilingual).
-  - Documentation: Generates text via AI using the Qwen2.5-0.5B model (Transformers.js, ONNX). Connect a « Text Input » or enter a prompt directly. The model supports several languages, but English works best. Adjust length (30-300 tokens), creativity (temperature 0.1-1.5) and repetition penalty. The model downloads from HuggingFace on first use (~500 MB, cached). Runs in a Web Worker. This is a separate model from DistilGPT-2, newer and multilingual.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - Prompt (text) default "Write a creative text about love and rain:" — Seed prompt. English works best, but the model supports several languages.
-    - Length (number) default 120  tokens [30..300] step 10 — Maximum number of generated tokens.
-    - Temperature (number) default 0.9 [0.1..1.5] step 0.1 — Temperature. High = more creative; low = more predictable.
-    - Repetition penalty (number) default 1.3 [1..2] step 0.1 — Repetition penalty. High = avoids repeating the same phrases.
-
-- **Text Reservoir** `reservoir-textuel`
-  - Summary: Generates text via random neural networks (emergence, no training).
-  - Documentation: Generates text via random neural networks (Reservoir Computing), with no training or dataset. A reservoir of a few neurons with random weights circulates impulses. Activations are mapped to alphabet letters to produce emergent words. The result is « alien » text — words that don't exist but have a coherent phonetic structure. Inspired by Allendia/EVY applied to language. Parameters: neurons (5-50), connectivity, memory, word count, alphabet (Latin, vowels-first, French with accents), seed word and seed. Useful for generating song titles, phonetic lyrics or concrete poetry.
-  - Inputs: none
-  - Outputs: Text (text)
-  - Parameters:
-    - Neurons (number) default 15 [5..50] step 1 — Number of neurons. Few = short/repetitive words; many = complex words.
-    - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons. Low = simple words; high = dense words.
-    - Memory (number) default 30 % [0..100] step 1 — Leaking rate. High = long memory, slowly evolving words; low = brief reactions.
-    - Words (number) default 20 [5..100] step 1 — Number of words to generate.
-    - Alphabet (choice) default "Full (a-z)" options: Full (a-z) / Vowels-first / French (a-z + accents) — Alphabet used for generation.
-    - Seed word (text) default "" — Starting word (optional).
-    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new network each run).
-
-- **Vocal Ranges** `tessitures-voix`
-  - Summary: Outputs a collection of vocal ranges as text (men, women, children).
-  - Documentation: Outputs a collection of vocal ranges on its « Text » output, grouped by category (men, women, children). Each range includes its approximate note span (low to high). Covers classical lyric categories (bass, baritone, tenor, contralto, mezzo-soprano, soprano and their subtypes) as well as children's voices.
-  - Inputs: none
-  - Outputs: Text (text)
-  - Parameters:
-    - Group (choice) default "All" options: All / Men / Women / Children — Filters the list by group: men, women or children.
-    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
-
-- **Whisper Translation** `traduction-whisper`
-  - Summary: Translates text from any language to English (via TTS + Whisper).
-  - Documentation: Translates text from any language to English by chaining a TTS (text → audio) then Whisper in translate mode (audio → English text). Connect a « Text Source » node to the input (blue port, minimum 35 characters). Choose the input text language to guide the intermediate TTS. The translated English text is output on the blue port. Useful for translation without a direct translation model — Whisper understands 99 languages. First run downloads TTS + Whisper models (~1.6 GB total, cached).
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - TTS Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Romanian / Polish / Russian — Language of the input text (for the intermediate TTS). « Auto » = English default.
-
-### Theory
-
-- **Chord** `tonal-accord`
-  - Summary: Detects the chord name from its notes.
-  - Documentation: Detects a chord name from a list of notes. Example: C E G → C major. Accepts notes separated by spaces, commas or semicolons.
-  - Inputs: Notes (text)
-  - Outputs: Name (text)
-  - Parameters:
-    - Notes (text) default "C E G" — Chord notes separated by spaces (e.g. C E G, F A C E).
-
-- **Progression** `tonal-progression`
-  - Summary: Generates a chord progression from a key and roman numerals.
-  - Documentation: Generates a chord progression from a key and roman numerals. Example: C + I V vi IV → C G Am F. Roman numerals accept uppercase (major chords) and lowercase (minor chords).
-  - Inputs: Tonic (text)
-  - Outputs: Chords (text)
-  - Parameters:
-    - Key (text) default "1/4" — Progression key (e.g. C, G, Dm, F#).
-    - Progression (text) default "I V vi IV" — Roman numeral progression (e.g. I V vi IV, ii V I).
-
-- **Scale** `tonal-gamme`
-  - Summary: Lists the notes of a scale from a tonic and a scale type.
-  - Documentation: Lists the notes of a chosen scale. Example: C major → C D E F G A B. Available types include major, minor, dorian, mixolydian, lydian, phrygian and locrian.
-  - Inputs: Tonic (text)
-  - Outputs: Notes (text)
-  - Parameters:
-    - Tonic (text) default "1/4" — Starting tonic (e.g. C, D#, F#).
-    - Type (choice) default "major" options: Block / Arpeggio / dorian / mixolydian / lydian / phrygian / Local — Scale type.
-
-- **Transpose** `tonal-transposer`
-  - Summary: Transposes a note or chord by a given interval.
-  - Documentation: Transposes a note by a given interval. Example: C4 + 2M → D4. Uses Tonal interval notation (1P, 2m, 2M, 3m, 3M, 4P, 5P, 6m, 6M, 7m, 7M, 8P).
-  - Inputs: Note (text)
-  - Outputs: Transposed (text)
-  - Parameters:
-    - Note (text) default "C4" — Note to transpose (e.g. C4, D#3, F#5).
-    - Interval (choice) default "2M" options: 1P / 2m / 2M / 3 m / 3M / 4P / 4A / 5P / 6 m / 6M / 7 m / 7M / 8P — Transposition interval (2M = whole tone, 3m = minor third, 3M = major third, etc.).
-
-## Outputs
-
-### Export
-
-- **Image Export** `export-image`
-  - Summary: Saves an image to disk and returns its path.
-  - Documentation: Saves an image file to the working directory. Connect the 'Image' output of a Songsee node or any other image-producing node. The saved file path is emitted on the 'Path' output. Requires Electron.
-  - Inputs: Image (image)
-  - Outputs: Chemin (text)
-  - Parameters:
-    - Name (text) default "export.png" — Output image filename (in the working directory). The extension is adapted to the actual image format.
-
-### Monitoring
-
-- **A/B Comparator** `comparateur-ab`
-  - Summary: Compares two signals at matched level; toggles A/B listening.
-  - Documentation: Compares two sources (A and B) by toggling which one you hear, at matched level for a fair comparison (the louder one otherwise seems better). Ideal to judge the effect of a process: connect the original signal to A and the processed one to B.
-  - Inputs: A (audio), B (audio)
-  - Outputs: Audio (audio)
-  - Parameters:
-    - Listen (choice) default "A" options: A / B — Which input is sent to the output and heard.
-    - Match levels (choice) default "Yes" options: Yes / No — Brings the heard signal to the same peak level, for a fair comparison (the louder one otherwise seems « better »).
-
-- **Audio output** `sortie-audio`
-  - Summary: Final output. Plays the received signal and enables export.
-  - Documentation: Final output: plays the received signal, applies the volume and enables export. Also provides the track duration.
-  - Inputs: Audio (audio)
-  - Outputs: Duration (control)
-  - Parameters:
-    - Volume (number) default 100 % [0..100] — Output level, from 0 (silence) to 100%.
-
-- **Listening Point** `point-ecoute`
-  - Summary: Auditions the signal at a point in the chain without interrupting it.
-  - Documentation: Intermediate listening point: lets you audition the signal at a spot in the chain without interrupting it.
-  - Inputs: Audio (audio)
-  - Outputs: Audio (audio)
-
-- **MIDI Listening Point** `point-ecoute-midi`
-  - Summary: Auditions the MIDI without interrupting the chain.
-  - Documentation: Intermediate listening point for MIDI: lets you audition the MIDI signal at a spot in the chain without interrupting it. The received MIDI is passed through unchanged to the output.
-  - Inputs: MIDI (midi)
-  - Outputs: Audio (audio), MIDI (midi)
-  - Parameters:
-    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
-    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
-
-- **MIDI output** `sortie-midi`
-  - Summary: Receives a MIDI file, synthesizes it to audio and passes it along.
-  - Documentation: Receives a MIDI file, synthesizes it to audio (FM or SoundFont) and passes along the audio, the MIDI and the duration.
-  - Inputs: MIDI (midi)
-  - Outputs: Audio (audio), MIDI (midi), Duration (control)
-  - Parameters:
-    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
-    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
-
-- **Text Output** `sortie-texte`
-  - Summary: Displays received text and allows copying or downloading.
-  - Documentation: Displays the text received on its input (blue port). The text is shown in the node with a copy button (⧉) to paste elsewhere. Connect the output of an AI script generator, translator, chord detector, AI-generated lyrics or any other text-producing node.
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-
-### Speech to Text
-
-- **Whisper (English)** `whisper-en`
-  - Summary: English speech recognition (OpenAI Whisper base).
-  - Documentation: English speech recognition using OpenAI Whisper (base). Connect an audio signal (green port) — e.g. an « Audio Input » or « Recorder » node. The model transcribes the speech to text and outputs it on the text output (blue port). The model downloads from HuggingFace on first use (~75 MB, cached). Runs in a Web Worker. Audio is automatically mixed to mono and resampled to 16 kHz.
-  - Inputs: Audio (audio)
-  - Outputs: Text (text)
-
-- **Whisper (Multilingual)** `whisper-multilingue`
-  - Summary: Multilingual speech recognition (OpenAI Whisper, 99 languages).
-  - Documentation: Multilingual speech recognition using OpenAI Whisper Large v2 (99 languages). Connect an audio signal (green port). Choose the language (or « Auto » for automatic detection) and the translation-to-English option. The transcribed text is output on the text output (blue port). The model downloads on first use (~1.5 GB, cached) — the first transcription is slower. Runs in a Web Worker.
-  - Inputs: Audio (audio)
-  - Outputs: Text (text)
-  - Parameters:
-    - Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Russian / Japanese / Chinese / Arabic / Hindi / Korean — Language of the speech to transcribe. « Auto » = automatic detection.
-    - Translate (choice) default "No" options: No / Yes — If « Yes », translates the speech to English instead of transcribing in its original language.
-
-## Processing
-
-### Analysis
+### Analyse
 
 - **Harmonic Analysis** `tonal-analyse`
   - Summary: Detects the key of a song and suggests a chord progression.
@@ -1035,6 +604,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: Makes the signal available as a downloadable WAV, while passing it through on the audio output.
   - Inputs: Audio (audio)
   - Outputs: Audio (audio), Duration (control)
+  - Parameters:
+    none
 
 - **WAV → MP3** `convertisseur-audio`
   - Summary: Converts an audio stream to downloadable MP3.
@@ -1044,94 +615,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Parameters:
     - Quality (number) default 192 kbps [64..320] — MP3 encoding bitrate, in kbps (higher = better quality, larger file).
 
-### Editing
-
-- **Add Silence** `ajouter-silence`
-  - Summary: Adds silence at the beginning and/or end of the track.
-  - Documentation: Adds silence at the beginning and/or end of the audio track. Independently set the silence durations before and after (in seconds, 0 to 60s). Useful for fitting a track in a mix, creating a silent intro/outro, or syncing with a reference.
-  - Inputs: Audio (audio)
-  - Outputs: Audio (audio)
-  - Parameters:
-    - Before (number) default 1 s [0..240] step 0.1 — Silence added at the beginning of the track (in seconds).
-    - After (number) default 1 s [0..240] step 0.1 — Silence added at the end of the track (in seconds).
-
-- **Audio Join** `jointure-audio`
-  - Summary: Places two tracks one after the other with a crossfade.
-  - Documentation: Puts two tracks end to end. The first fades out while the second fades in over an adjustable overlap. Zero overlap gives a plain concatenation.
-  - Inputs: Track 1 (audio), Track 2 (audio)
-  - Outputs: Audio (audio)
-  - Parameters:
-    - Overlap (number) default 2 s [0..30] step 0.1 — Crossfade duration between the end of track 1 and the start of track 2.
-
-- **Extract duration** `extraire-duree`
-  - Summary: Measures track duration and passes it along.
-  - Documentation: Produces a start=0 / duration=length position usable by nodes that accept a control input.
-  - Inputs: Audio (audio)
-  - Outputs: Audio (audio), Duration (control)
-
-- **Extract Zone** `extraire-zone`
-  - Summary: Extracts a portion with fade and returns the Zone object.
-  - Documentation: Cuts out a portion of the track from a start and a duration, with a slight fade at the edges to avoid clicks. Produces the cut audio and a « Zone » object (start + duration) usable by « Reinsert Zone ».
-  - Inputs: Audio (audio / stereo)
-  - Outputs: Audio (audio / stereo), Zone (control)
-  - Parameters:
-    - Start (number) default 0 s [0..600] step 0.1 — Start of the extracted zone.
-    - Duration (number) default 5 s [0.1..600] step 0.1 — Duration of the extracted zone.
-    - Fade (number) default 5 ms [0..100] step 1 — Crossfade duration at edges.
-
-- **Extract Zones (Selector)** `extraire-zones-selecteur`
-  - Summary: Extracts the exact time zone from the multi-zone selector.
-  - Documentation: Extracts a precise time zone from the audio based on the zone list provided by the « Multi-Zone Selector ». Connect the selector's « Zones » output to this node's « Zones » input, and the selector's « Audio » output to the « Audio » input. Choose the zone number to extract (1 = first selected zone). The node cuts the audio at that exact position and applies edge fades. It produces two outputs: the audio of the extracted zone and the « Zone » object (start + duration) to connect to the « Zone » input of the « Reinsert Zone » node. Unlike « Zone Mask » which keeps the total duration, this node returns only the extracted zone (duration = zone duration).
-  - Inputs: Audio (audio), Zones (control)
-  - Outputs: Audio (audio), Zone (control)
-  - Parameters:
-    - Zone (number) default 1 [1..100] step 1 — Number of the zone to extract (1 = first zone selected in the multi-zone selector).
-    - Fade (number) default 5 ms [0..100] — Fade at the extracted zone edges to avoid clicks.
-
-- **Mixer** `melangeur`
-  - Summary: Mixes several tracks with adjustable levels.
-  - Documentation: Mixes several tracks into a single output. Add as many inputs as needed.
-  - Inputs: Track (audio)
-  - Outputs: Audio (audio)
-
-- **Multi-Zone Selector** `selecteur-multi-zones`
-  - Summary: Selects multiple audio zones and passes them as a list.
-  - Documentation: Displays the waveform and lets you select several zones (drag then « Add »). The list of zones is passed on the « Zones » output.
-  - Inputs: Audio (audio)
-  - Outputs: Audio (audio), Zones (control), Duration (control)
-
-- **Place sound on zones** `placer-sons-zones`
-  - Summary: Inserts a copy of a sound at the center of each zone onto a target track, or onto a silent track of the given duration.
-  - Documentation: Inserts a copy of the sound received on the « Sound » input at the center of each zone in the list. If a track is connected to the « Track » input, the sound is added onto that track. Otherwise, a silent track of the given duration is created. Connect the « Zones » and « Duration » outputs of the « Multi-Zone Selector » to get the zones and duration.
-  - Inputs: Sound (audio), Track (audio), Zones (control), Duration (control)
-  - Outputs: Audio (audio)
-
-- **Reinsert Zone** `reinserer-zone`
-  - Summary: Reinserts a treated zone into the original track.
-  - Documentation: Puts a processed zone back at its original position in the full track, with a crossfade at the joins. Connect the treated extract to the « Processed zone » input, the full track to « Track », and the original zone (the « Zone » output of the « Extract Zones (Selector) » node) to the « Zone » input.
-  - Inputs: Track (audio), Processed zone (audio), Zone (control)
-  - Outputs: Audio (audio)
-  - Parameters:
-    - Fade (number) default 15 ms [0..100] — Crossfade duration at joins, to avoid an audible click.
-
-- **Track Aligner** `aligneur-piste`
-  - Summary: Aligns a track to a reference length (silence or fade).
-  - Documentation: Aligns a track's length to a reference. Input 1 (top) = reference (passed through unchanged). Input 2 (bottom) = track to align. If the track is too short: silence is added — at the start (« Before ») or end (« After »). If too long: a fade is applied — fade in (« Before », keeps the start) or fade out (« After », keeps the end). Output 1 = reference unchanged, output 2 = aligned track (same length as reference). Useful for synchronizing tracks of different durations before merging or comparing them.
-  - Inputs: Reference (audio), Track (audio)
-  - Outputs: Reference (audio), Aligned track (audio)
-  - Parameters:
-    - Position (choice) default "After" options: Before / After — Where to adjust the difference. If the track is too short: adds silence at the start (« Before ») or end (« After »). If too long: fade in (« Before », keeps the start) or fade out (« After », keeps the end).
-
-- **Zone Mask** `masque-zones`
-  - Summary: Depending on the option, mutes the selected zones or keeps only them.
-  - Documentation: Applies the zone list (from the « Multi-Zone Selector ») as a mask on the audio. « Mute zones » option: sound is cut inside the zones, the rest is kept. « Keep zones » option: only the zones are kept, the rest is cut. The track keeps its duration; an edge fade avoids clicks.
-  - Inputs: Audio (audio), Zones (control)
-  - Outputs: Audio (audio)
-  - Parameters:
-    - Action (choice) default "Mute zones" options: Mute zones / Keep zones — « Mute » silences the zones and keeps the rest; « Keep » keeps only the zones and silences the rest. The two are complementary.
-    - Fade (number) default 10 ms [0..100] — Fade applied at zone edges to avoid clicks.
-
-### Effects
+### Effets
 
 - **ADSR Envelope** `enveloppe-adsr`
   - Summary: Shapes the sound's volume over time (attack, decay, sustain, release).
@@ -1166,6 +650,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: Reverses the signal in time: the track plays from end to start.
   - Inputs: Audio (audio)
   - Outputs: Audio (audio)
+  - Parameters:
+    none
 
 - **Auto-pan** `auto-pan`
   - Summary: Automatic left/right sweep (animated panning).
@@ -1298,14 +784,30 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Spread (slider) default 50 % [0..100] step 1 — Stereo width of the echo (0% = mono, 100% = maximum left/right sweep).
 
 - **Equalizer** `equaliseur`
-  - Summary: 3-band equalizer.
-  - Documentation: Three-band equalizer: independently adjusts the gain of lows, mids and highs.
+  - Summary: 9-band equalizer.
+  - Documentation: Nine-band equalizer: independently adjusts the gain of the 32 Hz, 64 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz and 8 kHz bands. Ideal for finely sculpting a track's timbre.
   - Inputs: Audio (audio / stereo)
   - Outputs: Audio (audio / stereo)
   - Parameters:
-    - Bass (number) default 0 dB — Low frequency gain.
-    - Mid (number) default 0 dB — Mid frequency gain.
-    - Treble (number) default 0 dB — High frequency gain.
+    - 32 Hz (number) default 0 dB [-24..24] step 1 — 32 Hz band gain.
+    - 64 Hz (number) default 0 dB [-24..24] step 1 — 64 Hz band gain.
+    - 125 Hz (number) default 0 dB [-24..24] step 1 — 125 Hz band gain.
+    - 250 Hz (number) default 0 dB [-24..24] step 1 — 250 Hz band gain.
+    - 500 Hz (number) default 0 dB [-24..24] step 1 — 500 Hz band gain.
+    - 1 kHz (number) default 0 dB [-24..24] step 1 — 1 kHz band gain.
+    - 2 kHz (number) default 0 dB [-24..24] step 1 — 2 kHz band gain.
+    - 4 kHz (number) default 0 dB [-24..24] step 1 — 4 kHz band gain.
+    - 8 kHz (number) default 0 dB [-24..24] step 1 — 8 kHz band gain.
+
+- **Exciter / Aural Enhancer** `exciter`
+  - Summary: Adds presence via harmonic distortion in the high mids.
+  - Documentation: Adds presence and brightness via asymmetrical harmonic distortion in the high frequencies. Useful for bringing out a vocal, guitar or a master lacking definition. Amount controls saturation intensity, Frequency sets the high-pass cutoff, and Mix controls the dry/wet balance.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Amount (number) default 50 % [0..100] step 1 — Intensity of the asymmetrical distortion.
+    - Frequency (number) default 3000 Hz [500..10000] step 100 — High-pass cutoff after distortion.
+    - Mix (number) default 30 % [0..100] step 1 — Dry/wet balance.
 
 - **Fade** `fondu`
   - Summary: Fade in/out.
@@ -1372,6 +874,38 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Release (number) default 100 ms [1..1000] step 1 — Recovery time when signal rises above threshold.
     - Attenuation (number) default 40 dB [0..80] step 1 — Maximum floor attenuation. Gate = cut level; Expander = attenuation limit.
 
+- **Granular Freeze** `granular-freeze`
+  - Summary: Loops a grain with size and pitch control.
+  - Documentation: Extracts a small grain at the chosen position and loops it across the whole duration. Control grain size, pitch transposition and mix. Useful for creating drone textures, freeze effects or abstract granular sounds.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Grain size (number) default 50 ms [5..500] step 1 — Size of the looped grain.
+    - Pitch (number) default 0 st [-24..24] step 1 — Grain pitch shift in semitones.
+    - Position (number) default 0 % [0..100] step 1 — Position in the file where the grain is extracted.
+    - Mix (number) default 50 % [0..100] step 1 — Dry/wet balance.
+
+- **Harmonizer / Octaver** `harmonizer`
+  - Summary: Adds pitch-shifted voices (octave, fifth…) under the original.
+  - Documentation: Adds up to two pitch-shifted voices under the original signal. Set each voice's interval in semitones (12 = octave up, -12 = octave down, 7 = fifth) and its mix level. Perfect for thickening a guitar or creating simple harmonies.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Voice 1 (number) default 12 st [-24..24] step 1 — Interval of first voice in semitones. 12 = octave up, -12 = octave down, 7 = fifth.
+    - Mix 1 (number) default 30 % [0..100] step 1 — Level of first voice.
+    - Voice 2 (number) default -12 st [-24..24] step 1 — Interval of second voice in semitones.
+    - Mix 2 (number) default 30 % [0..100] step 1 — Level of second voice.
+
+- **Limiter** `limiteur`
+  - Summary: Peak limiter for mastering.
+  - Documentation: Peak limiter for mastering: instant attack, adjustable release and output ceiling. Reduces peaks above the threshold with an infinite ratio, then applies makeup gain so the ceiling reaches the target value. Ideal for gaining loudness without clipping.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Threshold (number) default -3 dB [-40..0] step 1 — Level above which limiting engages.
+    - Release (number) default 50 ms [1..1000] step 1 — Time to return to normal gain after a peak.
+    - Ceiling (number) default -1 dB [-40..0] step 0.5 — Maximum output level.
+
 - **Loop** `simple-boucle`
   - Summary: Repeats the whole signal a given number of times.
   - Documentation: Replays the whole input « Repeats » times in a row. The Fade parameter can smooth each join; at 0 ms the join is hard.
@@ -1412,11 +946,30 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Quantization (choice) default "1/16" options: None / 1/4 / 1/8 / 1/16 / 1/32 / 1/8 triplet / 1/16 triplet — Quantization grid for note onsets. Snaps notes to the chosen rhythmic grid.
     - Quantize ends (choice) default "No" options: No / Yes — If « Yes », note ends are also snapped to the grid (may shorten/lengthen notes).
 
+- **Multiband Compressor** `compresseur-multibande`
+  - Summary: 3-band compressor with independent thresholds/ratios.
+  - Documentation: Compressor split into three bands (low, mid, high). Each band is isolated by a crossover and compressed with its own threshold and ratio. Ideal for controlling lows without affecting highs, or adding punch to the mids without squashing the bass.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Low threshold (number) default -20 dB [-60..0] step 1 — Compressor threshold for the low band.
+    - Low ratio (number) default 4 ∶1 [1..20] step 0.5 — Compressor ratio for the low band.
+    - Mid threshold (number) default -20 dB [-60..0] step 1 — Compressor threshold for the mid band.
+    - Mid ratio (number) default 4 ∶1 [1..20] step 0.5 — Compressor ratio for the mid band.
+    - High threshold (number) default -20 dB [-60..0] step 1 — Compressor threshold for the high band.
+    - High ratio (number) default 4 ∶1 [1..20] step 0.5 — Compressor ratio for the high band.
+    - Attack (number) default 5 ms [0..200] step 1 — Common attack time for all bands.
+    - Release (number) default 100 ms [5..1000] step 5 — Common release time for all bands.
+    - Low freq (number) default 250 Hz [40..1000] step 10 — Crossover between low and mid bands.
+    - High freq (number) default 4000 Hz [1000..12000] step 100 — Crossover between mid and high bands.
+
 - **Noise Profile** `profil-bruit`
   - Summary: Captures the spectral profile of a noise.
   - Documentation: Analyses a noise-only passage and produces a spectral profile, to feed into « Noise Reduction ».
   - Inputs: Audio (audio)
   - Outputs: Profile (control)
+  - Parameters:
+    none
 
 - **Noise Reduction** `reduction-bruit`
   - Summary: Spectral noise subtraction.
@@ -1623,7 +1176,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Parameters:
     - Magnitude (text) default "mag * 2" — Expression for the magnitude of each spectral bin. Variables: mag, phase, freq (Hz), bin, N (FFT size), sr.
     - Phase (text) default "" — Expression for the phase of each bin (leave empty to leave unchanged). Variables: mag, phase, freq, bin, N, sr.
-    - FFT (number) default 2048 smp. [64..8192] step 64 — FFT size (rounded up to next power of 2).
+    - FFT (number) default 2048 éch. [64..8192] step 64 — FFT size (rounded up to next power of 2).
 
 - **Stereo Delay** `delay-stereo`
   - Summary: Independent left/right delay.
@@ -1645,11 +1198,22 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Position (slider) default 0 % [-100..100] step 1 — Stereo position (-100% = left, 0% = center, 100% = right).
     - Width (slider) default 100 % [0..100] step 1 — Spatial width (0% = mono, 100% = full spatialization).
 
-- **Swap Channels** `echange-channels`
+- **Stereo Width / MS** `largeur-stereo`
+  - Summary: Adjusts stereo width and Mid level.
+  - Documentation: Stereo width and Mid/Side balance control. Decodes the signal into center (Mid = L+R) and sides (Side = L-R), adjusts their gain, then re-encodes to L/R. Width = 0% gives mono, 100% preserves the original stereo image, 200% widens it. The Mid parameter lets you boost or cut the center independently (useful to make room for a vocal or kick).
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Width (number) default 100 % [0..200] step 1 — Stereo width. 0% = mono, 100% = original, 200% = widened stereo.
+    - Mid (number) default 100 % [0..200] step 1 — Mid channel gain.
+
+- **Swap Channels** `echange-canaux`
   - Summary: Swaps left/right channels.
   - Documentation: Swaps the left and right channels of a stereo signal.
   - Inputs: Audio (audio)
   - Outputs: Audio (audio)
+  - Parameters:
+    none
 
 - **Tempo Change** `changement-tempo`
   - Summary: Time-stretch via phase vocoder.
@@ -1659,6 +1223,17 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Parameters:
     - Tempo (%) (number) default 100 % [25..400] step 5 — Target tempo. 100=normal, 50=half, 200=double.
     - Window (number) default 50 ms — Analysis window size.
+
+- **Transient Shaper** `transient-shaper`
+  - Summary: Independent attack and sustain control.
+  - Documentation: Independent control of a sound's attack and sustain. Two envelope detectors (fast for attacks, slow for the body) let you boost or cut transients and sustain separately. Essential for adding punch to drums or shortening an overly long snare.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Attack (number) default 0 dB [-12..12] step 0.5 — Gain applied to transient attacks. Positive = more punch; negative = less aggressive.
+    - Sustain (number) default 0 dB [-12..12] step 0.5 — Gain applied to the sustain body. Positive = more sustain; negative = shorter.
+    - Attack time (number) default 1 ms [0.1..50] step 0.1 — Transient detector reaction time.
+    - Sustain time (number) default 100 ms [10..500] step 1 — Sustain detector reaction time.
 
 - **Tremolo** `tremolo`
   - Summary: Amplitude modulation (periodic volume variations).
@@ -1679,6 +1254,18 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Rate (slider) default 5 Hz [0.1..20] step 0.1 — Modulation speed (oscillations per second).
     - Depth (slider) default 50 % [0..100] step 1 — Pitch modulation depth (0% = none, 100% = ±2 semitones).
 
+- **Vocoder** `vocoder`
+  - Summary: Filterbank vocoder: modulator + carrier → robot voice effect.
+  - Documentation: Filterbank vocoder. Connect a voice (or any modulator) to the Modulator input and a synthesizer (or any harmonic-rich carrier) to the Carrier input. The modulator's spectrum controls the volume of each carrier band, producing the classic robot effect. Adjust the number of bands, frequency range and Q.
+  - Inputs: Modulator (audio), Carrier (audio)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Bands (number) default 8 [4..16] step 1 — Number of vocoder filter bands. More bands = more spectral precision.
+    - Min freq (number) default 100 Hz [80..1000] step 10 — Lowest band frequency.
+    - Max freq (number) default 8000 Hz [2000..16000] step 100 — Highest band frequency.
+    - Q (number) default 2 [0.5..12] step 0.1 — Bandpass filter quality factor. Higher = narrower bands.
+    - Mix (number) default 50 % [0..100] step 1 — Dry/wet balance.
+
 - **Voice Changer** `voice-changer`
   - Summary: Transforms a voice with preset effects: chipmunk, monster, robot, phone, alien, helium, ghost.
   - Documentation: Transforms a voice with preset effects from a dropdown: Chipmunk (high/cartoon), Monster (low/demonic), Robot (lowered formants + modulation), Phone (telephone bandwidth), Alien, Helium and Ghost. The processing combines pitch-shift and formant shifting for natural-sounding results.
@@ -1698,7 +1285,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Resonance (slider) default 5 Q [0.5..20] step 0.5 — Filter resonance (high Q = pronounced wah, low Q = gentle).
     - Mix (slider) default 100 % [0..100] step 1 — Mix between dry and wet signal (100% = wah only).
 
-### Generation
+### Génération
 
 - **Chord Grid** `tonal-grille`
   - Summary: Generates a full accompaniment in text-to-MIDI format.
@@ -1706,22 +1293,721 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Progression (text)
   - Outputs: Notation (text), Chords (text)
   - Parameters:
-    - Key (text) default "1/4" — Grid key (e.g. C, G, Dm, F#).
+    - Key (text) default "C" — Grid key (e.g. C, G, Dm, F#).
     - Progression (text) default "I V vi IV" — Roman numeral progression. Also accepts a space-separated list of chord symbols (e.g. C Am F G).
     - Tempo (number) default 120 BPM [40..240] step 1 — Accompaniment tempo.
     - Duration (number) default 1 t [0.25..4] step 0.25 — Duration of each chord in beats.
     - Octave (number) default 3 [2..5] step 1 — Base octave for chords.
     - Mode (choice) default "Block" options: Block / Arpeggio — Block plays all notes at once, Arpeggio plays them as eighth notes.
 
-## Visualization
+### Image
 
-### Analysis
+- **OCR** `ocr`
+  - Summary: Recognizes text in an image using Tesseract.js (multi-alphabet).
+  - Documentation: Optical character recognition (OCR) using Tesseract.js (WASM). Connect an image (PNG, JPEG…) to the input. The node recognizes text in multiple alphabets (Latin, Cyrillic, Greek, Arabic, Hebrew by default). Each language downloads its model (~2-10 MB) from the Tesseract CDN on first use. The recognized text is emitted on the 'Text' output.
+  - Inputs: Image (image)
+  - Outputs: Texte (text)
+  - Parameters:
+    - Languages (text) default "eng+fra+deu+spa+rus+ell+ara+heb" — Tesseract language codes separated by « + » (e.g. eng+fra+rus). Default: Latin, Cyrillic, Greek, Arabic, Hebrew. Each language downloads its model (~2-10 MB) from the Tesseract CDN.
+
+### Montage
+
+- **Add Silence** `ajouter-silence`
+  - Summary: Adds silence at the beginning and/or end of the track.
+  - Documentation: Adds silence at the beginning and/or end of the audio track. Independently set the silence durations before and after (in seconds, 0 to 60s). Useful for fitting a track in a mix, creating a silent intro/outro, or syncing with a reference.
+  - Inputs: Audio (audio)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Before (number) default 1 s [0..240] step 0.1 — Silence added at the beginning of the track (in seconds).
+    - After (number) default 1 s [0..240] step 0.1 — Silence added at the end of the track (in seconds).
+
+- **Audio Join** `jointure-audio`
+  - Summary: Places two tracks one after the other with a crossfade.
+  - Documentation: Puts two tracks end to end. The first fades out while the second fades in over an adjustable overlap. Zero overlap gives a plain concatenation.
+  - Inputs: Track 1 (audio), Track 2 (audio)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Overlap (number) default 2 s [0..30] step 0.1 — Crossfade duration between the end of track 1 and the start of track 2.
+
+- **Extract duration** `extraire-duree`
+  - Summary: Measures track duration and passes it along.
+  - Documentation: Produces a start=0 / duration=length position usable by nodes that accept a control input.
+  - Inputs: Audio (audio)
+  - Outputs: Audio (audio), Duration (control)
+  - Parameters:
+    none
+
+- **Extract Zone** `extraire-zone`
+  - Summary: Extracts a portion with fade and returns the Zone object.
+  - Documentation: Cuts out a portion of the track from a start and a duration, with a slight fade at the edges to avoid clicks. Produces the cut audio and a « Zone » object (start + duration) usable by « Reinsert Zone ».
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo), Zone (control)
+  - Parameters:
+    - Start (number) default 0 s [0..600] step 0.1 — Start of the extracted zone.
+    - Duration (number) default 5 s [0.1..600] step 0.1 — Duration of the extracted zone.
+    - Fade (number) default 5 ms [0..100] step 1 — Crossfade duration at edges.
+
+- **Extract Zones (Selector)** `extraire-zones-selecteur`
+  - Summary: Extracts the exact time zone from the multi-zone selector.
+  - Documentation: Extracts a precise time zone from the audio based on the zone list provided by the « Multi-Zone Selector ». Connect the selector's « Zones » output to this node's « Zones » input, and the selector's « Audio » output to the « Audio » input. Choose the zone number to extract (1 = first selected zone). The node cuts the audio at that exact position and applies edge fades. It produces two outputs: the audio of the extracted zone and the « Zone » object (start + duration) to connect to the « Zone » input of the « Reinsert Zone » node. Unlike « Zone Mask » which keeps the total duration, this node returns only the extracted zone (duration = zone duration).
+  - Inputs: Audio (audio), Zones (control)
+  - Outputs: Audio (audio), Zone (control)
+  - Parameters:
+    - Zone (number) default 1 [1..100] step 1 — Number of the zone to extract (1 = first zone selected in the multi-zone selector).
+    - Fade (number) default 5 ms [0..100] — Fade at the extracted zone edges to avoid clicks.
+
+- **Mixer** `melangeur`
+  - Summary: Mixes several tracks with adjustable levels.
+  - Documentation: Mixes several tracks into a single output. Add as many inputs as needed.
+  - Inputs: Track (audio)
+  - Outputs: Audio (audio)
+  - Parameters:
+    none
+
+- **Multi-Zone Selector** `selecteur-multi-zones`
+  - Summary: Selects multiple audio zones and passes them as a list.
+  - Documentation: Displays the waveform and lets you select several zones (drag then « Add »). The list of zones is passed on the « Zones » output.
+  - Inputs: Audio (audio)
+  - Outputs: Audio (audio), Zones (control), Duration (control)
+  - Parameters:
+    none
+
+- **Place sound on zones** `placer-sons-zones`
+  - Summary: Inserts a copy of a sound at the center of each zone onto a target track, or onto a silent track of the given duration.
+  - Documentation: Inserts a copy of the sound received on the « Sound » input at the center of each zone in the list. If a track is connected to the « Track » input, the sound is added onto that track. Otherwise, a silent track of the given duration is created. Connect the « Zones » and « Duration » outputs of the « Multi-Zone Selector » to get the zones and duration.
+  - Inputs: Sound (audio), Track (audio), Zones (control), Duration (control)
+  - Outputs: Audio (audio)
+  - Parameters:
+    none
+
+- **Reinsert Zone** `reinserer-zone`
+  - Summary: Reinserts a treated zone into the original track.
+  - Documentation: Puts a processed zone back at its original position in the full track, with a crossfade at the joins. Connect the treated extract to the « Processed zone » input, the full track to « Track », and the original zone (the « Zone » output of the « Extract Zones (Selector) » node) to the « Zone » input.
+  - Inputs: Track (audio), Processed zone (audio), Zone (control)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Fade (number) default 15 ms [0..100] — Crossfade duration at joins, to avoid an audible click.
+
+- **Track Aligner** `aligneur-piste`
+  - Summary: Aligns a track to a reference length (silence or fade).
+  - Documentation: Aligns a track's length to a reference. Input 1 (top) = reference (passed through unchanged). Input 2 (bottom) = track to align. If the track is too short: silence is added — at the start (« Before ») or end (« After »). If too long: a fade is applied — fade in (« Before », keeps the start) or fade out (« After », keeps the end). Output 1 = reference unchanged, output 2 = aligned track (same length as reference). Useful for synchronizing tracks of different durations before merging or comparing them.
+  - Inputs: Reference (audio), Track (audio)
+  - Outputs: Reference (audio), Aligned track (audio)
+  - Parameters:
+    - Position (choice) default "After" options: Before / After — Where to adjust the difference. If the track is too short: adds silence at the start (« Before ») or end (« After »). If too long: fade in (« Before », keeps the start) or fade out (« After », keeps the end).
+
+- **Zone Mask** `masque-zones`
+  - Summary: Depending on the option, mutes the selected zones or keeps only them.
+  - Documentation: Applies the zone list (from the « Multi-Zone Selector ») as a mask on the audio. « Mute zones » option: sound is cut inside the zones, the rest is kept. « Keep zones » option: only the zones are kept, the rest is cut. The track keeps its duration; an edge fade avoids clicks.
+  - Inputs: Audio (audio), Zones (control)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Action (choice) default "Mute zones" options: Mute zones / Keep zones — « Mute » silences the zones and keeps the rest; « Keep » keeps only the zones and silences the rest. The two are complementary.
+    - Fade (number) default 10 ms [0..100] — Fade applied at zone edges to avoid clicks.
+
+## Sorties
+
+### Export
+
+- **Image Export** `export-image`
+  - Summary: Saves an image to disk and returns its path.
+  - Documentation: Saves an image file to the working directory. Connect the 'Image' output of a Songsee node or any other image-producing node. The saved file path is emitted on the 'Path' output. Requires Electron.
+  - Inputs: Image (image)
+  - Outputs: Chemin (text)
+  - Parameters:
+    - Name (text) default "export.png" — Output image filename (in the working directory). The extension is adapted to the actual image format.
+
+- **SVG Export** `export-svg`
+  - Summary: Saves an SVG file to disk and returns its path.
+  - Documentation: Saves an SVG file to disk and returns its path. Connect an 'Image' output producing an SVG (e.g. the « SVG Reader ») to the input. The saved file path is emitted on the 'Path' output. The output extension is forced to .svg. Requires Electron.
+  - Inputs: SVG (image)
+  - Outputs: Chemin (text)
+  - Parameters:
+    - Name (text) default "export.svg" — Output SVG filename (in the working directory). The extension is forced to .svg.
+
+### Écoute
+
+- **A/B Comparator** `comparateur-ab`
+  - Summary: Compares two signals at matched level; toggles A/B listening.
+  - Documentation: Compares two sources (A and B) by toggling which one you hear, at matched level for a fair comparison (the louder one otherwise seems better). Ideal to judge the effect of a process: connect the original signal to A and the processed one to B.
+  - Inputs: A (audio), B (audio)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Listen (choice) default "A" options: A / B — Which input is sent to the output and heard.
+    - Match levels (choice) default "Yes" options: Yes / No — Brings the heard signal to the same peak level, for a fair comparison (the louder one otherwise seems « better »).
+
+- **Audio output** `sortie-audio`
+  - Summary: Final output. Plays the received signal and enables export.
+  - Documentation: Final output: plays the received signal, applies the volume and enables export. Also provides the track duration.
+  - Inputs: Audio (audio)
+  - Outputs: Duration (control)
+  - Parameters:
+    - Volume (number) default 100 % [0..100] — Output level, from 0 (silence) to 100%.
+
+- **Listening Point** `point-ecoute`
+  - Summary: Auditions the signal at a point in the chain without interrupting it.
+  - Documentation: Intermediate listening point: lets you audition the signal at a spot in the chain without interrupting it.
+  - Inputs: Audio (audio)
+  - Outputs: Audio (audio)
+  - Parameters:
+    none
+
+- **MIDI Listening Point** `point-ecoute-midi`
+  - Summary: Auditions the MIDI without interrupting the chain.
+  - Documentation: Intermediate listening point for MIDI: lets you audition the MIDI signal at a spot in the chain without interrupting it. The received MIDI is passed through unchanged to the output.
+  - Inputs: MIDI (midi)
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
+
+- **MIDI output** `sortie-midi`
+  - Summary: Receives a MIDI file, synthesizes it to audio and passes it along.
+  - Documentation: Receives a MIDI file, synthesizes it to audio (FM or SoundFont) and passes along the audio, the MIDI and the duration.
+  - Inputs: MIDI (midi)
+  - Outputs: Audio (audio), MIDI (midi), Duration (control)
+  - Parameters:
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
+
+- **Text Output** `sortie-texte`
+  - Summary: Displays received text and allows copying or downloading.
+  - Documentation: Displays the text received on its input (blue port). The text is shown in the node with a copy button (⧉) to paste elsewhere. Connect the output of an AI script generator, translator, chord detector, AI-generated lyrics or any other text-producing node.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    none
+
+## Autres
+
+### Génération
+
+- **Color → Sound AI** `couleur-suno-ia`
+  - Summary: Generates a Suno/Udio script via AI from 1 or 2 colors with variability.
+  - Documentation: Generates a Suno/Udio script via AI by combining color psychology and a LLM (DistilGPT-2). Select 1 or 2 colors — each color is mapped to a musical profile (emotion, mode, tempo, instruments, styles, vocals). The structured profile is then enriched by the LLM which generates a creative and unique prompt. Variability (0-100%) controls the LLM temperature: high = very creative and different scripts each time; low = scripts close to the template. The seed ensures reproducibility. The final script combines the structured profile + AI prompt + tags. Dependency: @huggingface/transformers (model download on first use, ~330 MB, cached).
+  - Inputs: none
+  - Outputs: Script (text)
+  - Parameters:
+    - Color 1 (choice) default "Blue" options: Red / Orange / Yellow / Green / Blue / Purple / Pink / Black / White / Brown / Grey — First color (psychological mapping → emotion, mode, tempo, instruments, styles).
+    - Color 2 (choice) default "(none)" options: (none) / Red / Orange / Yellow / Green / Blue / Purple / Pink / Black / White / Brown / Grey — Optional second color. If present, profiles are fused.
+    - Variability (number) default 70 % [0..100] step 1 — Controls variability of generated scripts. High = LLM is more creative; low = stays close to template.
+    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new script each run). Same seed = same script.
+
+- **Julia Processor** `julia-processor`
+  - Summary: Julia code editor with syntax highlighting for audio processing.
+  - Documentation: Julia code editor with syntax highlighting for audio, MIDI and text processing. Same architecture as the Python Processor. Variables: ARGS[2] = input WAV, ENV["ATTIC_OUTPUT_PATH"] = output WAV, ENV["ATTIC_SAMPLE_RATE"], ENV["ATTIC_CHANNELS"]. Requires Julia + WAV.jl package installed.
+  - Inputs: Audio (audio), MIDI (midi), Text (text)
+  - Outputs: Audio (audio), MIDI (midi), Text (text)
+  - Parameters:
+    - Code (text) default "# Julia Processor — traitement audio
+# Variables d'environnement :
+# - ATTIC_OUTPUT_PATH : chemin du WAV de sortie
+# - ATTIC_SAMPLE_RATE : fréquence d'échantillonnage (default: 44100)
+# - ATTIC_CHANNELS : nombre de canaux (1=mono, 2=stereo)
+# - ATTIC_TEXT_INPUT : texte d'entrée (si connecté)
+# sys.argv[2] : chemin du WAV d'entrée (si connecté)
+
+using WAV
+
+input_path = length(ARGS) >= 2 ? ARGS[2] : nothing
+output_path = get(ENV, "ATTIC_OUTPUT_PATH", "output.wav")
+sample_rate = parse(Int, get(ENV, "ATTIC_SAMPLE_RATE", "44100"))
+channels = parse(Int, get(ENV, "ATTIC_CHANNELS", "2"))
+
+if input_path !== nothing
+    audio, sr = wavread(input_path)
+    audio = Float32.(audio)
+else
+    # Pas d'entrée — générer 2s de silence
+    audio = zeros(Float32, sample_rate * 2, channels)
+end
+
+# === TRAITEMENT ===
+# Exemple : doubler le volume
+audio = audio .* 2.0
+# Éviter l'écrêtage
+audio = clamp.(audio, -1.0, 1.0)
+
+# Écrire le WAV de sortie
+wavwrite(audio, sample_rate, output_path)
+
+println("Traité: $(size(audio, 1)) samples, $channels canaux")
+" — Julia code to execute. Variables: ARGS[2] = input WAV, ENV["ATTIC_OUTPUT_PATH"] = output WAV, ENV["ATTIC_SAMPLE_RATE"], ENV["ATTIC_CHANNELS"]. Requires WAV.jl package.
+    - Timeout (number) default 30 s [5..120] step 5 — Maximum script execution time (in seconds).
+
+- **Pixeltone** `pixeltone`
+  - Summary: Converts an image to sound by mapping R, G, B to frequencies.
+  - Documentation: Converts an image to sound following the pixeltone.js principle: each pixel becomes a short sound slice whose red, green and blue channels are mapped to three frequency ranges. Adjust the duration per pixel and the RGB ranges to sculpt the result. Connect an image (generated or imported) to the input and get the audio on the output. Requires a browser environment to decode the image.
+  - Inputs: Image (image)
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Pixel duration (number) default 0.01 s [0.001..0.5] step 0.001 — Duration in seconds assigned to each image pixel. Lower values make the sound shorter.
+    - Max width (number) default 256 px [32..1024] step 1 — Maximum width of the resized image before sonification. Controls the total audio duration.
+    - Red (Hz) (text) default "100,1000" — Frequency range for the red channel, comma-separated.
+    - Green (Hz) (text) default "500,3000" — Frequency range for the green channel, comma-separated.
+    - Blue (Hz) (text) default "1000,5000" — Frequency range for the blue channel, comma-separated.
+    - Scan (choice) default "Horizontal" options: Horizontal / Vertical / Zigzag — Pixel reading order: row by row, column by column, or horizontal zigzag.
+    - Channels (choice) default "Stereo" options: Mono / Stereo — Number of output audio channels.
+    - Volume (number) default 80 % [0..100] — Output volume of the sound.
+
+- **Python Processor** `python-processor`
+  - Summary: Python code editor with syntax highlighting for audio processing.
+  - Documentation: Python code editor with syntax highlighting for audio processing. Input audio is converted to a temporary WAV and passed to the script via sys.argv[1]. The script must write the result to the path given by os.environ['ATTIC_OUTPUT_PATH']. Available variables: ATTIC_SAMPLE_RATE, ATTIC_CHANNELS. The default code reads the WAV, doubles the volume and writes the result. Requires Python + numpy installed on the machine. Python detection is automatic (python, python3, py) or via the ATTIC_PYTHON environment variable. Adjustable timeout (5-120s).
+  - Inputs: Audio (audio), MIDI (midi), Text (text)
+  - Outputs: Audio (audio), MIDI (midi), Text (text)
+  - Parameters:
+    - Code (text) default "import numpy as np
+import wave
+import os
+import sys
+
+# input_path = sys.argv[1]  (WAV d'entrée)
+# output_path = os.environ["ATTIC_OUTPUT_PATH"]  (WAV à produire)
+# sample_rate = int(os.environ.get("ATTIC_SAMPLE_RATE", 44100))
+
+input_path = sys.argv[1] if len(sys.argv) > 1 else None
+output_path = os.environ.get("ATTIC_OUTPUT_PATH", "output.wav")
+sample_rate = int(os.environ.get("ATTIC_SAMPLE_RATE", 44100))
+
+# Lire le WAV d'entrée
+if input_path:
+    with wave.open(input_path, 'rb') as w:
+        channels = w.getnchannels()
+        sr = w.getframerate()
+        frames = w.readframes(w.getnframes())
+    audio = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
+    if channels > 1:
+        audio = audio.reshape(-1, channels)
+else:
+    # Pas d'entrée — générer 2s de silence
+    audio = np.zeros(sample_rate * 2, dtype=np.float32)
+    channels = 1
+    sr = sample_rate
+
+# === TRAITEMENT ===
+# Exemple : doubler le volume
+audio = audio * 2.0
+# Éviter l'écrêtage
+audio = np.clip(audio, -1.0, 1.0)
+
+# Écrire le WAV de sortie
+if audio.ndim == 1:
+    channels = 1
+    audio_int = (audio * 32767).astype(np.int16)
+else:
+    channels = audio.shape[1]
+    audio_int = (audio * 32767).astype(np.int16)
+
+with wave.open(output_path, 'wb') as w:
+    w.setnchannels(channels)
+    w.setsampwidth(2)
+    w.setframerate(sample_rate)
+    w.writeframes(audio_int.tobytes())
+
+print(f"Traité: {len(audio)} samples, {channels} canaux")
+" — Python code to execute. Variables: sys.argv[1] = input WAV, ATTIC_OUTPUT_PATH = output WAV, ATTIC_SAMPLE_RATE, ATTIC_CHANNELS. Requires numpy + wave.
+    - Timeout (number) default 30 s [5..120] step 5 — Maximum script execution time (in seconds).
+
+### Installation
+
+- **Node Manager** `gestion-nodes`
+  - Summary: Exports a node as .zip or imports a node from a .zip.
+  - Documentation: Exports an existing node as a .zip archive or imports a node from a .zip. To export: enter the node ID, the system extracts the manifest, executer code, notice and detects dependencies, then generates a .zip. To import: select a .zip, the system decompresses, checks dependencies and installs the node in the catalog. Installed nodes are persisted and survive restarts.
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Action (choice) default "Export" options: Export / Import — Export = create a .zip of an existing node. Import = install a node from a .zip.
+    - Node to export (choice) default "" options:  — Select the node to export from the 5 most recently created. The list updates on each run.
+
+### Magenta
+
+- **Magenta Continuation** `magenta-continuation`
+  - Summary: Continues a MIDI melody with MusicRNN (melody_rnn).
+  - Documentation: Continues a MIDI melody with @magenta/music (MusicRNN melody_rnn). The model downloads on first use (~3-4 MB). Connect a MIDI file to the input; the node appends the requested steps after the input melody. Adjustable temperature, steps and quantization.
+  - Inputs: MIDI (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Continuation creativity.
+    - Steps to generate (slider) default 32 [16..128] step 1 — Number of steps to generate (1 bar 4/4 = 16 steps).
+    - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution applied to the input melody before continuation.
+
+- **Magenta Drums** `magenta-drums`
+  - Summary: Generates a neural drum loop with MusicVAE (2 bars, repeatable).
+  - Documentation: Generates a neural drum loop with @magenta/music (MusicVAE drums_2bar_nade_9_q2). The model downloads on first use (~28 MB). MIDI output; connect to a MIDI Output to listen. Temperature, Tempo and Bars parameters control the style and length.
+  - Inputs: none
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Sampling creativity. 0 = deterministic, 1 = creative, >1 = unpredictable.
+    - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
+    - Bars (slider) default 2 [1..8] step 1 — Number of bars generated. The model produces and concatenates 2-bar chunks.
+
+- **Magenta Generate Drums** `magenta-generer-batterie`
+  - Summary: Generates a drum loop with MusicVAE. An optional MIDI seed can guide the style.
+  - Documentation: Generates a drum loop with @magenta/music (MusicVAE drums_2bar_nade). The model downloads on first use (~28 MB). Without input, the node generates a random pattern. With a MIDI seed, it produces a variation. Adjustable: temperature, tempo, bars, similarity.
+  - Inputs: MIDI (optional) (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Sampling creativity.
+    - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
+    - Bars (slider) default 2 [1..8] step 1 — Number of bars generated (ignored when a seed is connected).
+    - Similarity (slider) default 0.5 [0..1] step 0.05 — Resemblance to the MIDI seed (0 = random, 1 = close to the seed).
+
+- **Magenta Generate Melody** `magenta-generer-melodie`
+  - Summary: Generates a melody from a seed MIDI file with MusicRNN (melody_rnn).
+  - Documentation: Generates a melody from a seed MIDI file with @magenta/music (MusicRNN melody_rnn). The model downloads on first use (~13 MB). Connect a MIDI to the input; the node appends the requested steps after the seed. Adjustable temperature, steps and quantization.
+  - Inputs: MIDI (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Generation creativity.
+    - Steps to generate (slider) default 32 [16..128] step 1 — Number of steps generated after the MIDI seed.
+    - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution applied to the MIDI seed before generation.
+
+- **Magenta Humanize Groove** `magenta-humaniser-groove`
+  - Summary: Humanizes a MIDI drum pattern with GrooVAE (velocity and timing variations).
+  - Documentation: Humanizes a MIDI drum pattern with @magenta/music (GrooVAE). The model downloads on first use (~16 MB). Connect a drum MIDI to the input; the node adds velocity and timing variations. Adjustable temperature and quantization.
+  - Inputs: MIDI (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Temperature (slider) default 0.5 [0..1.5] step 0.05 — Amount of variation applied (0 = little, 1.5 = very expressive).
+    - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution of the input pattern.
+
+- **Magenta Improvisation** `magenta-improvisation`
+  - Summary: Generates a piano improvisation with Piano Genie (8 virtual buttons).
+  - Documentation: Generates a piano improvisation with @magenta/music (Piano Genie). The model downloads on first use (~100 MB). Eight virtual buttons are driven by a pattern (random, walk, up, down, arpeggio) and mapped to 88 piano keys. MIDI output; connect to a MIDI Output to listen. Adjustable: duration, tempo, temperature, mode and seed.
+  - Inputs: none
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Duration (slider) default 8 s [1..30] step 0.5 — Improvisation duration in seconds.
+    - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
+    - Temperature (slider) default 1 [0..1.5] step 0.05 — Sampling creativity (0 = argmax, 1 = standard, >1 = random).
+    - Mode (choice) default "Random" options: Random / Walk / Up / Down / Arpeggio — Piano Genie button sequence (0-7). Random = random buttons, Walk = drift, Up/Down/Arpeggio = patterns.
+    - Seed (slider) default 0 [0..1000] step 1 — Random seed. 0 = random on every run.
+
+- **Magenta Interpolate MIDI** `magenta-interpoler-midi`
+  - Summary: Generates an intermediate MIDI file between two MIDI files with MusicVAE.
+  - Documentation: Generates an intermediate MIDI file between two MIDI files with @magenta/music (MusicVAE mel_2bar_small). The model downloads on first use (~18 MB). Connect two MIDI files to inputs A and B; choose the number of interpolations and the position. MIDI output.
+  - Inputs: MIDI A (midi), MIDI B (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Interpolation creativity.
+    - Interpolations (slider) default 5 [3..11] step 2 — Number of interpolation steps between the two MIDI files (odd recommended).
+    - Position (slider) default 0.5 [0..1] step 0.05 — Position of the intermediate between MIDI A (0) and MIDI B (1).
+
+### Speech to Text
+
+- **Sherpa ASR** `sherpa-asr`
+  - Summary: Local speech recognition via Sherpa-ONNX (multilingual Whisper tiny).
+  - Documentation: Local speech recognition via Sherpa-ONNX (multilingual Whisper tiny). Connect audio to the green input. Transcribed text is emitted on the blue output. The ONNX model (~100 MB) downloads from HuggingFace on first use. Runs in a dedicated Web Worker.
+  - Inputs: Audio (audio)
+  - Outputs: Text (text)
+  - Parameters:
+    - Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Russian / Japanese / Chinese / Arabic / Hindi / Korean — Language of the speech to transcribe. « Auto » lets Whisper detect the language. The model is multilingual (99 languages).
+    - Resampling quality (choice) default "High (Web Audio)" options: High (Web Audio) / Standard (linear) — Choose the resampling quality to 16 kHz. « High » uses Web Audio API (better quality) with automatic fallback to linear interpolation if needed. « Standard » keeps the original fast linear interpolation.
+    - Model cache (choice) default "Auto (kept across sessions)" options: Auto (kept across sessions) / Clear and re-download — Manage the offline cache of the ONNX model. « Auto » keeps the downloaded model across sessions (IndexedDB). « Clear and re-download » deletes the cache and forces a fresh download.
+
+- **Whisper (English)** `whisper-en`
+  - Summary: English speech recognition (OpenAI Whisper base).
+  - Documentation: English speech recognition using OpenAI Whisper (base). Connect an audio signal (green port) — e.g. an « Audio Input » or « Recorder » node. The model transcribes the speech to text and outputs it on the text output (blue port). The model downloads from HuggingFace on first use (~75 MB, cached). Runs in a Web Worker. Audio is automatically mixed to mono and resampled to 16 kHz.
+  - Inputs: Audio (audio)
+  - Outputs: Text (text)
+  - Parameters:
+    none
+
+- **Whisper (Multilingual)** `whisper-multilingue`
+  - Summary: Multilingual speech recognition (OpenAI Whisper, 99 languages).
+  - Documentation: Multilingual speech recognition using OpenAI Whisper Large v2 (99 languages). Connect an audio signal (green port). Choose the language (or « Auto » for automatic detection) and the translation-to-English option. The transcribed text is output on the text output (blue port). The model downloads on first use (~1.5 GB, cached) — the first transcription is slower. Runs in a Web Worker.
+  - Inputs: Audio (audio)
+  - Outputs: Text (text)
+  - Parameters:
+    - Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Russian / Japanese / Chinese / Arabic / Hindi / Korean — Language of the speech to transcribe. « Auto » = automatic detection.
+    - Translate (choice) default "No" options: No / Yes — If « Yes », translates the speech to English instead of transcribing in its original language.
+
+### Texte
+
+- **AI Script Generator** `generateur-script-ia`
+  - Summary: Generates a prompt for a music AI (Suno, Udio…) by randomly combining instruments, styles, emotions and vocal ranges.
+  - Documentation: Generates a structured prompt for a music AI app (Suno, Udio…). Connect the text outputs of « Instrument Names », « Musical Styles », « Emotions » and « Vocal Ranges » nodes to the 4 corresponding inputs. The node randomly picks a configurable number of items from each list and composes a script with: style, instruments, emotions, vocals, a sentence prompt and tags. A seed allows reproducing a draw. Inputs are optional — if one is not connected, it is simply ignored.
+  - Inputs: Instruments (text), Styles (text), Emotions (text), Tessituras (text)
+  - Outputs: Script (text)
+  - Parameters:
+    - Instruments (number) default 3 [0..10] step 1 — Number of instruments to randomly pick from the input.
+    - Styles (number) default 2 [0..5] step 1 — Number of musical styles to pick.
+    - Emotions (number) default 2 [0..5] step 1 — Number of emotions to pick.
+    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = random each run).
+
+- **Cover Art Generator** `generateur-pochette`
+  - Summary: Generates procedural album cover art from a prompt + title.
+  - Documentation: Generates procedural album cover art via canvas synthesis — offline, instant, no GPU or download. Enter a prompt (colors derived from keywords: fire/red, water/blue, nature/green, night/black, day/yellow, dream/purple, earth/brown…), a title and artist (inserted in the image with typography), choose a visual style (minimalist, geometric, waves, grain, concentric, bauhaus) and a seed. The canvas generates a downloadable 512×512 PNG. Ideal for quickly creating stylish covers in the indie/minimalist spirit. The seed allows reproducing the exact same cover.
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Prompt (text) default "dark ambient night mysterious" — Style description (colors derived from keywords: fire/red, water/blue, nature/green, night/black, day/yellow, dream/purple, earth/brown…).
+    - Title (text) default "Album" — Album title (inserted in the image).
+    - Artist (text) default "" — Artist name (inserted below the title).
+    - Style (choice) default "Bauhaus" options: Minimalist / Geometric / Waves / Grain / Concentric / Bauhaus — Visual style. Minimalist = simple gradient; Geometric = shape grid; Waves = layered waves; Grain = noisy texture; Concentric = circles; Bauhaus = primary shapes.
+    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new each run). Same seed = same cover.
+
+- **DistilGPT-2** `gpt2-paroles`
+  - Summary: Generates text via AI (DistilGPT-2, English).
+  - Documentation: Generates text via AI using DistilGPT-2 (Transformers.js, ONNX). Connect a « Text Source » or enter a prompt directly. The model generates text from the prompt (English for best results). Adjust length (30-300 tokens), creativity (temperature 0.1-1.5) and repetition penalty. The model downloads from HuggingFace on first use (~330 MB, cached). Runs in a Web Worker. Ideal for sparking inspiration or generating unusual text.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - Prompt (text) default "Write a creative text about love and rain:
+" — Seed prompt (English for best results). E.g. « Write a creative text about the ocean: »
+    - Length (number) default 100  tokens [30..300] step 10 — Maximum number of generated tokens (~0.75 word/token).
+    - Temperature (number) default 0.9 [0.1..1.5] step 0.1 — Temperature. High = more creative/random; low = more predictable.
+    - Repetition penalty (number) default 1.3 [1..2] step 0.1 — Repetition penalty. High = avoids repeating the same words.
+
+- **Emotions** `emotions`
+  - Summary: Outputs a collection of human emotions by category as text.
+  - Documentation: Outputs a collection of human emotions on its « Text » output (about 160, grouped by category: joy/happiness, sadness/melancholy, anger/frustration, fear/anxiety, love/tenderness, surprise/wonder, disgust/rejection, mixed/complex). Handy for track tagging, sentiment classification or as a text source.
+  - Inputs: none
+  - Outputs: Text (text)
+  - Parameters:
+    - Category (choice) default "All" options: All / Joy/Happiness / Sadness/Melancholy / Anger/Frustration / Fear/Anxiety / Love/Tenderness / Surprise/Wonder / Disgust/Rejection / Mixed/Complex — Filters the list by emotion category.
+    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
+
+- **Instrument Names** `noms-instruments`
+  - Summary: Outputs a long list of musical instrument names as text.
+  - Documentation: Outputs a list of musical instrument names on its « Text » output (about a hundred, grouped by family: strings, woodwinds, brass, percussion, keyboards, electronic, voice & world). Pick a family to filter, and the format (comma, newline, bullets). Handy as a text or reference source.
+  - Inputs: none
+  - Outputs: Text (text)
+  - Parameters:
+    - Family (choice) default "All" options: All / Strings / Woodwinds / Brass / Percussion / Keyboards / Electronic / Voice & World — Filters the list by instrument family.
+    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
+
+- **Lyrics Generator** `generateur-paroles`
+  - Summary: Generates structured song lyrics (verse, chorus, bridge) without AI.
+  - Documentation: Generates structured song lyrics (verse, chorus, bridge, outro) without an AI model — using templates and random word selection from dictionaries. Enter a theme, an emotion, choose the language (FR/EN) and the number of lines per section. The structure varies randomly (4 models). Each line is generated from 12 sentence templates combining subjects, verbs, objects, adjectives, places, emotions and connectors. The seed allows reproducing the exact same lyrics. Instant, offline, no download. Output to connect to a Text Output or TTS node.
+  - Inputs: none
+  - Outputs: Text (text)
+  - Parameters:
+    - Theme (text) default "Love" — Main theme of the song (e.g. love, the sea, freedom).
+    - Emotion (text) default "hope" — Dominant emotion (e.g. hope, sadness, anger).
+    - Language (choice) default "French" options: French / English — Language of generated lyrics.
+    - Lines/section (number) default 4 [2..8] step 1 — Number of lines per section (verse, chorus).
+    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new each run). Same seed = same lyrics.
+
+- **Multilingual Lyrics (AI)** `nllb-paroles`
+  - Summary: Generates lyrics in English via DistilGPT-2 then translates them to the chosen language.
+  - Documentation: Generates multilingual lyrics via AI in two steps: (1) DistilGPT-2 generates lyrics in English from the prompt, (2) OPUS-MT translates the lyrics to the chosen target language (French, Spanish, German, Italian, Portuguese, Russian, Japanese, Chinese, Arabic, Hindi). Connect a « Text Input » or enter a prompt in English for best results. First use downloads DistilGPT-2 (~330 MB) then the translation model (~30 MB), both cached. If translation fails, the English lyrics are returned. Runs in Web Workers.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - Prompt (text) default "Write a song about the sea and freedom:
+" — Seed prompt (English for best results).
+    - Target language (choice) default "French" options: French / Spanish / German / Italian / Portuguese / Russian / Japanese / Chinese / Arabic / Hindi — Translation language. Lyrics are generated in English then translated.
+    - Length (number) default 80  tokens [30..200] step 10 — Maximum number of generated tokens.
+    - Temperature (number) default 0.9 [0.1..1.5] step 0.1 — Temperature. High = more creative; low = more predictable.
+
+- **Musical Styles** `styles-musicaux`
+  - Summary: Outputs a large collection of musical styles by category as text.
+  - Documentation: Outputs a large collection of musical styles on its « Text » output (over 200, grouped by category: rock, metal, pop, electronic, hip-hop/rap, jazz, blues/soul/funk, country/folk, reggae/latin, classical/contemporary, world/traditional). Pick a category to filter, and the format (comma, newline, bullets). Handy as a text source, for tagging or classification.
+  - Inputs: none
+  - Outputs: Text (text)
+  - Parameters:
+    - Category (choice) default "All" options: All / Rock / Metal / Pop / Electronic / Hip-Hop/Rap / Jazz / Blues/Soul/Funk / Country/Folk / Reggae/Latin / Classical/Contemporary / World/Traditional — Filters the list by musical style category.
+    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
+
+- **Ollama LLM** `ollama-llm`
+  - Summary: Generates text via a local Ollama model (Llama, Qwen, Mistral…).
+  - Documentation: Queries a local Ollama server (port 11434). Install Ollama (ollama.com), run « ollama serve », then pull a model: « ollama pull llama3.2 » or « ollama pull qwen2.5 ». The prompt comes from the parameter, or from the text input if connected. Attic downloads no model — Ollama manages everything, outside the renderer.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - Model (text) default "qwen3:4b" — Installed Ollama model name (see « ollama list »). E.g. llama3.2, qwen3:4b, mistral, phi3.
+    - Prompt (text) default "Write the lyrics of a short song about the sea and freedom." — Instruction sent to the model. Ignored if a text input is connected.
+    - Temperature (number) default 0.8 [0..2] step 0.1 — Creativity. High = more varied/random; low = more deterministic.
+    - Max tokens (number) default 4096 [32..8192] step 32 — Maximum response length (num_predict). Models with thinking mode (Qwen3) need more tokens.
+    - Timeout (number) default 600 s [30..1800] step 30 — Timeout before aborting. The FIRST call to a model must load it into memory: allow several minutes for a large model (Qwen3.6 = 24 GB). Subsequent calls are much faster while the model stays resident.
+
+- **OPUS-MT Translation** `traduction-opus`
+  - Summary: Translates text between language pairs (OPUS-MT, lightweight model).
+  - Documentation: Translates text between language pairs using OPUS-MT (Helsinki-NLP, Marian models). Connect a « Text Source » node to the input (blue port). Choose the language pair (18 pairs available: French↔English, English↔Spanish, German, Italian, Japanese, Chinese, Russian, Portuguese, Dutch, Arabic, Hindi). Each pair uses a dedicated lightweight model (~30 MB) that downloads on first use and is cached. Runs in a Web Worker. Fast direct text→text translation.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - Pair (choice) default "fr-en" options: French → English / English → French / English → Spanish / Spanish → English / English → German / German → English / English → Italian / Italian → English / English → Japanese / Japanese → English / English → Chinese / Chinese → English / English → Russian / Russian → English / English → Portuguese / English → Dutch / English → Arabic / English → Hindi — Source → target language pair. Each pair uses a dedicated OPUS-MT model (~30 MB).
+
+- **Prompt → graph** `prompt-vers-graphe`
+  - Summary: Generates a node graph from a natural language text prompt.
+  - Documentation: Generates a node graph on the canvas from a natural language prompt. Enter a description (e.g. « stereo delay with short feedback on a hall reverb then compressor and output ») or connect a « Text Source » node. The parser recognizes ~40 keywords in French and English: sources (audio input, noise, oscillator, sequencers, reservoir, MusicGen…), effects (delay, reverb, distortion, compressor, filter, EQ, bitcrusher, gate, de-esser, ring mod…), analysis (spectrum, spectrogram, VU-meter, chords…) and outputs (audio output, MP3, WAV, listening point). Detected nodes are chained (source → effects → analysis → output) and added to the canvas. Magical for discovering the app's possibilities without knowing the catalog.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - Prompt (text) default "stereo delay with feedback on hall reverberation, then compressor and audio output" — Natural language description of the graph to generate. The parser automatically recognizes all installed nodes (names, synonyms, aliases). Newly installed nodes (.zip or meta-components) are recognized without restart.
+
+- **Qwen2.5-0.5B** `qwen2.5-lyrics`
+  - Summary: Generates text via AI using the Qwen2.5-0.5B model (multilingual).
+  - Documentation: Generates text via AI using the Qwen2.5-0.5B model (Transformers.js, ONNX). Connect a « Text Input » or enter a prompt directly. The model supports several languages, but English works best. Adjust length (30-300 tokens), creativity (temperature 0.1-1.5) and repetition penalty. The model downloads from HuggingFace on first use (~500 MB, cached). Runs in a Web Worker. This is a separate model from DistilGPT-2, newer and multilingual.
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - Prompt (text) default "Write a creative text about love and rain:" — Seed prompt. English works best, but the model supports several languages.
+    - Length (number) default 120  tokens [30..300] step 10 — Maximum number of generated tokens.
+    - Temperature (number) default 0.9 [0.1..1.5] step 0.1 — Temperature. High = more creative; low = more predictable.
+    - Repetition penalty (number) default 1.3 [1..2] step 0.1 — Repetition penalty. High = avoids repeating the same phrases.
+
+- **Text Reservoir** `reservoir-textuel`
+  - Summary: Generates text via random neural networks (emergence, no training).
+  - Documentation: Generates text via random neural networks (Reservoir Computing), with no training or dataset. A reservoir of a few neurons with random weights circulates impulses. Activations are mapped to alphabet letters to produce emergent words. The result is « alien » text — words that don't exist but have a coherent phonetic structure. Inspired by Allendia/EVY applied to language. Parameters: neurons (5-50), connectivity, memory, word count, alphabet (Latin, vowels-first, French with accents), seed word and seed. Useful for generating song titles, phonetic lyrics or concrete poetry.
+  - Inputs: none
+  - Outputs: Text (text)
+  - Parameters:
+    - Neurons (number) default 15 [5..50] step 1 — Number of neurons. Few = short/repetitive words; many = complex words.
+    - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons. Low = simple words; high = dense words.
+    - Memory (number) default 30 % [0..100] step 1 — Leaking rate. High = long memory, slowly evolving words; low = brief reactions.
+    - Words (number) default 20 [5..100] step 1 — Number of words to generate.
+    - Alphabet (choice) default "Full (a-z)" options: Full (a-z) / Vowels-first / French (a-z + accents) — Alphabet used for generation.
+    - Seed word (text) default "" — Starting word (optional).
+    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new network each run).
+
+- **Vocal Ranges** `tessitures-voix`
+  - Summary: Outputs a collection of vocal ranges as text (men, women, children).
+  - Documentation: Outputs a collection of vocal ranges on its « Text » output, grouped by category (men, women, children). Each range includes its approximate note span (low to high). Covers classical lyric categories (bass, baritone, tenor, contralto, mezzo-soprano, soprano and their subtypes) as well as children's voices.
+  - Inputs: none
+  - Outputs: Text (text)
+  - Parameters:
+    - Group (choice) default "All" options: All / Men / Women / Children — Filters the list by group: men, women or children.
+    - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
+
+- **Whisper Translation** `traduction-whisper`
+  - Summary: Translates text from any language to English (via TTS + Whisper).
+  - Documentation: Translates text from any language to English by chaining a TTS (text → audio) then Whisper in translate mode (audio → English text). Connect a « Text Source » node to the input (blue port, minimum 35 characters). Choose the input text language to guide the intermediate TTS. The translated English text is output on the blue port. Useful for translation without a direct translation model — Whisper understands 99 languages. First run downloads TTS + Whisper models (~1.6 GB total, cached).
+  - Inputs: Text (text)
+  - Outputs: Text (text)
+  - Parameters:
+    - TTS Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Romanian / Polish / Russian — Language of the input text (for the intermediate TTS). « Auto » = English default.
+
+### Théorie
+
+- **Chord** `tonal-accord`
+  - Summary: Detects the chord name from its notes.
+  - Documentation: Detects a chord name from a list of notes. Example: C E G → C major. Accepts notes separated by spaces, commas or semicolons.
+  - Inputs: Notes (text)
+  - Outputs: Name (text)
+  - Parameters:
+    - Notes (text) default "C E G" — Chord notes separated by spaces (e.g. C E G, F A C E).
+
+- **Progression** `tonal-progression`
+  - Summary: Generates a chord progression from a key and roman numerals.
+  - Documentation: Generates a chord progression from a key and roman numerals. Example: C + I V vi IV → C G Am F. Roman numerals accept uppercase (major chords) and lowercase (minor chords).
+  - Inputs: Tonic (text)
+  - Outputs: Chords (text)
+  - Parameters:
+    - Key (text) default "C" — Progression key (e.g. C, G, Dm, F#).
+    - Progression (text) default "I V vi IV" — Roman numeral progression (e.g. I V vi IV, ii V I).
+
+- **Scale** `tonal-gamme`
+  - Summary: Lists the notes of a scale from a tonic and a scale type.
+  - Documentation: Lists the notes of a chosen scale. Example: C major → C D E F G A B. Available types include major, minor, dorian, mixolydian, lydian, phrygian and locrian.
+  - Inputs: Tonic (text)
+  - Outputs: Notes (text)
+  - Parameters:
+    - Tonic (text) default "C" — Starting tonic (e.g. C, D#, F#).
+    - Type (choice) default "major" options: major / minor / dorian / mixolydian / lydian / phrygian / locrian — Scale type.
+
+- **Transpose** `tonal-transposer`
+  - Summary: Transposes a note or chord by a given interval.
+  - Documentation: Transposes a note by a given interval. Example: C4 + 2M → D4. Uses Tonal interval notation (1P, 2m, 2M, 3m, 3M, 4P, 5P, 6m, 6M, 7m, 7M, 8P).
+  - Inputs: Note (text)
+  - Outputs: Transposed (text)
+  - Parameters:
+    - Note (text) default "C4" — Note to transpose (e.g. C4, D#3, F#5).
+    - Interval (choice) default "2M" options: 1P / 2m / 2M / 3m / 3M / 4P / 4A / 5P / 6m / 6M / 7m / 7M / 8P — Transposition interval (2M = whole tone, 3m = minor third, 3M = major third, etc.).
+
+## Collections
+
+### Conversion
+
+- **MIDI→MP3 conversion** `collection-midi-vers-mp3`
+  - Summary: Converts a folder of MIDI files to MP3.
+  - Documentation: Batch-processes a folder: synthesizes all MIDI files and exports them as MP3 in the output folder (Electron).
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Input folder (dossier) default "" — Folder containing the files to process.
+    - Output folder (dossier) default "" — Folder where the converted files are written.
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
+    - Quality (number) default 192 kbps [64..320] — MP3 encoding bitrate, in kbps (higher = better quality, larger file).
+
+- **MP3→WAV conversion** `collection-mp3-vers-wav`
+  - Summary: Converts a folder of MP3 files to WAV.
+  - Documentation: Batch-processes a folder: converts all MP3 files to WAV in the output folder (Electron).
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Input folder (dossier) default "" — Folder containing the files to process.
+    - Output folder (dossier) default "" — Folder where the converted files are written.
+
+- **WAV→MP3 conversion** `collection-vers-mp3`
+  - Summary: Converts a folder of audio files to MP3.
+  - Documentation: Batch-processes a folder: converts all audio files (WAV, OGG…) to MP3 in the output folder (Electron).
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Input folder (dossier) default "" — Folder containing the files to process.
+    - Output folder (dossier) default "" — Folder where the converted files are written.
+    - Quality (number) default 192 kbps [64..320] — MP3 encoding bitrate, in kbps (higher = better quality, larger file).
+
+### Export
+
+- **Exhibition Gallery** `galerie-exposition`
+  - Summary: Generates a visual HTML gallery with procedural cover art from a directory of MP3 files.
+  - Documentation: Generates a visual HTML gallery with cover art from a directory of MP3 files. Each track cover is extracted from the MP3's ID3 tag if available, otherwise procedurally generated (SVG). Requires Electron.
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Title (text) default "My gallery" — Title displayed at the top of the gallery.
+    - MP3 directory (dossier) default "" — Path to the directory containing MP3 files (.mp3 only).
+    - Output directory (dossier) default "" — Directory where to generate the gallery (index.html + copied MP3s).
+    - Visual seed (number) default 0 [0..99999] step 1 — Seed for procedural cover art (0 = random). Same seed = same covers.
+
+- **Sound Map** `carte-sonore`
+  - Summary: Loads an audio folder and generates an interactive HTML map of a fictional city, openable in a browser.
+  - Documentation: Loads a folder of audio files and generates a fictional city map on each run. Colored points are placed on the map: click a point to hear the associated sound. Parameters: Path (folder), Seed (reproducibility of the city), Points (maximum number of sounds shown). Requires Electron.
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Path (dossier) default "music collection" — Source audio folder.
+    - Output folder (dossier) default "" — Folder where index.html and the sounds will be generated.
+    - Title (text) default "Sound Map" — Title of the HTML page.
+    - Seed (slider) default 0 [0..9999] step 1 — City seed (0 = new city each run).
+    - Points (slider) default 20 [1..200] step 1 — Maximum number of sound points on the map.
+
+## Méta-composants
+
+### Frontière
+
+- **▸ Exposed input** `__entree-frontiere`
+  - Summary: Exposed input point of a meta-component.
+  - Documentation: Inside a meta-component, connect this block to an inner node's input: it creates an exposed input on the meta. Type is inherited from the connected port.
+  - Inputs: none
+  - Outputs: Input (audio)
+  - Parameters:
+    none
+
+- **Exposed output ◂** `__sortie-frontiere`
+  - Summary: Exposed output point of a meta-component.
+  - Documentation: Inside a meta-component, connect an inner node's output to this block: it creates an exposed output on the meta. Type is inherited from the connected port.
+  - Inputs: Output (audio)
+  - Outputs: none
+  - Parameters:
+    none
+
+## Visualisation
+
+### Analyse
 
 - **Analysis Player** `lecteur-analyse`
   - Summary: Displays an analysis result and allows listening.
   - Documentation: Displays an analysis result and lets you listen to the associated audio.
   - Inputs: Audio (audio), Analysis (text)
   - Outputs: Audio (audio)
+  - Parameters:
+    none
 
 - **Attractor / IFS** `attracteur-ifs`
   - Summary: Renders a chaotic attractor or IFS as image + audio.
@@ -1742,7 +2028,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Audio duration (number) default 4 s [1..30] step 0.5 — Duration of the sound generated from the trajectory.
     - Base frequency (number) default 220 Hz [20..2000] step 1 — Base frequency for sonifying the X/Y coordinates.
     - Pitch range (number) default 24 demi-tons [0..48] step 1 — Pitch range in semitones of the audio pitch modulation.
-    - Audio decimation (number) default 1 pts/smp [1..100] step 1 — One audio point out of N is used to slow down the frequency variation.
+    - Audio decimation (number) default 1 pts/éch [1..100] step 1 — One audio point out of N is used to slow down the frequency variation.
     - Audio volume (number) default 80 % [0..100] step 1 — Output audio signal volume.
 
 - **Audio Analysis** `analyse-audio`
@@ -1750,6 +2036,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: Estimates the tempo, key and type (song / instrumental) of the track and produces a text description.
   - Inputs: Track (audio)
   - Outputs: Audio (audio), Analysis (text)
+  - Parameters:
+    none
 
 - **Chord Detector** `detecteur-accords`
   - Summary: Detects the chord progression in the audio signal.
@@ -1764,6 +2052,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: The inverse of the « Color Combination » node: listens to the audio signal and derives a palette of 6 colors from the spectrum. The spectrum is divided into 6 bands (Sub, Bass, Low-Mid, Mid, High, Air) and each band is mapped to an HSL color: lows = warm colors (red/orange), mids = green, highs = cool colors (blue/violet). The brightness of each color = the band's energy. Educational: « see » the timbre — a bright sound will have dominant cool colors, a bass-heavy sound warm colors. Connect it after a filter, EQ or oscillator to visualize how processing modifies the spectrum.
   - Inputs: Audio (audio)
   - Outputs: Audio (audio)
+  - Parameters:
+    none
 
 - **Genre Classifier** `classificateur-genre`
   - Summary: Identifies the musical genre of a song via AI or heuristics.
@@ -1780,8 +2070,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Audio (audio)
   - Outputs: Audio (audio), RMS (text)
   - Parameters:
-    - Window (number) default 2048 smp. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
-    - Hop (number) default 1024 smp. [64..4096] step 64 — Hop size between analysis frames.
+    - Window (number) default 2048 éch. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
+    - Hop (number) default 1024 éch. [64..4096] step 64 — Hop size between analysis frames.
     - Aggregation (choice) default "Average" options: Average / Median / Maximum — Aggregation method for the per-frame values.
 
 - **Songsee Visualizer** `visualisation-songsee`
@@ -1791,10 +2081,10 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: Image (image)
   - Parameters:
     - Visualization (choice) default "All" options: All / spectrogram / mel / chroma / hpss / selfsim / loudness / tempogram / mfcc / flux — Songsee visualization mode. 'All' renders a grid of all 9 modes.
-    - Palette (choice) default "classic" — Color palette applied to the spectrogram.
+    - Palette (choice) default "classic" options: classic / magma / inferno / viridis / gray / claw — Color palette applied to the spectrogram.
     - Width (number) default 1920 px [640..3840] step 1 — Width of the generated image.
     - Height (number) default 1080 px [480..2160] step 1 — Height of the generated image.
-    - Format (choice) default "JPEG" — Output image format.
+    - Format (choice) default "JPEG" options: JPEG / PNG — Output image format.
     - Start (number) default 0 s [0..3600] step 0.1 — Start time of the analyzed region (seconds). 0 = from beginning.
     - Duration (number) default 0 s [0..3600] step 0.1 — Duration of the analyzed region (seconds). 0 = whole file.
 
@@ -1802,10 +2092,10 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Summary: Computes the spectral centroid of the signal using the Meyda library.
   - Documentation: Computes the spectral centroid of the signal using the Meyda library. The centroid is the « center of gravity » of the spectrum: a high value indicates a bright / trebly sound, a low value a dark / bass-heavy sound. The input audio is passed through unchanged on the Audio output; the Centroid output emits a textual value in Hz (mean, median or maximum of the per-frame centroids).
   - Inputs: Audio (audio)
-  - Outputs: Audio (audio), Centroid (text)
+  - Outputs: Audio (audio), Centroïde (text)
   - Parameters:
-    - Window (number) default 2048 smp. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
-    - Hop (number) default 1024 smp. [64..4096] step 64 — Hop size between analysis frames.
+    - Window (number) default 2048 éch. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
+    - Hop (number) default 1024 éch. [64..4096] step 64 — Hop size between analysis frames.
     - Aggregation (choice) default "Average" options: Average / Median / Maximum — Aggregation method for the per-frame values.
 
 - **Spectral Rolloff (Meyda)** `rolloff-spectral-meyda`
@@ -1814,8 +2104,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Audio (audio)
   - Outputs: Audio (audio), Rolloff (text)
   - Parameters:
-    - Window (number) default 2048 smp. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
-    - Hop (number) default 1024 smp. [64..4096] step 64 — Hop size between analysis frames.
+    - Window (number) default 2048 éch. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
+    - Hop (number) default 1024 éch. [64..4096] step 64 — Hop size between analysis frames.
     - Aggregation (choice) default "Average" options: Average / Median / Maximum — Aggregation method for the per-frame values.
 
 - **Spectrogram** `spectrogramme`
@@ -1841,12 +2131,16 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: Measures and displays audio levels in real time. Four vertical bargraphs: RMS (average level in dBFS), Peak (in dBFS), True Peak (4× interpolated peak in dBTP, to detect inter-sample peaks) and LUFS (ITU-R BS.1770 loudness with K-weighting filter). Also shows the crest factor (peak − RMS, indicates dynamics), dynamic range (approximate LRA) and min/max momentary LUFS. The signal is passed through unchanged. Useful for checking levels before export, comparing mixes or calibrating equipment.
   - Inputs: Audio (audio)
   - Outputs: Audio (audio), Mesures (text)
+  - Parameters:
+    none
 
 - **Waveform Viewer** `visualiseur-forme-onde`
   - Summary: Displays the waveform with zoom and scrollbar.
   - Documentation: Displays the waveform of the received signal, with wheel zoom, and passes it through unchanged.
   - Inputs: Audio (audio)
   - Outputs: Audio (audio), Duration (control)
+  - Parameters:
+    none
 
 - **ZCR (Meyda)** `zcr-meyda`
   - Summary: Counts zero crossings per frame using Meyda.
@@ -1854,8 +2148,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Audio (audio)
   - Outputs: Audio (audio), ZCR (text)
   - Parameters:
-    - Window (number) default 2048 smp. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
-    - Hop (number) default 1024 smp. [64..4096] step 64 — Hop size between analysis frames.
+    - Window (number) default 2048 éch. [64..8192] step 64 — Analysis window size (rounded up to the next power of 2).
+    - Hop (number) default 1024 éch. [64..4096] step 64 — Hop size between analysis frames.
     - Aggregation (choice) default "Average" options: Average / Median / Maximum — Aggregation method for the per-frame values.
 
 ### Image
@@ -1865,6 +2159,8 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Documentation: Displays an image received on its input and passes it through unchanged on its output. Useful for previewing any intermediate image in the graph (spectrogram, attractor, etc.) without breaking the chain. The output can be connected to an Image Export, a Pixeltone, or another processing node.
   - Inputs: Image (image)
   - Outputs: Image (image)
+  - Parameters:
+    none
 
 ### Notation
 
@@ -1875,7 +2171,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: SVG (text)
   - Parameters:
     - Chords (text) default "C Am F G" — Chords to display, separated by spaces. Also accepts a roman numeral progression if a key is set.
-    - Key (text) default "1/4" — Key to interpret a roman numeral progression.
+    - Key (text) default "C" — Key to interpret a roman numeral progression.
     - Measures per line (number) default 4 [1..8] step 1 — Number of measures per line.
     - Width (number) default 500 px [200..1000] step 10 — SVG width.
     - Height (number) default 200 px [100..600] step 10 — SVG height.
@@ -1887,7 +2183,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: SVG (text)
   - Parameters:
     - Progression (text) default "I V vi IV" — Roman numeral progression or chord symbols (e.g. C Am F G).
-    - Key (text) default "1/4" — Progression key.
+    - Key (text) default "C" — Progression key.
     - Clef (choice) default "treble" options: treble / bass / alto / tenor — Staff clef.
     - Width (number) default 500 px [200..1000] step 10 — SVG width.
     - Height (number) default 160 px [100..400] step 10 — SVG height.
