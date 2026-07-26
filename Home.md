@@ -4,7 +4,7 @@ This software is a sound processing studio designed for non-professionals. It is
 
 Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy around 1G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some are heavy, so just be patient. It's only the first time. It is particularly the case with the Whisper multilingual speech to text (hours needed). You can use the software without them at all. It is only 5 components among 180.
 
-setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/tag/v2.0)
+setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v2.0/Attic.Setup.2.0.0.exe)
 
 
 <img width="824" height="354" alt="image" src="https://github.com/user-attachments/assets/4667cd71-4980-40e5-9de4-be6f5ba93079" />
