@@ -96,7 +96,7 @@ I want my voice sounds like a trumpet
 
 From JPEG scan of a book to Audio listening in an other language
 
-<img width="1315" height="479" alt="image" src="https://github.com/user-attachments/assets/39c26bee-e71b-45a0-92cd-ab81511e7929" />
+<img width="1184" height="432" alt="image" src="https://github.com/user-attachments/assets/24beb972-7147-4019-b362-25304c4ff461" />
 
 
 
