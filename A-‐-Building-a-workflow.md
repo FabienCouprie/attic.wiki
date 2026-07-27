@@ -10,4 +10,6 @@ Notice that some components have not integrated player, in that case, just like 
 
 Hover over the red cross icon zone of each component and click on it if you want to delete the link.
 <img width="629" height="369" alt="first_workflow" src="https://github.com/user-attachments/assets/94f0d43d-4bb0-46a4-b5df-4fd5d6af18a1" />
+
+____
 <img width="702" height="430" alt="first_workflow2" src="https://github.com/user-attachments/assets/4559c9d4-1712-4924-bfae-cba4cb298497" />
