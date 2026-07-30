@@ -1,6 +1,6 @@
 # Component Dictionary (English)
 
-This document lists all **194** components available in the Attic catalog, grouped by category and subcategory. Names, descriptions and parameter documentation are in English only.
+This document lists all **204** components available in the Attic catalog, grouped by category and subcategory. Names, descriptions and parameter documentation are in English only.
 
 ## Entrées
 
@@ -2209,3 +2209,4 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Tuning (choice) default "Standard guitar" options: Standard guitar / Ukulele / Bass — Tuning displayed in title (notation remains string-fret).
     - Width (number) default 500 px [200..1000] step 10 — SVG width.
     - Height (number) default 160 px [100..400] step 10 — SVG height.
+
