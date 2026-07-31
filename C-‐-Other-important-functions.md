@@ -17,5 +17,5 @@ You can play midi files, with the midi player component. If you want to use a sp
 Notice : attic accepts only sf2 soundfont format for midi instruments. I recommend to install soundfonts to use the program fully. You have one open source soundfont in the installation directory : C:\Program Files\Attic\resources\sf2
 
 # Output sounds
-With audio output component you can save your new tracks with the .wav format.
-With wav ->MP3 component you can save your new tracks with the .mp3 format.
+* With audio output component you can save your new tracks with the .wav format.
+* With wav ->MP3 component you can save your new tracks with the .mp3 format.
