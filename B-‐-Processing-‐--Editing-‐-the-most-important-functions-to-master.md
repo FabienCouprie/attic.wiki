@@ -22,7 +22,8 @@ A zone has been selected, the component zone mask cut the zone. You can see that
 The zone mask component has a option, it's removing the selected zones or it can keep them only.
 
 
-<img width="783" height="415" alt="zonemask2" src="https://github.com/user-attachments/assets/dcc2cb79-208b-4da2-9989-cfe542011910" />
+<img width="1004" height="358" alt="image" src="https://github.com/user-attachments/assets/a51d9e15-75f2-48d2-a484-bc3844a4a0aa" />
+
 
 
 If you want to put a sound on the zones, the use the Place sound on zones component as below :
