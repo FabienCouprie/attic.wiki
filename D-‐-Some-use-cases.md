@@ -18,7 +18,7 @@ Use the AI separator component
 
 **I want to change my voice into a robot one.**
 
-<img width="747" height="313" alt="image" src="https://github.com/user-attachments/assets/ad9f57ad-4fb5-4624-80bb-5fcdc224aa6b" />
+<img width="868" height="520" alt="image" src="https://github.com/user-attachments/assets/35272c5d-da44-43ec-9ad4-f2174f2cd3cd" />
 
 # Use case 4
 
