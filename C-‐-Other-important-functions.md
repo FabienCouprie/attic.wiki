@@ -2,7 +2,7 @@
 
 repeat the last component output n*
 
-<img width="759" height="216" alt="image" src="https://github.com/user-attachments/assets/0fce7824-c35d-467c-88b5-b32247f258ce" />
+<img width="967" height="442" alt="image" src="https://github.com/user-attachments/assets/54b8d673-c2d8-4989-9186-f91b38c40d91" />
 
 # With the **recorder** 
 you record the microphone entry of your device
