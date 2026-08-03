@@ -13,5 +13,6 @@ Hover over the red cross icon zone of each component and click on it if you want
 
 
 ____
-<img width="1061" height="522" alt="image" src="https://github.com/user-attachments/assets/a294921a-027e-4920-a016-aa23a63e658c" />
+<img width="982" height="401" alt="image" src="https://github.com/user-attachments/assets/0ade564f-122f-4299-9598-22b7cc57e637" />
+
 
