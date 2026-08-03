@@ -28,7 +28,7 @@ The zone mask component has a option, it's removing the selected zones or it can
 
 If you want to put a sound on the zones, the use the Place sound on zones component as below :
 
-<img width="821" height="528" alt="image" src="https://github.com/user-attachments/assets/71d76813-e7e1-4b7f-b8cc-840cdb3ca7c2" />
+<img width="835" height="525" alt="image" src="https://github.com/user-attachments/assets/9ce47a64-d775-4c49-9f02-07d32fbe3b2b" />
 
 
 If you want to select a single zone, apply on it an effect then replace it exactly where it was on the track. You will use these nodes this way :
