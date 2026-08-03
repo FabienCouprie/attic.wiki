@@ -12,7 +12,7 @@ Use the filter response component with the default parameters, if it doesn't wor
 
 Use the AI separator component
 
-<img width="271" height="341" alt="image" src="https://github.com/user-attachments/assets/1cb59ad8-f929-4c92-8d01-5545ef7caabb" />
+<img width="560" height="451" alt="image" src="https://github.com/user-attachments/assets/5f582e7d-8ad0-4bf8-9e9d-ec273910101a" />
 
 # Use case 3
 
