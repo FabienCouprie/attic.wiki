@@ -1,6 +1,6 @@
 # Component Dictionary (English)
 
-This document lists all **204** components available in the Attic catalog, grouped by category and subcategory. Names, descriptions and parameter documentation are in English only.
+This document lists all **213** components available in the Attic catalog, grouped by category and subcategory. Names, descriptions and parameter documentation are in English only.
 
 ## Entrées
 
@@ -14,6 +14,16 @@ This document lists all **204** components available in the Attic catalog, group
   - Parameters:
     - Path (text) default "" — Path of the audio file loaded from the inspector.
 
+- **MIDI Capture** `capture-midi`
+  - Summary: Records a performance played on a connected MIDI keyboard or controller.
+  - Documentation: Records a performance played on a USB-connected MIDI keyboard or controller. Pick the device, click Record, play, then Stop: the played notes become a MIDI file, synthesized to audio and passed through as-is on the MIDI output (chainable to a Transposer, Quantizer or Arpeggiator). Requires the browser/system MIDI permission on first use.
+  - Inputs: none
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default -1 — SoundFont preset to use, or Follow MIDI to use the program/bank changes already in the MIDI file.
+    - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
+
 - **MIDI Player** `lecteur-midi`
   - Summary: Loads a MIDI file from the inspector, synthesizes it and passes the MIDI along.
   - Documentation: Loads a MIDI file from the inspector and synthesizes it to audio (FM or SoundFont). The MIDI file is also passed on the MIDI output, allowing it to be connected to a Transposer/Quantizer, an Arpeggiator or a MIDI Output.
@@ -22,6 +32,7 @@ This document lists all **204** components available in the Attic catalog, group
   - Parameters:
     - Path (text) default "" — Path of the MIDI file loaded from the inspector.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default -1 — SoundFont preset to use, or Follow MIDI to use the program/bank changes already in the MIDI file.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
 
 - **Music explorer** `explorateur-musique`
@@ -49,6 +60,19 @@ This document lists all **204** components available in the Attic catalog, group
     none
 
 ### Génération
+
+- **Advanced Drum Sequencer** `sequenceur-batterie-avance`
+  - Summary: Programs an 8-track drum pattern with per-step velocity (synthesized).
+  - Documentation: Programs an advanced drum pattern on 8 tracks (kick, snare, closed hi-hat, open hi-hat, clap, crash, low tom, high tom). Click a cell to increase velocity (0 to 9); hold Shift to decrease. Higher velocity makes the cell brighter and the sound louder. Sounds are synthesized (drum-machine style), no SoundFont. Set tempo, number of steps (16 or 32), swing and bars; the audio output loops the pattern.
+  - Inputs: none
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Tempo (number) default 120 BPM [40..240] — Speed in beats per minute (BPM).
+    - Steps (choice) default "16" options: 16 / 32 — Steps per bar.
+    - Swing (number) default 0 % [0..60] — Delays off-beats for a shuffle groove.
+    - Bars (number) default 2 [1..8] step 1 — Number of pattern repetitions.
+    - Volume (number) default 90 % [0..100] — Output level, from 0 (silence) to 100%.
+    - Pattern (text) default "9000000090000000|0000900000009000|9090909090909090|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000" — Encoded pattern (edited via the grid): 8 step rows separated by « | », each step 0 (off) or 1–9 (velocity).
 
 - **Cantor Rhythm** `rythme-cantor`
   - Summary: Generates a self-similar rhythmic groove by recursively removing beats from a grid.
@@ -80,15 +104,16 @@ This document lists all **204** components available in the Attic catalog, group
     - Height (number) default 16 cellules [4..64] step 1 — Grid height in 2D mode. In 1D, use Generations.
     - Generations (number) default 32 pas [4..256] step 1 — Number of steps / generations of the automaton (1D) or grid iterations (2D).
     - Seed (number) default 0 [0..9999] step 1 — 0 = simple centered seed. Otherwise random initialization.
-    - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Root note (tonic) of the scale.
-    - Scale (choice) default "Major pentatonic" options: Major / Natural minor / Major pentatonic / Minor pentatonic / Chromatic — Scale used to pick notes (major, minor, pentatonic…).
-    - Octave (number) default 4 [1..6] step 1
+    - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Key of the scale used to map cells to notes.
+    - Scale (choice) default "Major pentatonic" options: Major / Natural minor / Major pentatonic / Minor pentatonic / Chromatic — Scale used to convert cell positions into note pitches.
+    - Octave (number) default 4 [1..6] step 1 — Base octave of the generated MIDI notes.
     - Note duration (number) default 0.2 s [0.05..2] step 0.05 — Base duration of each step in seconds.
-    - Velocity (number) default 100 [1..127] step 1
+    - Velocity (number) default 100 [1..127] step 1 — Base MIDI velocity of the generated notes (1-127).
     - Volume (number) default 80 % [0..100] step 1 — Output level, from 0 (silence) to 100%.
     - Max density (number) default 4 [1..16] step 1 — Maximum number of simultaneous notes in polyphony mode.
     - Mutation probability (number) default 0 [0..0.5] step 0.01 — Probability of randomly flipping a cell at each generation.
-    - Synthesis (choice) default "FM/Oscillators" options: FM/Oscillators / SoundFont — Synthesis engine: FM/Oscillators (local) or SoundFont (samples).
+    - Synthesis (choice) default "FM/Oscillators" options: FM/Oscillators / SoundFont — Audio engine for rendering: built-in FM/oscillators or loaded global SoundFont.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Chord Generator** `generateur-accords`
   - Summary: Generates a chord progression.
@@ -119,13 +144,12 @@ This document lists all **204** components available in the Attic catalog, group
 
 - **Drum Machine** `boite-rythmes`
   - Summary: Generates a drum pattern.
-  - Documentation: Generates a drum track from a pattern (Rock, Funk, House…) or a custom code, with per-drum volume control.
+  - Documentation: Generates a drum track from a pattern (Rock, Funk, House…), with per-drum volume control.
   - Inputs: none
   - Outputs: Audio (audio)
   - Parameters:
     - Tempo (number) default 120 BPM [40..240] — Speed in beats per minute (BPM).
-    - Pattern (choice) default "Rock" options: Rock / Four-on-the-floor / Funk / Hip-hop / Jazz / Reggae / Samba / House / Techno / Drum & Bass / Trap / Disco / Custom — Preset rhythmic pattern, or « Custom » to use the code below.
-    - Custom code (text) default "" — Custom rhythm grid (used when the pattern is « Custom »).
+    - Pattern (choice) default "Rock" options: Rock / Four-on-the-floor / Funk / Hip-hop / Jazz / Reggae / Samba / House / Techno / Drum & Bass / Trap / Disco / Ska / Bossa Nova / Tango / Calypso / Military march / Pop ballad / Pop dance / Pop latin / Pop folk / Pop R&B / Pop punk / Waltz / Bolero / Afrobeat / Rumba / Flamenco / Merengue / Breakbeat / Electro / Detroit techno / Minimal / Dubstep / Moombahton / Dembow / Reggaeton / Cumbia / Bachata / Blues shuffle / Gospel / Metal / Punk / Grunge / Trance / Hardstyle / Lo-fi hip hop / Boom bap / Drill / Trip hop / Amapiano / Salsa / Highlife / Baile funk / Tech house — Preset rhythmic pattern.
     - Bars (number) default 2 [1..8] step 1 — Number of bars to generate.
     - Kick (number) default 80 % [0..100] — Kick drum volume, from 0 to 100%.
     - Snare (number) default 70 % [0..100] — Snare volume, from 0 to 100%.
@@ -142,7 +166,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Swing (number) default 0 % [0..60] — Slightly delays off-beats for a shuffle groove.
     - Bars (number) default 2 [1..8] step 1 — Number of pattern repetitions.
     - Volume (number) default 90 % [0..100] — Output level, from 0 (silence) to 100%.
-    - Pattern (text) default "1000000010000000|0000100000001000|1010101010101010|0000000000000000|0000000000000000" — Encoded pattern (edited via the node grid): 5 step rows separated by « \| », each step 1 (on) or 0.
+    - Pattern (text) default "1000000010000000|0000100000001000|1010101010101010|0000000000000000|0000000000000000" — Encoded pattern (edited via the node grid): 5 step rows separated by « | », each step 1 (on) or 0.
 
 - **FM / AM Synth** `fm-synth`
   - Summary: Generates a note with frequency modulation (FM) or amplitude modulation (AM).
@@ -177,6 +201,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Timbre (choice) default "Soft" options: Soft / Bright / Percussive — Tone color of the synthesis (soft, bright, percussive).
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Fractal Spectrogram** `spectrogramme-fractal`
   - Summary: Generates a fractal spectrogram and its associated audio.
@@ -200,10 +225,38 @@ This document lists all **204** components available in the Attic catalog, group
   - Parameters:
     - Input (choice) default "Frequency (Hz)" options: Frequency (Hz) / Note — Input mode: in Hz (e.g. 440) or as a musical note (e.g. A4, C#5).
     - Frequency (number) default 440 Hz [20..20000] step 1 — Frequency in Hertz (used when « Input » = Frequency). 440 = reference A4.
-    - Note (text) default "A4" — Musical note (used when « Input » = Note). Format: letter + accidental + octave, e.g. C4, F#5, Bb3.
+    - Note (text) default "A4" — Musical note (used when « Input » = Note). Format: letter + accidental + octave, e.g. A4, C#5, Bb3.
     - Waveform (choice) default "Sine" options: Sine / Square / Saw / Triangle — Waveform. Sine = pure (single frequency); Square = odd harmonics; Saw = all harmonics; Triangle = soft odd harmonics.
     - Duration (number) default 2 s [0.1..30] step 0.1 — Duration of the generated signal.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
+
+- **Groove Box** `boite-groove`
+  - Summary: Generates a groove loop: deterministic chord progression + reservoir melody + drums.
+  - Documentation: Generates a complete loop: deterministic chord progression (style or custom Roman numeral progression) + emergent melody from a neural reservoir + drums. The reservoir melody is snapped to the current chord tones to stay consonant. Stereo audio output + four separate MIDI outputs (drums, chords, bass, melody). In FM mode, drums are synthesized by the internal drum synth; in SoundFont mode, the melodic parts are rendered with the loaded SoundFont. Same seed = same random melody.
+  - Inputs: none
+  - Outputs: Audio (audio / stereo), MIDI drums (midi), MIDI chords (midi), MIDI bass (midi), MIDI melody (midi)
+  - Parameters:
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the harmonic grid.
+    - Scale (choice) default "major" options: major / minor — Scale used to build chords.
+    - Genre (choice) default "pop" options: Pop / Rock / Jazz / Blues / Classical / Electronic / Hip-hop / Reggae / Ambient / Custom — Style that determines the chord progression. Choose « Custom » to enter the progression.
+    - Progression (text) default "I-V-vi-IV" — Custom progression in Roman numerals (e.g. I-V-vi-IV, ii-V-I). Used only when Genre = Custom.
+    - Tempo (number) default 110 BPM [40..240] step 1 — Speed in beats per minute.
+    - Chord duration (number) default 2 temps [1..8] step 1 — Duration of each chord in beats (4 beats = 1 4/4 bar).
+    - Chord count (number) default 8 [2..32] step 1 — Total number of chords / loop length.
+    - Rhythm style (choice) default "Pop dance" options: Rock / Four-on-the-floor / Funk / Hip-hop / Jazz / Reggae / House / Techno / Pop dance / Bossa Nova — Drum pattern applied to the loop.
+    - Neurons (number) default 15 [5..50] step 1 — Number of neurons in the melodic reservoir. Few = short patterns; many = complex patterns.
+    - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons.
+    - Memory (number) default 30 % [0..100] step 1 — Leaking rate. High = long memory.
+    - Spectral radius (number) default 90 % [50..150] step 1 — Network spectral radius. <100% = stable, >100% = chaotic.
+    - Octave (number) default 4 [2..6] step 1 — Starting octave of the reservoir melody.
+    - Density (number) default 70 % [0..100] step 1 — Probability of producing a melodic note at each step.
+    - Repetition (number) default 25 % [0..100] step 1 — Tendency to repeat the previous melodic note.
+    - Silence (number) default 10 % [0..50] step 1 — Probability of melodic silence at each step.
+    - Seed (number) default 0 [0..99999] step 1 — Reservoir seed (0 = random each run). Same seed = same melody.
+    - Volume (number) default 80 % [0..100] step 1 — General volume for melodic and harmonic parts.
+    - Drum volume (number) default 100 % [0..200] step 1 — Drum volume. Drums are always synthesized by the internal drum synth to remain audible, even in SoundFont mode.
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. Drums always use the internal drum synth.
+    - Instrument (sf2instrument) default -1 — SoundFont preset to use, or Follow MIDI to use the program/bank changes already in the MIDI file.
 
 - **Koch Snowflake Arpeggiator** `arpege-koch`
   - Summary: Generates a polyrhythmic arpeggio from the Koch snowflake.
@@ -224,6 +277,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Timbre (choice) default "Soft" options: Soft / Bright / Percussive — Waveform for FM synthesis.
     - Volume (number) default 80 % [0..100] — Output volume of the audio.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Mandelbrot Mapper** `mappeur-mandelbrot`
   - Summary: Generates a melody from the Mandelbrot set.
@@ -237,7 +291,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Max iterations (number) default 200 [50..2000] step 10 — Maximum number of z = z² + c iterations before considering the point in the set.
     - Mode (choice) default "Escape time" options: Escape time / Dwell / Octave — Escape time = fast divergence → higher/louder notes. Dwell = close to the set → louder. Octave = Y position selects the octave.
     - Notes (number) default 32 notes [8..256] step 1 — Number of points sampled in the plane, hence notes generated.
-    - Note duration (number) default 0.25 s [0.05..1] step 0.05 — Duration of each note in seconds.
+    - Note duration (number) default 0.5 [0.05..2] step 0.05 — Duration of each note expressed as a fraction of a beat (1 = one beat/quarter note, 0.5 = eighth note, 0.25 = sixteenth note). Tempo (BPM) determines the actual duration.
     - Tempo (number) default 100 BPM [40..240] — Tempo of the melody in beats per minute.
     - Key (choice) default "C" options: C / C# / D / Eb / E / F / F# / G / G# / A / Bb / B — Reference note (tonic) of the scale.
     - Scale (choice) default "Major" options: Major / Natural minor / Harmonic minor / Major pentatonic / Minor pentatonic / Chromatic — Scale used to quantize note pitches.
@@ -247,6 +301,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Volume (number) default 80 % [0..100] — Output volume of the audio.
     - Seed (number) default 42 [0..999999] step 1 — Seed for the pseudo-random distribution of sampling points.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Mathematical Audio Generator** `generateur-audio-mathematique`
   - Summary: Generates an audio signal from a mathematical expression.
@@ -261,7 +316,7 @@ This document lists all **204** components available in the Attic catalog, group
 
 - **Melodic Sequencer** `sequenceur-melodique`
   - Summary: Programs a melody on a step-by-step piano-roll grid (synthesized).
-  - Documentation: Programs a melody on a step-by-step piano-roll grid: each row is a scale note (high at top, low at bottom), each column is a step. Click cells to activate notes. Notes are synthesized with a choice of triangle, square, sawtooth or sine waveform. Choose the key, scale (major, minor, pentatonic, blues), starting octave, tempo, swing and number of bars; the audio output loops the pattern. The MIDI output reproduces the same pattern for chaining to other MIDI nodes. The root note is highlighted in yellow in the labels.
+  - Documentation: Programs a melody on a step-by-step piano-roll grid: each row is a scale note (high at top, low at bottom), each column is a step. Click cells to activate notes. Notes are synthesized with a choice of triangle, square, sawtooth or sine waveform, or with a loaded global SoundFont. Choose the key, scale (major, minor, pentatonic, blues), starting octave, tempo, swing and number of bars; the audio output loops the pattern. In SoundFont mode, an Instrument parameter lets you pick the preset (default program 0). The MIDI output reproduces the same pattern for chaining to other MIDI nodes. The root note is highlighted in yellow in the labels.
   - Inputs: none
   - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
@@ -275,15 +330,18 @@ This document lists all **204** components available in the Attic catalog, group
     - Octave (number) default 3 [2..6] step 1 — Starting octave (rows span about 2 octaves above).
     - Timbre (choice) default "Triangle" options: Triangle / Square / Saw / Sine — Synthesis waveform. Triangle = soft ; Square = 8-bit/retro ; Saw = rich/harmonic ; Sine = pure.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
-    - Pattern (text) default "0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|1000000000000000|0000000000000000|0010000000100000|0000000000000000" — Encoded pattern (edited via the node grid): 13 rows (low to high pitch) of steps separated by « \| ».
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
+    - Pattern (text) default "0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|0000000000000000|1000000000000000|0000000000000000|0010000000100000|0000000000000000" — Encoded pattern (edited via the node grid): 13 rows (low to high pitch) of steps separated by « | ».
 
 - **Melody Keyboard** `clavier-melodie`
-  - Summary: Plays a keyboard-recorded sequence.
+  - Summary: Plays a keyboard-recorded sequence and also exports a MIDI file.
   - Documentation: Replays a sequence of notes recorded on the block's virtual keyboard and synthesizes it to audio.
   - Inputs: none
-  - Outputs: Audio (audio)
+  - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
+    - Tempo (slider) default 120 BPM [40..240] — Speed in beats per minute (BPM).
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
 
 - **Membrane Synth** `membrane-synth`
@@ -331,9 +389,9 @@ This document lists all **204** components available in the Attic catalog, group
 
 - **Multi-reservoir** `multi-reservoirs`
   - Summary: Multiple neural reservoirs in network (melody, bass, harmony, rhythm) — polyphonic emergence.
-  - Documentation: Four neural reservoirs in network, each with a distinct musical role: melody (lead voice, octave 4), bass (low octave, long memory), harmony (held notes, sparse) and rhythm (determines when others play). The reservoirs influence each other via the « Influence » parameter: rhythm filters the active steps of other voices, creating emergent polyphonic coherence. Each reservoir has its own parameters (neurons, connectivity) + global parameters (key, scale, tempo, timbre, seed). No training — emergence arises from interaction between random networks. Inspired by Allendia/EVY, pushed towards polyphony.
+  - Documentation: Four neural reservoirs in network, each with a distinct musical role: melody (lead voice, octave 4), bass (low octave, long memory), harmony (held notes, sparse) and rhythm (determines when others play). The reservoirs influence each other via the « Influence » parameter: rhythm filters the active steps of other voices, creating emergent polyphonic coherence. The node outputs a stereo audio mix + four independent MIDI files (melody, bass, harmony, rhythm) to drive other synthesizers or drum machines. The rhythm MIDI track uses standard GM drum notes (kick, snare, hi-hat, etc.) and the « Drum kit » parameter selects the SoundFont preset for it. Each reservoir has its own parameters (neurons, connectivity) + global parameters (key, scale, tempo, timbre, seed). No training — emergence arises from interaction between random networks. Inspired by Allendia/EVY, pushed towards polyphony.
   - Inputs: none
-  - Outputs: Audio (audio)
+  - Outputs: Audio (audio), Melody MIDI (midi), Bass MIDI (midi), Harmony MIDI (midi), Rhythm MIDI (midi)
   - Parameters:
     - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
     - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues — Scale used to map activations to notes.
@@ -353,13 +411,15 @@ This document lists all **204** components available in the Attic catalog, group
     - Harm. connectivity (number) default 20 % [0..100] step 1 — Harmony reservoir connectivity.
     - Rhythm neurons (number) default 12 [5..30] step 1 — Rhythm reservoir neurons (determines when others play).
     - Rhythm density (number) default 50 % [10..100] step 1 — Rhythm pattern density.
+    - Drum kit (sf2instrument) default 16384 — Preset of the loaded global SoundFont to use for the rhythm MIDI track. Select a percussion kit (bank 128).
+    - Drum transpose (number) default 0 demi-tons [-36..36] step 1 — Transpose the drum MIDI notes if the SoundFont drum kit is not mapped to General MIDI notes.
     - Influence (number) default 50 % [0..100] step 1 — Cross-influence of rhythm on other voices. 0 = independent, 100% = others only play on rhythmic steps.
 
 - **Music Generator** `generateur-musical`
-  - Summary: Generates a multi-track composition from a descriptive script.
+  - Summary: Generates a multi-track composition from a descriptive script. Audio output + three MIDI outputs (one per instrument).
   - Documentation: Script: genre=pop, tempo=120, cle=C, gamme=majeur, duree=30
   - Inputs: none
-  - Outputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo), MIDI 1 (midi), MIDI 2 (midi), MIDI 3 (midi)
   - Parameters:
     - Genre (choice) default "pop" options: pop / rock / jazz / blues / classic / electro / hip hop / reggae / ambient — Musical style, which guides the harmonic and rhythmic choices.
     - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
@@ -370,23 +430,22 @@ This document lists all **204** components available in the Attic catalog, group
     - Instrument 1 (choice) default "Piano" options: Piano / Electric piano / Acoustic guitar / Electric guitar / Organ / Harpsichord / Vibraphone / Marimba / Cords / Pad — Layer 1 — chords.
     - Instrument 2 (choice) default "Fretless bass" options: Fretless bass / Acoustic bass / Electric bass / Synth bass / Double bass / Slap bass — Layer 2 — bass.
     - Instrument 3 (choice) default "Marimba" options: Marimba / Flute / Trumpet / Sax alto / Nylon guitar / Violin / Lead synth / Music box / Xylophone / Cords — Layer 3 — melody.
-    - Instrument 4 (choice) default "Drum kit (GM)" options: Drum kit (GM) / Drum kit (electro) / Drum kit (jazz) — Layer 4 — drums (channel 9).
 
-- **MusicGen AI Generator** `musicgen`
-  - Summary: Generates music from a text prompt (AI, Transformers.js).
+- **MusicGen** `musicgen`
+  - Summary: Generates music from a text prompt using Xenova/musicgen-small, an ONNX-converted version of Meta's MusicGen Small text-to-audio model, optimized to run locally in JavaScript environments via Transformers.js.
   - Documentation: Generates music from a text prompt using MusicGen-small (facebook/musicgen-small, 300M parameters), run in ONNX via Transformers.js. The model auto-downloads from HuggingFace on first use (~300 MB, cached by the browser). Generation is auto-regressive (sequential) and runs in a Web Worker to avoid blocking the UI. Write a descriptive prompt in English (e.g. « A happy upbeat pop song with electric guitars »), set the duration (3-30 s) and guidance (conditioning strength). First run is slower (download + model loading). Ideally connected to an « Audio Output » node to listen to the result.
   - Inputs: Prompt (text)
-  - Outputs: Audio (audio)
+  - Outputs: Audio (audio / mono)
   - Parameters:
     - Prompt (text) default "A happy upbeat pop song with electric guitars" — Text description of the music to generate (English for best results).
-    - Duration (number) default 10 s [3..30] step 1 — Maximum generation duration (approximate — 150 tokens/s at 32 kHz).
-    - Guidance (number) default 3 [1..10] step 0.5 — Prompt conditioning strength. Higher = follows prompt more but less creative.
+    - Duration (slider) default 10 s [3..30] step 1 — Duration of the generated audio (3 to 30 seconds). Longer durations mean slower generation.
+    - Guidance scale (slider) default 3 [0..10] step 0.5 — Strength of adherence to the text prompt. Higher values = more faithful but less varied.
 
 - **Neural Reservoir** `reservoir-musical`
-  - Summary: Generates emergent melody via random neural networks (inspired by Allendia/EVY).
-  - Documentation: Generates emergent melody via random neural networks (Reservoir Computing), inspired by Allendia's EVY plugin (Inria startup). A "reservoir" of a few neurons with fixed random weights (untrained) circulates a rhythmic impulse. Activations are mapped to a scale to produce melodic patterns. No training, no dataset, no copyright — patterns emerge from the random network structure, like a kaleidoscope. Parameters: neuron count (5-50, few = catchy patterns, many = complex), connectivity, memory (leaking), spectral radius (<100% = stable, >100% = chaotic), scale, key, octave, tempo, resolution, note density, repetition, silence and seed. Non-zero seed = same network = same melody. Seed 0 = new random network each run.
+  - Summary: Generates emergent melody via random neural networks (inspired by Allendia/EVY). Audio output + MIDI output.
+  - Documentation: Generates emergent melody via random neural networks (Reservoir Computing), inspired by Allendia's EVY plugin (Inria startup). A "reservoir" of a few neurons with fixed random weights (untrained) circulates a rhythmic impulse. Activations are mapped to a scale to produce melodic patterns. No training, no dataset, no copyright — patterns emerge from the random network structure, like a kaleidoscope. The node now has an audio output (rendered locally with the chosen timbre and volume) and a MIDI output (a MIDI file that can be connected to a Transposer/Quantizer, Arpeggiator or MIDI Output). Parameters: neuron count (5-50, few = catchy patterns, many = complex), connectivity, memory (leaking), spectral radius (<100% = stable, >100% = chaotic), scale, key, octave, tempo, resolution, note density, repetition, silence, seed, timbre, volume and instrument. Non-zero seed = same network = same melody. Seed 0 = new random network each run.
   - Inputs: none
-  - Outputs: Audio (audio)
+  - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
     - Neurons (number) default 15 [5..50] step 1 — Number of neurons in the reservoir. Few = short repetitive patterns; many = complex chaotic patterns.
     - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons. Low = simple patterns; high = dense patterns.
@@ -404,27 +463,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Silence (number) default 10 % [0..50] step 1 — Probability of silence at each step. Creates breathing room in the melody.
     - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new random network each run). Same seed = same network = same melody.
     - Volume (number) default 85 % [0..100] — Output level, from 0 (silence) to 100%.
-
-- **Neural Reservoir MIDI** `reservoir-midi`
-  - Summary: Generates a MIDI file via random neural networks (connectable to Arpeggiator, Transposer, MIDI Output).
-  - Documentation: MIDI version of the neural reservoir: generates a MIDI file instead of audio. Connect its MIDI output to a Transposer/Quantizer, an Arpeggiator or a MIDI Output to transform the melody or listen with a SoundFont. Same parameters as the audio reservoir (neurons, connectivity, memory, spectral radius, scale, seed, etc.) but without timbre/volume parameters. Allows chaining multiple reservoirs with intermediate MIDI transformations.
-  - Inputs: none
-  - Outputs: MIDI (midi)
-  - Parameters:
-    - Neurons (number) default 15 [5..50] step 1 — Number of neurons in the reservoir. Few = short repetitive patterns; many = complex chaotic patterns.
-    - Connectivity (number) default 30 % [0..100] step 1 — Probability of connection between neurons. Low = simple patterns; high = dense patterns.
-    - Memory (number) default 30 % [0..100] step 1 — Leaking rate. High = long memory, slowly evolving patterns; low = brief reactions.
-    - Spectral radius (number) default 90 % [50..150] step 1 — Network spectral radius. <100% = stable (converges); >100% = chaotic (diverges). 90% = melodic sweet spot.
-    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note (tonic) of the scale.
-    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues / chromatic — Scale used to map network activations to notes.
-    - Octave (number) default 4 [2..6] step 1 — Starting octave (notes can span 2 octaves above).
-    - Tempo (number) default 120 BPM [40..240] step 1 — Speed in beats per minute.
-    - Resolution (choice) default "1/8" options: 1/4 / 1/8 / 1/16 — Time division. 1/4 = quarter, 1/8 = eighth, 1/16 = sixteenth.
-    - Bars (number) default 4 [1..64] step 1 — Number of bars to generate.
-    - Density (number) default 70 % [0..100] step 1 — Probability of producing a note at each step. High = dense melody; low = sparse melody.
-    - Repetition (number) default 25 % [0..100] step 1 — Tendency to repeat the previous note. High = catchy patterns; low = continuous variation.
-    - Silence (number) default 10 % [0..50] step 1 — Probability of silence at each step. Creates breathing room in the melody.
-    - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new random network each run). Same seed = same melody.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Noise Generator** `generateur-bruit`
   - Summary: Generates white, pink or brownian noise.
@@ -489,6 +528,7 @@ This document lists all **204** components available in the Attic catalog, group
     - Bars (number) default 4 [1..32] step 1 — Number of bars to generate.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Stable Audio 3** `stable-audio-3`
   - Summary: Generates stereo music from a text prompt using Stable Audio 3 (ONNX).
@@ -517,6 +557,7 @@ rest 0.5
 A4+C5+E5 1" — Notation to convert, used when no text input is connected. One note/chord per line.
     - Tempo (number) default 120 BPM [40..240] step 1 — Default tempo (beats → seconds). A « TEMPO n » line in the text overrides it.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
     - Volume (number) default 80 % [0..100] step 1 — Synthesized audio volume.
 
 ### Image
@@ -541,6 +582,15 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
 
 ### Text to Speech
 
+- **Kokoro TTS** `tts-kokoro`
+  - Summary: Local English text-to-speech with Kokoro-82M (ONNX).
+  - Documentation: Local English text-to-speech using Kokoro-82M (ONNX, Transformers.js). Connect a « Text Source » node to the text input (blue port). Pick a voice (US or British English) and adjust the speed. The model downloads from HuggingFace on first use (~80 MB in q8, cached). Runs in a Web Worker.
+  - Inputs: Text (text)
+  - Outputs: Audio (audio / mono)
+  - Parameters:
+    - Voice (choice) default "af_heart" options: af_heart / af_alloy / af_aoede / af_bella / af_jessica / af_kore / af_nicole / af_nova / af_river / af_sarah / af_sky / am_adam / am_echo / am_eric / am_fenrir / am_liam / am_michael / am_onyx / am_puck / am_santa / bf_alice / bf_emma / bf_isabella / bf_lily / bm_daniel / bm_fable / bm_george / bm_lewis — Kokoro voice to use. The model (~82 M parameters) and voice are downloaded from HuggingFace on first use.
+    - Speed (slider) default 1 [0.5..2] step 0.1 — Speaking speed (1 = normal speed).
+
 - **MMS-TTS Multilingual** `tts-mms`
   - Summary: Multilingual text-to-speech (Meta MMS, 10+ languages).
   - Documentation: Multilingual text-to-speech using Meta MMS (Massively Multilingual Speech). Connect a « Text Source » node to the text input (blue port). Choose from 10+ languages (English, French, Spanish, German, Italian, Portuguese, Dutch, Romanian, Polish, Russian). Each language uses a dedicated MMS model that downloads on first use (~60 MB each, cached). Runs in a Web Worker.
@@ -551,11 +601,11 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
 
 - **Piper TTS** `tts-piper`
   - Summary: Local multilingual text-to-speech via Piper TTS (ONNX).
-  - Documentation: Local multilingual text-to-speech using Piper TTS (ONNX). Connect a « Text Source » node to the text input (blue port). Choose a voice (Russian, English, French, German, Spanish). The ONNX voice model downloads from HuggingFace on first use (~60 MB, cached). Runs in a Web Worker. Russian voices are particularly well supported.
+  - Documentation: Local multilingual text-to-speech using Piper TTS (ONNX). Connect a « Text Source » node to the text input (blue port). Choose a voice (Russian, English, French, German, Spanish). The ONNX voice model is downloaded from HuggingFace the first time, then cached.
   - Inputs: Text (text)
   - Outputs: Audio (audio)
   - Parameters:
-    - Voice (choice) default "ru_RU-irina-medium" options: Irina (Russian, medium) / Ruslan (Russian, medium) / LibriTTS (English, medium) / Siwis (French, medium) / Thorsten (German, medium) / Davefx (Spanish, medium) — Piper voice to use. Russian voices are recommended for Russian. The ONNX model downloads from HuggingFace on first use.
+    - Voice (choice) default "RU-irina-medium" options: RU-irina-medium / RU-ruslan-medium / EN-libritts_r-medium / FR-siwis-medium / DE-thorsten-medium / ES-davefx-medium — Piper voice to use. Russian voices are recommended for Russian. The ONNX voice model is downloaded from HuggingFace on first use, then cached.
 
 - **SpeechT5 TTS** `tts-speecht5`
   - Summary: High-quality text-to-speech (Microsoft SpeechT5, English).
@@ -563,7 +613,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Text (text)
   - Outputs: Audio (audio)
   - Parameters:
-    - Voice (choice) default "bdl" options: US male (BDL) / US female (SLT) / US female (CLB) / US male (RMS) / Canadian male (JMK) / Scottish male (AWB) / Indian male (KSP) — Preset voice (CMU Arctic embeddings). BDL/RMS = US males; SLT/CLB = US females; JMK = Canadian male; AWB = Scottish male; KSP = Indian male.
+    - Voice (choice) default "US male (BDL)" options: US male (BDL) / US female (SLT) / US female (CLB) / US male (RMS) / Canadian male (JMK) / Scottish male (AWB) / Indian male (KSP) — Preset voice (CMU Arctic embeddings). BDL/RMS = US males; SLT/CLB = US females; JMK = Canadian male; AWB = Scottish male; KSP = Indian male.
 
 - **Text Input** `source-texte`
   - Summary: Outputs user-entered text on its text output.
@@ -598,6 +648,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Min note (number) default 36 [21..120] — Lowest MIDI note to detect.
     - Max note (number) default 96 [21..127] — Highest MIDI note to detect.
     - MIDI tempo (number) default 120 BPM [40..240] — Tempo of the generated MIDI file.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **MP3 → WAV** `convertisseur-mp3-wav`
   - Summary: Converts an audio stream to downloadable WAV.
@@ -630,9 +681,9 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
 
 - **AI Separator** `separateur-ia`
   - Summary: Separates audio sources via AI (Demucs 4/6 stems, MDX-Net).
-  - Documentation: Splits a track into stems. Demucs (HT) = 4 stems (drums, bass, other, vocals). Demucs 6s = 6 stems (drums, bass, other, vocals, guitar, piano). MDX-Net = vocals + instrumental. Default models are bundled (public/oonx/) and loaded automatically. You may also load your own .onnx via the node button or provide a URL.
+  - Documentation: Splits a track into stems. Demucs (HT) = 4 stems (drums, bass, vocals, other). Demucs 6s = 6 stems (drums, bass, vocals, other, guitar, piano). MDX-Net = vocals + instrumental. Default models are bundled (public/oonx/) and loaded automatically. You may also load your own .onnx via the node button or provide a URL.
   - Inputs: Audio (audio)
-  - Outputs: Drums (audio), Bass (audio), Other (audio), Vocals (audio), Guitar (audio), Piano (audio)
+  - Outputs: Drums (audio), Bass (audio), Vocals (audio), Other (audio), Guitar (audio), Piano (audio)
   - Parameters:
     - Model (choice) default "Demucs 6s" options: Demucs 6s / Demucs (HT) / MDX-Net — Separation architecture. Demucs (HT) = 4 stems, Demucs 6s = 6 stems (+ guitar + piano), MDX-Net = vocals/instrumental.
     - Model URL (text) default "" — URL of an .onnx model. Empty = default model from public/oonx/.
@@ -661,6 +712,19 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Parameters:
     - Rate (slider) default 2 Hz [0.1..20] step 0.1 — Sweep speed (round trips per second).
     - Depth (slider) default 80 % [0..100] step 1 — Sweep depth (0% = static, 100% = extreme left to extreme right).
+
+- **Beat Repeat / Stutter** `beat-repeat`
+  - Summary: Captures and repeats a short segment at rhythmic intervals (stutter effect).
+  - Documentation: Beat Repeat / Stutter: captures a short audio segment at rhythmic intervals synchronized to the tempo and repeats it several times with decay. Creates stutter, glitch and rhythmic repeat effects typical of electronic productions. Parameters: Tempo, Capture interval, Segment size, Repeats, Feedback and Mix.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Tempo (slider) default 120 BPM [40..240] step 1 — Tempo used to synchronize intervals and segments.
+    - Interval (choice) default "1/4" options: 1/1 / 1/2 / 1/4 / 1/8 / 1/16 / 1/32 — Interval between two captures. 1/4 = one capture per beat, 1/8 = one per half beat, etc.
+    - Size (choice) default "1/16" options: 1/32 / 1/16 / 1/8 / 1/4 / 1/2 — Length of the captured and repeated segment.
+    - Repeats (slider) default 4 [1..8] step 1 — Number of times the captured segment is repeated at each interval.
+    - Feedback (slider) default 40 % [0..95] step 1 — Attenuation of each repeat (0% = constant volume, 95% = fast decay).
+    - Mix (slider) default 100 % [0..100] step 1 — Dry/wet balance.
 
 - **Bitcrusher** `bitcrusher`
   - Summary: Bit quantization + downsampling (lo-fi).
@@ -772,6 +836,15 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: Audio (audio / stereo)
   - Parameters:
     - Gain (number) default 50 % — Amount of saturation drive.
+
+- **Drum Synth** `drum-synth`
+  - Summary: Receives MIDI and plays it with percussion synthesizers (no SoundFont).
+  - Documentation: Receives a MIDI file as input and renders it to audio with drum synthesizers (MembraneSynth, MetalSynth, NoiseSynth). General MIDI notes are mapped: kick (36), snare (38), hi-hat (42/46), crash (49), toms (45/47/48/50). Audio output + identical MIDI output for chaining. Ideal for avoiding dependency on a drum SoundFont.
+  - Inputs: MIDI (midi)
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - MIDI channel (number) default 10 [1..16] step 1 — MIDI channel containing the drum notes (10 = GM drum channel).
+    - Volume (number) default 80 % [0..100] step 1 — Output level of the drum kit.
 
 - **Echo** `echo`
   - Summary: Ping-pong delay/echo with feedback.
@@ -906,6 +979,78 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Release (number) default 50 ms [1..1000] step 1 — Time to return to normal gain after a peak.
     - Ceiling (number) default -1 dB [-40..0] step 0.5 — Maximum output level.
 
+- **Logistic auto-pan** `auto-pan-logistique`
+  - Summary: Left-to-right sweep following a logistic curve.
+  - Documentation: Progressive automatic stereo sweep: the panning moves from left to right following a logistic curve. The Center (0-100%) sets the moment of the fastest transition, Steepness (0.1-50) controls the curve's sharpness (higher = more abrupt), and Mix sets the dry/wet balance. Useful for panning movements that appear slowly then accelerate, or vice versa.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Center (slider) default 50 % [0..100] step 1 — Midpoint of the logistic transition (0% = start, 100% = end).
+    - Steepness (slider) default 10 [0.1..50] step 0.1 — Steepness of the logistic curve (higher = very fast transition).
+    - Mix (slider) default 100 % [0..100] step 1 — Dry/wet balance.
+
+- **Logistic chopper** `chopper-logistique`
+  - Summary: Rhythmic gate whose depth grows following a logistic curve.
+  - Documentation: Rhythmic gate whose chopping depth rises along a logistic curve: the effect is inaudible at the start, then the gate becomes more and more pronounced up to its maximum depth. Adjust the rate (cuts per second, 0.5 to 20 Hz), ON segment length, type (Hard/Soft), maximum depth (0 to 100%), center (midpoint of the transition), steepness and mix.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Rate (slider) default 4 Hz [0.5..20] step 0.5 — Chop speed (cuts per second).
+    - Length (slider) default 50 % [1..99] step 1 — ON ratio in cycle (1% = very short, 50% = square, 99% = near continuous).
+    - Type (choice) default "Hard" options: Hard / Soft — Hard = abrupt cut, Soft = smooth transition.
+    - Depth (slider) default 50 % [0..100] step 1 — Maximum gate depth reached at the end of the transition (0% = no effect, 100% = full gate).
+    - Center (slider) default 50 % [0..100] step 1 — Midpoint of the logistic transition (0% = start, 100% = end).
+    - Steepness (slider) default 10 [0.1..50] step 0.1 — Steepness of the logistic curve (higher = very fast transition).
+    - Mix (slider) default 100 % [0..100] step 1 — Dry/wet balance.
+
+- **Logistic echo** `echo-logistique`
+  - Summary: Echo whose feedback grows following a logistic curve.
+  - Documentation: Echo whose feedback rises along a logistic curve: the effect is inaudible at the start, then repetitions become more and more present up to the maximum feedback. Adjust the delay between repetitions (50 to 2000 ms), the maximum feedback (0 to 95%), the center (midpoint of the transition), the steepness and the mix.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Time (slider) default 350 ms [50..2000] step 10 — Delay time between repetitions.
+    - Feedback (slider) default 40 % [0..95] step 1 — Maximum feedback reached at the end of the transition (0% = single repeat, 95% = long tail).
+    - Center (slider) default 50 % [0..100] step 1 — Midpoint of the logistic transition (0% = start, 100% = end).
+    - Steepness (slider) default 10 [0.1..50] step 0.1 — Steepness of the logistic curve (higher = very fast transition).
+    - Mix (slider) default 50 % [0..100] step 1 — Dry/wet balance.
+
+- **Logistic Paulstretch** `paulstretch-logistique`
+  - Summary: Extreme time-stretch that grows in progressively.
+  - Documentation: Logistic Paulstretch: extreme time-stretch grows in progressively following a logistic curve. At the start the signal is intact, then it gradually transforms into a stretched texture up to the maximum factor. Parameters: max Stretch, Window, Center, Steepness and Mix.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Stretch (number) default 8 × [1..100] step 1 — Maximum stretch factor reached at the end of the transition.
+    - Window (number) default 0.25 s [0.01..1] step 0.01 — STFT window size in seconds.
+    - Center (number) default 50 % [0..100] step 1 — Midpoint of the logistic transition.
+    - Steepness (number) default 10 [0.1..50] step 0.1 — Steepness of the logistic curve.
+    - Mix (number) default 100 % [0..100] step 1 — Dry/wet balance.
+
+- **Logistic tremolo** `tremolo-logistique`
+  - Summary: Tremolo whose depth grows following a logistic curve.
+  - Documentation: Tremolo whose modulation depth rises along a logistic curve: the effect is inaudible at the start, then grows to its maximum depth. Adjust the rate (speed, 0.1 to 20 Hz), the maximum depth (0 to 100%), the center (midpoint of the transition), the steepness and the mix.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Rate (slider) default 5 Hz [0.1..20] step 0.1 — Modulation rate (vibrations per second).
+    - Depth (slider) default 50 % [0..100] step 1 — Maximum modulation depth (0% = no effect, 100% = volume fully cut).
+    - Center (slider) default 50 % [0..100] step 1 — Midpoint of the logistic transition (0% = start, 100% = end).
+    - Steepness (slider) default 10 [0.1..50] step 0.1 — Steepness of the logistic curve (higher = very fast transition).
+    - Mix (slider) default 100 % [0..100] step 1 — Dry/wet balance.
+
+- **Logistic vibrato** `vibrato-logistique`
+  - Summary: Vibrato whose depth grows following a logistic curve.
+  - Documentation: Vibrato whose modulation depth rises along a logistic curve: the vibrato is inaudible at the start, then grows to its maximum depth. Adjust the rate (speed, 0.1 to 20 Hz), the maximum depth (0 to ±2 semitones), the center (midpoint of the transition), the steepness and the mix.
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Rate (slider) default 5 Hz [0.1..20] step 0.1 — Modulation speed (oscillations per second).
+    - Depth (slider) default 50 % [0..100] step 1 — Maximum pitch modulation depth (0% = none, 100% = ±2 semitones).
+    - Center (slider) default 50 % [0..100] step 1 — Midpoint of the logistic transition (0% = start, 100% = end).
+    - Steepness (slider) default 10 [0.1..50] step 0.1 — Steepness of the logistic curve (higher = very fast transition).
+    - Mix (slider) default 100 % [0..100] step 1 — Dry/wet balance.
+
 - **Loop** `simple-boucle`
   - Summary: Repeats the whole signal a given number of times.
   - Documentation: Replays the whole input « Repeats » times in a row. The Fade parameter can smooth each join; at 0 ms the join is hard.
@@ -926,6 +1071,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Speed (choice) default "1/16" options: 1/8 / 1/16 / 1/32 / 1/8 triplet / 1/16 triplet — Arpeggio speed (time division).
     - Octaves (number) default 1 [1..4] step 1 — Number of octaves the arpeggio spans (each octave adds +12 semitones).
     - Note length (number) default 50 % [10..100] step 5 — Length of each arpeggiated note as a percentage of the step time. 100% = legato, 50% = staccato.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **MIDI Sampler** `sampler-midi`
   - Summary: Plays incoming MIDI notes with an audio sample loaded from the inspector.
@@ -945,6 +1091,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Transpose (number) default 0  ½-ton [-24..24] step 1 — Transposition in semitones (−24 to +24). 0 = no transposition.
     - Quantization (choice) default "1/16" options: None / 1/4 / 1/8 / 1/16 / 1/32 / 1/8 triplet / 1/16 triplet — Quantization grid for note onsets. Snaps notes to the chosen rhythmic grid.
     - Quantize ends (choice) default "No" options: No / Yes — If « Yes », note ends are also snapped to the grid (may shorten/lengthen notes).
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Multiband Compressor** `compresseur-multibande`
   - Summary: 3-band compressor with independent thresholds/ratios.
@@ -977,7 +1124,11 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Audio (audio), Profile (control)
   - Outputs: Audio (audio)
   - Parameters:
-    - Reduction (number) default 70 — Attenuation strength, from 0 to 100%.
+    - Mode (choice) default "Spectral" options: Spectral / Notches — Spectral = standard power subtraction. Notches = dynamic notch filters on the strongest profile frequencies (useful for hum/buzz).
+    - Reduction (number) default 100 % [0..100] step 1 — (Spectral mode) Percentage of the noise power subtracted from the signal. 100% = full subtraction, 0% = no effect.
+    - Floor (number) default 1 % [0..100] step 1 — (Spectral mode) Minimum residual power level (percentage of the noisy signal power). 0% = maximum denoising, may create musical artifacts.
+    - Notches (number) default 50 [1..100] step 1 — (Notches mode) Maximum number of notch filters applied. Increase if the hum has many harmonics.
+    - Q (number) default 10 [1..50] step 1 — (Notches mode) Notch filter selectivity. Higher Q = narrower removed band. For close harmonics, leave Q = 10.
 
 - **Normalizer** `normaliseur`
   - Summary: Level normalization.
@@ -1116,6 +1267,15 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Size (number) default 50 % — Simulated room size.
     - Decay (number) default 2 s — Reverb decay time.
     - Mix (number) default 50 % — Dry/wet balance.
+
+- **Reverse Echo** `echo-inverse`
+  - Summary: Reverse echo: attenuated repetitions build up before the main sound.
+  - Documentation: Reverse echo: attenuated repetitions build up BEFORE the main sound. Principle: reverse the signal, apply a normal echo, then reverse the result. This produces a build-up of pre-echos that grow louder until the main sound hits. Adjust the time between repetitions and the feedback (number and decay of repetitions).
+  - Inputs: Audio (audio / stereo)
+  - Outputs: Audio (audio / stereo)
+  - Parameters:
+    - Time (slider) default 350 ms [50..2000] step 10 — Delay time between repetitions.
+    - Feedback (slider) default 40 % [0..95] step 1 — Amount of signal fed back (more = more repetitions and longer build-up).
 
 - **Ring Modulator** `ring-modulator`
   - Summary: Ring modulation (carrier multiplication).
@@ -1308,7 +1468,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Inputs: Image (image)
   - Outputs: Texte (text)
   - Parameters:
-    - Languages (text) default "eng+fra+deu+spa+rus+ell+ara+heb" — Tesseract language codes separated by « + » (e.g. eng+fra+rus). Default: Latin, Cyrillic, Greek, Arabic, Hebrew. Each language downloads its model (~2-10 MB) from the Tesseract CDN.
+    - Languages (text) default "eng+fra+deu+spa+rus+ell+ara" — Tesseract language codes separated by « + » (e.g. eng+fra+rus). Default: Latin, Cyrillic, Greek, Arabic. Each language downloads its model (~2-10 MB) from the Tesseract CDN.
 
 ### Montage
 
@@ -1348,13 +1508,30 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Fade (number) default 5 ms [0..100] step 1 — Crossfade duration at edges.
 
 - **Extract Zones (Selector)** `extraire-zones-selecteur`
-  - Summary: Extracts the exact time zone from the multi-zone selector.
-  - Documentation: Extracts a precise time zone from the audio based on the zone list provided by the « Multi-Zone Selector ». Connect the selector's « Zones » output to this node's « Zones » input, and the selector's « Audio » output to the « Audio » input. Choose the zone number to extract (1 = first selected zone). The node cuts the audio at that exact position and applies edge fades. It produces two outputs: the audio of the extracted zone and the « Zone » object (start + duration) to connect to the « Zone » input of the « Reinsert Zone » node. Unlike « Zone Mask » which keeps the total duration, this node returns only the extracted zone (duration = zone duration).
+  - Summary: Cuts and concatenates the zones chosen in the multi-zone selector.
+  - Documentation: Cuts and joins the zones chosen in the « Multi-Zone Selector ». Connect the selector's « Zones » output to this node's « Zones » input, and the selector's « Audio » output to the « Audio » input. Default mode keeps the selected zones and concatenates them (unselected parts disappear). Invert mode keeps only the parts between the selected zones. A fade at the edges of each extracted zone prevents clicks. « Audio » output = the joined clip; « Zones » output = the list of kept segments with their position in the new audio.
   - Inputs: Audio (audio), Zones (control)
-  - Outputs: Audio (audio), Zone (control)
+  - Outputs: Audio (audio), Zones (control)
   - Parameters:
-    - Zone (number) default 1 [1..100] step 1 — Number of the zone to extract (1 = first zone selected in the multi-zone selector).
-    - Fade (number) default 5 ms [0..100] — Fade at the extracted zone edges to avoid clicks.
+    - Mode (choice) default "Selected zones" options: Selected zones / Unselected zones — Keep the selected zones, or conversely the parts between them.
+    - Fade (number) default 5 ms [0..100] — Fade at the edges of each extracted zone to avoid clicks.
+
+- **MIDI Join** `jointure-midi`
+  - Summary: Places two MIDI files one after another with an overlap.
+  - Documentation: Concatenates two MIDI files end-to-end. The second file starts at the end of the first (overlap = 0) or before (overlap > 0), superimposing the notes. Events from each file are preserved, including program/instrument changes. The joined file is output on the MIDI port.
+  - Inputs: MIDI 1 (midi), MIDI 2 (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Overlap (number) default 0 s [0..30] step 0.1 — Duration for which the second MIDI starts before the first ends. 0 = simple concatenation.
+
+- **MIDI Loop** `boucle-midi`
+  - Summary: Repeats a MIDI file a given number of times.
+  - Documentation: Repeats a MIDI file several times in a row. The Fade parameter sets the overlap between two repetitions (in ms): 0 = hard join, repetitions follow each other without overlap; a positive value starts the next repetition before the previous one ends, creating an overlapping effect. The resulting loop is output on the MIDI port.
+  - Inputs: MIDI (midi)
+  - Outputs: MIDI (midi)
+  - Parameters:
+    - Repeats (number) default 4 [1..32] step 1 — Number of times the MIDI file is replayed in a row.
+    - Fade (number) default 0 ms [0..1000] step 1 — Overlap between two repetitions. 0 = no overlap (hard join).
 
 - **Mixer** `melangeur`
   - Summary: Mixes several tracks with adjustable levels.
@@ -1382,7 +1559,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
 
 - **Reinsert Zone** `reinserer-zone`
   - Summary: Reinserts a treated zone into the original track.
-  - Documentation: Puts a processed zone back at its original position in the full track, with a crossfade at the joins. Connect the treated extract to the « Processed zone » input, the full track to « Track », and the original zone (the « Zone » output of the « Extract Zones (Selector) » node) to the « Zone » input.
+  - Documentation: Puts a processed zone back at its original position in the full track, with a crossfade at the joins. Connect the treated extract to the « Processed zone » input, the full track to « Track », and the zone object {start, duration} (for instance from the « Zones » output of the « Multi-Zone Selector » when a single zone is selected) to the « Zone » input.
   - Inputs: Track (audio), Processed zone (audio), Zone (control)
   - Outputs: Audio (audio)
   - Parameters:
@@ -1459,6 +1636,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: Audio (audio), MIDI (midi)
   - Parameters:
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default -1 — SoundFont preset to use, or Follow MIDI to use the program/bank changes already in the MIDI file.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
 
 - **MIDI output** `sortie-midi`
@@ -1468,6 +1646,7 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
   - Outputs: Audio (audio), MIDI (midi), Duration (control)
   - Parameters:
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default -1 — SoundFont preset to use, or Follow MIDI to use the program/bank changes already in the MIDI file.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
 
 - **Text Output** `sortie-texte`
@@ -1482,6 +1661,23 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
 
 ### Génération
 
+- **Camelot Wheel** `camelot`
+  - Summary: Musical journey on the Camelot wheel to illustrate harmonic transitions.
+  - Documentation: Travels the Camelot wheel to illustrate harmonic transitions used by DJs. Each slot (4B, 7A, 12B…) maps to a key (ring A = minor, B = major). The node generates an audio/MIDI journey plus an SVG visualization: full circle, compatible moves (+1, -1, same number, +7) or random walk. Chords are played as block or arpeggio. Connect the MIDI output to a MIDI output node to listen, or use the direct Audio output. The Image output can be connected to an Image Renderer or SVG Export.
+  - Inputs: none
+  - Outputs: Audio (audio), MIDI (midi), Image (image)
+  - Parameters:
+    - Start (text) default "4B" — Starting code on the wheel (e.g. 4B, 7A, 12B). Ring A = minor, B = major.
+    - Journey (choice) default "Full" options: Full / Neighbors / Random — Full = around the wheel; Neighbors = compatible moves (+1, -1, same number, +7); Random = random walk between neighbors.
+    - Steps (number) default 12 [1..24] step 1 — Number of chords generated.
+    - Octave (number) default 3 [2..5] step 1 — Base octave for chords.
+    - Tempo (number) default 120 BPM [40..240] — Journey speed.
+    - Note duration (number) default 0.75 [0.05..2] step 0.05 — Duration of each chord as a fraction of a beat (1 = quarter, 0.5 = eighth).
+    - Mode (choice) default "Block" options: Block / Arpeggio — Block = chord notes together; Arpeggio = notes played sequentially.
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
+    - Volume (number) default 80 % [0..100] — Output volume.
+
 - **Color → Sound AI** `couleur-suno-ia`
   - Summary: Generates a Suno/Udio script via AI from 1 or 2 colors with variability.
   - Documentation: Generates a Suno/Udio script via AI by combining color psychology and a LLM (DistilGPT-2). Select 1 or 2 colors — each color is mapped to a musical profile (emotion, mode, tempo, instruments, styles, vocals). The structured profile is then enriched by the LLM which generates a creative and unique prompt. Variability (0-100%) controls the LLM temperature: high = very creative and different scripts each time; low = scripts close to the template. The seed ensures reproducibility. The final script combines the structured profile + AI prompt + tags. Dependency: @huggingface/transformers (model download on first use, ~330 MB, cached).
@@ -1492,6 +1688,44 @@ A4+C5+E5 1" — Notation to convert, used when no text input is connected. One n
     - Color 2 (choice) default "(none)" options: (none) / Red / Orange / Yellow / Green / Blue / Purple / Pink / Black / White / Brown / Grey — Optional second color. If present, profiles are fused.
     - Variability (number) default 70 % [0..100] step 1 — Controls variability of generated scripts. High = LLM is more creative; low = stays close to template.
     - Seed (number) default 0 [0..99999] step 1 — Random seed (0 = new script each run). Same seed = same script.
+
+- **Color Looper** `color-looper`
+  - Summary: Step sequencer where each step is a color.
+  - Documentation: Step sequencer where each step is a color. Enter a list of colors (hex or rgb), comma-separated; the node loops over the colors and generates a note (or chord) per step. Hue determines the scale degree, lightness the octave, saturation the velocity. Parameters: color list, key, scale, mode, octave, range, tempo, note duration, number of bars, synthesis, instrument and volume. Audio output + MIDI output.
+  - Inputs: none
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - Colors (couleurs) default "#e63946,#2a9d8f,#e9c46a,#8e6fce" — Color palette. Each color = one step of the sequencer.
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note of the scale.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues / chromatonic — Scale used.
+    - Mode (choice) default "Melody" options: Melody / Harmony — Melody = one note per step; Harmony = triad chord per step.
+    - Octave (number) default 4 [2..6] step 1 — Base octave.
+    - Range (number) default 2 [1..3] step 1 — Allowed octave variation from lightness.
+    - Tempo (number) default 120 BPM [40..240] — Sequencer speed.
+    - Note duration (number) default 0.5 [0.05..2] step 0.05 — Duration of each note as a fraction of a beat (1 = quarter, 0.5 = eighth, 0.25 = sixteenth).
+    - Bars (number) default 2 [1..16] step 1 — Number of repetitions of the color pattern.
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
+    - Volume (number) default 80 % [0..100] — Output volume.
+
+- **Harmonic Palette** `palette-harmonique`
+  - Summary: Extracts dominant colors from an image and generates a melody or harmony.
+  - Documentation: Extracts the dominant colors of an image and turns them into a musical sequence. Hue determines the scale degree, lightness chooses the octave, saturation affects velocity, and the horizontal position of the color determines when it plays. The node outputs audio and MIDI. Two modes: Melody (one note per color) and Harmony (triad chord per color). Parameters: key, scale, mode, octave, range (variation octaves), total duration, number of colors, reading order, synthesis (FM or SoundFont), instrument, volume and MIDI tempo.
+  - Inputs: Image (image)
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note of the scale used.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues / chromatonic — Scale used to map hues.
+    - Mode (choice) default "Melody" options: Melody / Harmony — Melody = one note per color; Harmony = triad chord per color.
+    - Octave (number) default 4 [2..6] step 1 — Base octave of generated notes.
+    - Range (number) default 2 [1..3] step 1 — Number of octaves over which lightness can vary notes.
+    - Duration (number) default 8 s [1..60] step 1 — Total duration of the audio/MIDI sequence.
+    - Colors (number) default 4 [2..12] step 1 — Number of dominant colors to extract.
+    - Order (choice) default "Horizontal" options: Horizontal / Vertical / Brightness / Saturation — Reading order of colors in the sequence.
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
+    - Volume (number) default 80 % [0..100] — Output volume.
+    - Tempo (number) default 120 BPM [40..240] — Tempo of the MIDI file.
 
 - **Julia Processor** `julia-processor`
   - Summary: Julia code editor with syntax highlighting for audio processing.
@@ -1608,6 +1842,56 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
 " — Python code to execute. Variables: sys.argv[1] = input WAV, ATTIC_OUTPUT_PATH = output WAV, ATTIC_SAMPLE_RATE, ATTIC_CHANNELS. Requires numpy + wave.
     - Timeout (number) default 30 s [5..120] step 5 — Maximum script execution time (in seconds).
 
+- **RGB Color** `couleur-rgb`
+  - Summary: Synthesizes an RGB color into three oscillators (R, G, B).
+  - Documentation: Synthesizes an RGB color into three sine-wave oscillators. Each channel (red, green, blue) controls the frequency of one oscillator within an adjustable range. Ideal for hearing a color as a composite timbre: gray = three close frequencies, pure color = one dominant channel. Parameters: Red/Green/Blue (0-255), frequency ranges for each channel, duration, volume and output channels.
+  - Inputs: none
+  - Outputs: Audio (audio)
+  - Parameters:
+    - Red (number) default 128 [0..255] step 1 — Red channel intensity (0-255).
+    - Green (number) default 128 [0..255] step 1 — Green channel intensity (0-255).
+    - Blue (number) default 128 [0..255] step 1 — Blue channel intensity (0-255).
+    - Red (Hz) (text) default "100,1000" — Frequency range for the red channel, comma-separated.
+    - Green (Hz) (text) default "500,3000" — Frequency range for the green channel, comma-separated.
+    - Blue (Hz) (text) default "1000,5000" — Frequency range for the blue channel, comma-separated.
+    - Duration (number) default 4 s [0.1..60] step 0.1 — Duration of the generated sound.
+    - Volume (number) default 80 % [0..100] — Output volume.
+    - Channels (choice) default "Stereo" options: Mono / Stereo — Number of output audio channels.
+
+- **Sound Drawing** `dessin-sonore`
+  - Summary: Sonifies the colored shapes of a drawing image into notes or chords.
+  - Documentation: Sonifies the colored shapes of a drawing image (Kandinsky style). The node first extracts a palette of dominant colors, then detects connected regions of each color. Each shape becomes a note (Melody mode), a chord (Harmony mode) or a broken chord played one note after another (Arpeggio mode). Horizontal position determines timing, vertical position and color affect pitch, and shape size controls duration and velocity. Audio output + MIDI output. Parameters: key, scale, mode, octave, range, duration, number of colors, minimum shape size, synthesis, instrument, volume and tempo.
+  - Inputs: Image (image)
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - Key (choice) default "C" options: C / C# / D / D# / E / F / F# / G / G# / A / A# / B — Root note of the scale.
+    - Scale (choice) default "major" options: major / minor / major pentatonic / minor pentatonic / blues / chromatonic — Scale used to map hues.
+    - Mode (choice) default "Melody" options: Melody / Harmony / Arpeggio — Melody = one note per shape; Harmony = triad chord per shape; Arpeggio = triad chord played one note after another.
+    - Octave (number) default 4 [2..6] step 1 — Base octave.
+    - Range (number) default 2 [1..3] step 1 — Allowed octave variation from lightness.
+    - Duration (number) default 8 s [1..60] step 1 — Total duration of the sequence.
+    - Colors (number) default 4 [2..12] step 1 — Number of dominant colors to detect.
+    - Min size (number) default 0.5 % [0..20] step 0.1 — Minimum colored shape area to keep (percentage of image).
+    - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
+    - Volume (number) default 80 % [0..100] — Output volume.
+    - Tempo (number) default 120 BPM [40..240] — Tempo of the MIDI file.
+
+- **Visible Spectrum** `spectre-visible`
+  - Summary: Transposes the frequency of a visible color (wavelength) into the audible range.
+  - Documentation: Transposes a visible color (wavelength) into the audible range. The color is converted to an approximate wavelength, then the frequency of light is divided by powers of 2 until it becomes audible. The result is a drone whose pitch depends on the color: red = low frequency, violet = high frequency. Parameters: Red/Green/Blue (0-255), optional hex color, transposition octave, duration, volume and output channels.
+  - Inputs: none
+  - Outputs: Audio (audio), MIDI (midi)
+  - Parameters:
+    - Red (number) default 128 [0..255] step 1 — Red channel intensity.
+    - Green (number) default 128 [0..255] step 1 — Green channel intensity.
+    - Blue (number) default 128 [0..255] step 1 — Blue channel intensity.
+    - Color (text) default "" — Optional hex color (#RRGGBB). If set, it overrides the RGB sliders.
+    - Octave (number) default 3 [0..8] step 1 — Number of octaves to transpose down from the light frequency.
+    - Duration (number) default 4 s [0.1..60] step 0.1 — Duration of the drone.
+    - Volume (number) default 80 % [0..100] — Output volume.
+    - Channels (choice) default "Stereo" options: Mono / Stereo — Number of output channels.
+
 ### Installation
 
 - **Node Manager** `gestion-nodes`
@@ -1630,6 +1914,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Continuation creativity.
     - Steps to generate (slider) default 32 [16..128] step 1 — Number of steps to generate (1 bar 4/4 = 16 steps).
     - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution applied to the input melody before continuation.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Magenta Drums** `magenta-drums`
   - Summary: Generates a neural drum loop with MusicVAE (2 bars, repeatable).
@@ -1640,6 +1925,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Sampling creativity. 0 = deterministic, 1 = creative, >1 = unpredictable.
     - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
     - Bars (slider) default 2 [1..8] step 1 — Number of bars generated. The model produces and concatenates 2-bar chunks.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Magenta Generate Drums** `magenta-generer-batterie`
   - Summary: Generates a drum loop with MusicVAE. An optional MIDI seed can guide the style.
@@ -1651,6 +1937,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Tempo (slider) default 120 BPM [60..200] step 1 — Tempo of the generated MIDI file.
     - Bars (slider) default 2 [1..8] step 1 — Number of bars generated (ignored when a seed is connected).
     - Similarity (slider) default 0.5 [0..1] step 0.05 — Resemblance to the MIDI seed (0 = random, 1 = close to the seed).
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Magenta Generate Melody** `magenta-generer-melodie`
   - Summary: Generates a melody from a seed MIDI file with MusicRNN (melody_rnn).
@@ -1661,6 +1948,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Generation creativity.
     - Steps to generate (slider) default 32 [16..128] step 1 — Number of steps generated after the MIDI seed.
     - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution applied to the MIDI seed before generation.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Magenta Humanize Groove** `magenta-humaniser-groove`
   - Summary: Humanizes a MIDI drum pattern with GrooVAE (velocity and timing variations).
@@ -1670,6 +1958,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
   - Parameters:
     - Temperature (slider) default 0.5 [0..1.5] step 0.05 — Amount of variation applied (0 = little, 1.5 = very expressive).
     - Quantization (choice) default "1/16" options: 1/4 / 1/8 / 1/16 / 1/32 — Quantization resolution of the input pattern.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Magenta Improvisation** `magenta-improvisation`
   - Summary: Generates a piano improvisation with Piano Genie (8 virtual buttons).
@@ -1682,6 +1971,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Temperature (slider) default 1 [0..1.5] step 0.05 — Sampling creativity (0 = argmax, 1 = standard, >1 = random).
     - Mode (choice) default "Random" options: Random / Walk / Up / Down / Arpeggio — Piano Genie button sequence (0-7). Random = random buttons, Walk = drift, Up/Down/Arpeggio = patterns.
     - Seed (slider) default 0 [0..1000] step 1 — Random seed. 0 = random on every run.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 - **Magenta Interpolate MIDI** `magenta-interpoler-midi`
   - Summary: Generates an intermediate MIDI file between two MIDI files with MusicVAE.
@@ -1692,6 +1982,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Temperature (slider) default 1 [0.1..1.5] step 0.05 — Interpolation creativity.
     - Interpolations (slider) default 5 [3..11] step 2 — Number of interpolation steps between the two MIDI files (odd recommended).
     - Position (slider) default 0.5 [0..1] step 0.05 — Position of the intermediate between MIDI A (0) and MIDI B (1).
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
 
 ### Speech to Text
 
@@ -1712,15 +2003,6 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
   - Outputs: Text (text)
   - Parameters:
     none
-
-- **Whisper (Multilingual)** `whisper-multilingue`
-  - Summary: Multilingual speech recognition (OpenAI Whisper, 99 languages).
-  - Documentation: Multilingual speech recognition using OpenAI Whisper Large v2 (99 languages). Connect an audio signal (green port). Choose the language (or « Auto » for automatic detection) and the translation-to-English option. The transcribed text is output on the text output (blue port). The model downloads on first use (~1.5 GB, cached) — the first transcription is slower. Runs in a Web Worker.
-  - Inputs: Audio (audio)
-  - Outputs: Text (text)
-  - Parameters:
-    - Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Russian / Japanese / Chinese / Arabic / Hindi / Korean — Language of the speech to transcribe. « Auto » = automatic detection.
-    - Translate (choice) default "No" options: No / Yes — If « Yes », translates the speech to English instead of transcribing in its original language.
 
 ### Texte
 
@@ -1832,11 +2114,14 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
 
 - **Prompt → graph** `prompt-vers-graphe`
   - Summary: Generates a node graph from a natural language text prompt.
-  - Documentation: Generates a node graph on the canvas from a natural language prompt. Enter a description (e.g. « stereo delay with short feedback on a hall reverb then compressor and output ») or connect a « Text Source » node. The parser recognizes ~40 keywords in French and English: sources (audio input, noise, oscillator, sequencers, reservoir, MusicGen…), effects (delay, reverb, distortion, compressor, filter, EQ, bitcrusher, gate, de-esser, ring mod…), analysis (spectrum, spectrogram, VU-meter, chords…) and outputs (audio output, MP3, WAV, listening point). Detected nodes are chained (source → effects → analysis → output) and added to the canvas. Magical for discovering the app's possibilities without knowing the catalog.
+  - Documentation: Generates a node graph on the canvas from a natural language prompt. Enter a description (e.g. « stereo delay with short feedback on a hall reverb then compressor and output ») or connect a « Text Source » node. Two methods (Method parameter): Keywords (default, offline, recognizes ~40 keywords in French and English across sources, effects, analysis and outputs) or Ollama (AI) — a local model interprets free-form phrasing and picks the relevant blocks from the whole installed catalog itself; requires « ollama serve » and automatically falls back to Keywords on failure. Detected nodes are chained (source → effects → analysis → output) and added to the canvas. Magical for discovering the app's possibilities without knowing the catalog.
   - Inputs: Text (text)
   - Outputs: Text (text)
   - Parameters:
     - Prompt (text) default "stereo delay with feedback on hall reverberation, then compressor and audio output" — Natural language description of the graph to generate. The parser automatically recognizes all installed nodes (names, synonyms, aliases). Newly installed nodes (.zip or meta-components) are recognized without restart.
+    - Method (choice) default "mots-cles" options: Keywords / Ollama (AI) — Keywords = fast, offline, literal matching (~40 keywords). Ollama = understands free-form phrasing via a local model, but requires « ollama serve ». On Ollama failure (unreachable server, invalid reply), automatically falls back to Keywords.
+    - Model (text) default "qwen3:4b" — Ollama model to use (Ollama mode only). See « ollama list ».
+    - Timeout (number) default 600 s [30..1800] step 30 — Timeout before aborting (Ollama mode only). The first call to a model must load it into memory.
 
 - **Qwen2.5-0.5B** `qwen2.5-lyrics`
   - Summary: Generates text via AI using the Qwen2.5-0.5B model (multilingual).
@@ -1871,14 +2156,6 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
   - Parameters:
     - Group (choice) default "All" options: All / Men / Women / Children — Filters the list by group: men, women or children.
     - Format (choice) default "Comma" options: Comma / Newline / Bullets — Separator of the produced text.
-
-- **Whisper Translation** `traduction-whisper`
-  - Summary: Translates text from any language to English (via TTS + Whisper).
-  - Documentation: Translates text from any language to English by chaining a TTS (text → audio) then Whisper in translate mode (audio → English text). Connect a « Text Source » node to the input (blue port, minimum 35 characters). Choose the input text language to guide the intermediate TTS. The translated English text is output on the blue port. Useful for translation without a direct translation model — Whisper understands 99 languages. First run downloads TTS + Whisper models (~1.6 GB total, cached).
-  - Inputs: Text (text)
-  - Outputs: Text (text)
-  - Parameters:
-    - TTS Language (choice) default "Auto" options: Auto / English / French / Spanish / German / Italian / Portuguese / Dutch / Romanian / Polish / Russian — Language of the input text (for the intermediate TTS). « Auto » = English default.
 
 ### Théorie
 
@@ -1930,6 +2207,7 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Input folder (dossier) default "" — Folder containing the files to process.
     - Output folder (dossier) default "" — Folder where the converted files are written.
     - Synthesis (choice) default "Auto" options: Auto / FM/Oscillators / SoundFont — Auto = SoundFont if an SF2 file is loaded, else FM. FM = local synthesis. SoundFont = samples.
+    - Instrument (sf2instrument) default 0 — Preset of the loaded global SoundFont to use for rendering (ignored in FM mode). Load an SF2 file from the toolbar first. Drum kits (bank 128) are included if present.
     - Volume (number) default 80 % [0..100] — Output level, from 0 (silence) to 100%.
     - Quality (number) default 192 kbps [64..320] — MP3 encoding bitrate, in kbps (higher = better quality, larger file).
 
@@ -1976,6 +2254,20 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Title (text) default "Sound Map" — Title of the HTML page.
     - Seed (slider) default 0 [0..9999] step 1 — City seed (0 = new city each run).
     - Points (slider) default 20 [1..200] step 1 — Maximum number of sound points on the map.
+
+### Lecture
+
+- **Music player** `collection-lecteur-musique`
+  - Summary: Simple player to preview a music folder (shuffle, loop, volume control).
+  - Documentation: Simple player with no input or output. Select a music folder, pick a track, then press ▶ to play. Includes shuffle, loop, volume and a progress bar. Requires Electron.
+  - Inputs: none
+  - Outputs: none
+  - Parameters:
+    - Path (dossier) default "music collection" — Folder containing WAV/MP3 files to play.
+    - Volume (slider) default 80 % [0..100] — Player volume.
+    - Shuffle (choice) default "Off" options: Off / On — Play tracks in random order.
+    - Loop (choice) default "Off" options: Off / On — Repeat the playlist in a loop.
+    - Track (text) default "" — Name of the currently selected file (reserved for the UI).
 
 ## Méta-composants
 
@@ -2209,4 +2501,6 @@ print(f"Traité: {len(audio)} samples, {channels} canaux")
     - Tuning (choice) default "Standard guitar" options: Standard guitar / Ukulele / Bass — Tuning displayed in title (notation remains string-fret).
     - Width (number) default 500 px [200..1000] step 10 — SVG width.
     - Height (number) default 160 px [100..400] step 10 — SVG height.
+
+
 
