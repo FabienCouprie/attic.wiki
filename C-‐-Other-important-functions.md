@@ -12,7 +12,7 @@ you record the microphone entry of your device
 # MIDI instruments
 
 You can play midi files, with the midi player component. If you want to use a specific soundfont. You download it in the top menu bar :
-<img width="599" height="42" alt="sf2" src="https://github.com/user-attachments/assets/bec77981-eb74-45d9-9396-7ab565ed7263" />
+<img width="557" height="464" alt="image" src="https://github.com/user-attachments/assets/d2deb799-5ffc-45b2-9a35-e525081be991" />
 
 Notice : attic accepts only sf2 soundfont format for midi instruments. I recommend to install soundfonts to use the program fully. You have one open source soundfont in the installation directory : C:\Program Files\Attic\resources\sf2
 
