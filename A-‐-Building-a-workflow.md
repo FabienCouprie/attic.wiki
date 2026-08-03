@@ -13,4 +13,5 @@ Hover over the red cross icon zone of each component and click on it if you want
 
 
 ____
-<img width="702" height="430" alt="first_workflow2" src="https://github.com/user-attachments/assets/4559c9d4-1712-4924-bfae-cba4cb298497" />
+<img width="1061" height="522" alt="image" src="https://github.com/user-attachments/assets/a294921a-027e-4920-a016-aa23a63e658c" />
+
