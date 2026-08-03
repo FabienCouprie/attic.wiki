@@ -24,7 +24,7 @@ The zone mask component has a option, it's removing the selected zones or it can
 
 <img width="1004" height="358" alt="image" src="https://github.com/user-attachments/assets/a51d9e15-75f2-48d2-a484-bc3844a4a0aa" />
 
-Ce composant fait presque la même chose que Zone mask, mais au lieu de rendre simplement les zones sélectionnées silencieuses, conservant ainsi la longueur de la piste, il les coupent.
+This component performs almost the same function as Zone Mask; however, instead of just muting the selected areas and preserving the track length, it cuts them out.
 <img width="737" height="513" alt="image" src="https://github.com/user-attachments/assets/ec43f751-f93a-4d67-bdba-a8192d937711" />
 
 
