@@ -1,6 +1,17 @@
+# Attic — Acceptance Test Workbook
+
+> Phase 1 project validation document. Each section describes an exercise to be
+> performed manually in the application. Check [ ] when validated.
+>
+> **Prerequisites**: run `npm run dev:electron` (or `npm run dev` + browser).
+> Verify that `tsc` 0 errors · `npm test` all green · build OK before starting.
+
+---
+
 ## 1. Startup and interface
 
 ### 1.1 Launch
+- [ ] The application starts with no errors in the console
 - [ ] The palette is displayed on the left, collapsed at the universe level
 - [ ] The canvas occupies the center, the inspector is on the right
 - [ ] The toolbar displays the title "Attic" + number of plugins
@@ -459,3 +470,31 @@
 - [ ] Close a tab → the graph is lost (normal, no auto-save)
 
 ---
+
+## Summary
+
+| Category | Exercises | Validated |
+|---|---|---|
+| Startup & UI | 11 | ___ / 11 |
+| Audio workflow | 14 | ___ / 14 |
+| Copy/paste | 7 | ___ / 7 |
+| Meta-components | 8 | ___ / 8 |
+| Effects | 14 | ___ / 14 |
+| Generators | 17 | ___ / 17 |
+| Reservoirs | 15 | ___ / 15 |
+| Generative AI | 12 | ___ / 12 |
+| Collections | 10 | ___ / 10 |
+| AI tools | 7 | ___ / 7 |
+| TTS / STT | 7 | ___ / 7 |
+| AI separation | 6 | ___ / 6 |
+| MIDI | 12 | ___ / 12 |
+| Visualization | 16 | ___ / 16 |
+| Aligner | 6 | ___ / 6 |
+| Prompt → graph | 4 | ___ / 4 |
+| Embedded graph | 4 | ___ / 4 |
+| Cover | 6 | ___ / 6 |
+| Persistence | 4 | ___ / 4 |
+| Theme | 2 | ___ / 2 |
+| Text copy | 2 | ___ / 2 |
+| Tabs | 2 | ___ / 2 |
+| **Total** | **~176** | ___ / 176 |
