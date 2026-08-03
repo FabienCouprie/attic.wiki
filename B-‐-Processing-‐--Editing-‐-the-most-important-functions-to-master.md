@@ -49,7 +49,7 @@ If you want a track to begin at a certain point just add silence before with the
 
 
 An other solution is to calibrate one track on the length of the other with the « **Track aligner** » component.
-<img width="793" height="536" alt="image" src="https://github.com/user-attachments/assets/4c0b9df9-2a52-4032-8fdb-fa2472d01434" />
+<img width="936" height="399" alt="image" src="https://github.com/user-attachments/assets/116c69de-e2b1-4056-a067-6a39353d3d7c" />
 
 # Audio join
 
