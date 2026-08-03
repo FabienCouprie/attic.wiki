@@ -55,6 +55,6 @@ An other solution is to calibrate one track on the length of the other with the 
 
 The audio join component places a second track directly after the first.
 
-<img width="526" height="436" alt="image" src="https://github.com/user-attachments/assets/369c1880-e8e0-4bb2-be50-fc3c5ef25573" />
+<img width="528" height="442" alt="image" src="https://github.com/user-attachments/assets/6ce52582-1bdc-4115-b3b7-79039d69c6b1" />
 
 
