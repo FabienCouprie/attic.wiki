@@ -80,7 +80,7 @@ Let's try the sound map component
 # Use case 9
 I want to make a web gallery with all my songs
 Just try the 
-<img width="232" height="115" alt="image" src="https://github.com/user-attachments/assets/2128cde4-06d9-4d23-9b68-6027b0534537" />
+<img width="295" height="149" alt="image" src="https://github.com/user-attachments/assets/fe926e07-251d-4007-95b1-101b0796dfdf" />
 
 <img width="917" height="708" alt="image" src="https://github.com/user-attachments/assets/ac4ebb9e-4aae-4aac-8b24-b49ccba6b318" />
 
