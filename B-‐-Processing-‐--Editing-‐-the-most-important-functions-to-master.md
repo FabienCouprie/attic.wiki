@@ -37,7 +37,7 @@ If you want to select a single zone, apply on it an effect then replace it exact
 The extract zone, extract only one zone with two parameters : start point, duration, then we apply a tremolo effect and the reinsert zone will take the modified part and insert it into the start track at the same position it was extracted. (beware the modified zone sound should be the same length than the duration of the extracted zone.
 
 # Mixer component
-<img width="1128" height="840" alt="mixer" src="https://github.com/user-attachments/assets/3be8b5fe-7d1c-4575-a49d-be07af13440c" />
+<img width="800" height="545" alt="image" src="https://github.com/user-attachments/assets/7ec47abb-2898-4f3a-8b9f-ba738e3e780f" />
 
 This component collects as many inputs as desired and positions different tracks one on top of the other.
 
