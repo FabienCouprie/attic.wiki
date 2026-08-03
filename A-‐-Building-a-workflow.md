@@ -9,9 +9,7 @@ A player appears, play if you want to listen your track with the effect added by
 Notice that some components have not integrated player, in that case, just like on the picture above, drag and drop a component « **listening point **», execute and you have a dedicated player.
 
 Hover over the red cross icon zone of each component and click on it if you want to delete the link.
-<img width="1019" height="484" alt="image" src="https://github.com/user-attachments/assets/3f9ffcb3-5715-441d-bb8c-6c7c077782bb" />
-
-
+<img width="961" height="371" alt="image" src="https://github.com/user-attachments/assets/a4896319-5355-4c98-a881-b02f978e0167" />
 ____
 <img width="982" height="401" alt="image" src="https://github.com/user-attachments/assets/0ade564f-122f-4299-9598-22b7cc57e637" />
 
