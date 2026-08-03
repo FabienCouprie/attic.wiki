@@ -14,7 +14,8 @@ This node is useful when you want to :
 * add external sounds at a particular moment of the track
 
 ## Examples
-<img width="812" height="426" alt="zonemask" src="https://github.com/user-attachments/assets/438462cf-0ed2-42b8-873f-e58d054be107" />
+<img width="998" height="385" alt="image" src="https://github.com/user-attachments/assets/6d07417a-20b3-43f0-bac4-4c0d5c6aed4d" />
+
 
 
 A zone has been selected, the component zone mask cut the zone. You can see that in the second graphic.
