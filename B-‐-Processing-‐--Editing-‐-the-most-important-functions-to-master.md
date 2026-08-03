@@ -1,6 +1,7 @@
 # The Multi-Zone selector Zone
 
-<img width="865" height="774" alt="multizoneselect" src="https://github.com/user-attachments/assets/8197149c-f1a0-4715-9e46-adf2d396fd08" />
+<img width="829" height="483" alt="image" src="https://github.com/user-attachments/assets/cdeca0f4-3df8-4671-8ceb-f98926c5c03a" />
+
 
 The input port is an audio where you connect your sources and the output are :
 1 - audio, the same as input no modification.
