@@ -32,7 +32,7 @@ If you want to put a sound on the zones, the use the Place sound on zones compon
 
 
 If you want to select a single zone, apply on it an effect then replace it exactly where it was on the track. You will use these nodes this way :
-<img width="944" height="472" alt="insert_zone" src="https://github.com/user-attachments/assets/62662e98-f8e1-453e-b9d0-44ae032130e2" />
+<img width="731" height="333" alt="image" src="https://github.com/user-attachments/assets/6855ff85-ba41-4b90-a57b-3e0e2f06eb40" />
 
 The extract zone, extract only one zone with two parameters : start point, duration, then we apply a tremolo effect and the reinsert zone will take the modified part and insert it into the start track at the same position it was extracted. (beware the modified zone sound should be the same length than the duration of the extracted zone.
 
