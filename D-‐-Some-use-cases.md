@@ -62,7 +62,7 @@ Or, you can use the "random slice" component.
 
 # Use case 7
 
-**Building random AI generator scripts**
+**Building random AI musical generator scripts**
 
 <img width="905" height="763" alt="image" src="https://github.com/user-attachments/assets/bf4fc423-7968-46cd-a35d-e818b8839c20" />
 
