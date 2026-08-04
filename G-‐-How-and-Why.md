@@ -60,6 +60,8 @@ To be frank, after searching, I found nothing that satisfied my needs.
 
 The operating model will be visual programming—specifically, a node-based (box and arrow) diagram system.
 
+<img width="961" height="371" alt="image" src="https://github.com/user-attachments/assets/a4896319-5355-4c98-a881-b02f978e0167" />
+
 ### Why this choice?
 
 * Adaptive flexibility: The interface can easily be ported to many other domains. For instance, the main menus are: Inputs, Processing, Outputs.
