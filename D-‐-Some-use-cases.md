@@ -2,7 +2,7 @@
 
 When using a soundfont, I hear some clicking sounds.
 
-Use the filter response component with the default parameters, if it doesn't work adjust the parameters
+Use the filter response component with the default parameters, if it doesn't work,adjust the parameters.
 
 <img width="1104" height="387" alt="image" src="https://github.com/user-attachments/assets/9b854a39-90cd-4128-8b44-efe7ebbb38f4" />
 
