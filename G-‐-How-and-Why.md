@@ -60,7 +60,7 @@ To be frank, after searching, I found nothing that satisfied my needs.
 
 The operating model will be visual programming—specifically, a node-based (box and arrow) diagram system.
 
-<img width="961" height="371" alt="image" src="https://github.com/user-attachments/assets/a4896319-5355-4c98-a881-b02f978e0167" />
+<img width="936" height="399" alt="image" src="https://github.com/user-attachments/assets/772fe8f4-d081-45dc-9cd9-12c261ef0daa" />
 
 ### Why this choice?
 
