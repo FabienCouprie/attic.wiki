@@ -32,7 +32,10 @@ Why sound?
 * An unfamiliar domain;
 * Involves artistic elements, allowing for bold choices;
 * Involves scientific elements, making it sufficiently complex;
-* When coding blindly, being able to *hear* a bug can be helpful.
+* When coding blindly, being able to *hear* a bug can be helpful;
+
+Also, because I know the first crêpe is always a flop, but absolutely necessary.
+
 
 These characteristics make it a great candidate for testing the final product's robustness and the limits of the architecture:
 
