@@ -222,4 +222,7 @@ Since the outcome represents an intersection of high school physics, music theor
 
 Overall code quality remains to be rigorously evaluated, and healthy skepticism is warranted.
 
-##
+## Future developments
+
+Getting down to serious business
+
