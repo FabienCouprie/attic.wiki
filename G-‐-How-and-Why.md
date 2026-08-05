@@ -175,7 +175,7 @@ Generating descriptive Markdown files with one AI and feeding them into another 
 When providing project documentation to an AI, start by asking questions to get it on track. What does this application do? Remind me of the contract requirements. Create a diagram of the chosen architecture—does this architecture seem suitable for meeting the contract's goals?
 ***
 
-# Learning
+## Learning
 
 Each new concept or acronym must be clarified. To conserve credits, local models such as Gemma 4:12b or Qwen3:4b (for faster processing) are perfectly sufficient for learning key concepts without any credit consumption.
 
