@@ -194,7 +194,7 @@ As a non-expert, any security alert must be addressed directly (caution mandates
 
 Windows triggers a security warning when executing unsigned binaries. Code signing simply involves using a recognized certificate authority to verify your identity as the publisher and guarantee that the executable hasn't been tampered with since compilation. It functions essentially like a notarized document—and is therefore paid, with a few exceptions.
 
-Research on this topic is ongoing; an unsigned Windows executable is currently available.
+Research on this topic is ongoing; an unsigned Windows executable is currently available only.
 
 ## Legal Aspects
 
