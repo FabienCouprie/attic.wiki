@@ -95,6 +95,9 @@ Cross-Cutting Invariants (valid for all domains):
 
 #### 2. Layered Architecture
 
+<img width="976" height="204" alt="pasted_image001" src="https://github.com/user-attachments/assets/4c0738a9-7699-46ec-a85d-b47607d50aec" />
+
+
 Golden Rule: Adding a new domain = providing an adapter (types + plugins + views), without modifying the core engine or the UI shell.
 
 Build Exception:
