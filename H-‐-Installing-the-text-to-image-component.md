@@ -5,4 +5,5 @@ In order to run the component you have to unzip it under the directory of the so
 "\Attic\resources\oonx\sdxs-512-texte-image"
 
 Beware of the nested directory, inside the directory the structure must be exactly : 
+
 <img width="104" height="85" alt="image" src="https://github.com/user-attachments/assets/c5a72576-f1a1-44b3-bd25-c323de8552f8" />
