@@ -8,7 +8,7 @@ This document is not written by an expert—quite the opposite, in fact. It is a
 
 Many contradictory claims are being made regarding security, code quality, and the risks surrounding this production method. Between marketing, self-promotion, and articles written entirely by AI, it is quite difficult to evaluate the true potential and reach of the technologies at play.
 
-The only way to see things clearly and form your own opinion is to put it into practice. This document is the report of that experiment. For it to be thorough,** I needed to have no prior knowledge of either the programming language or the application domain**. In this way, I ensured that I would neither write nor correct a single line of code, adhering to the pure definition of vibe coding. I only convey intent and describe the behaviors to be observed in the final product.
+The only way to see things clearly and form your own opinion is to put it into practice. This document is the report of that experiment. For it to be thorough, **I needed to have no prior knowledge of either the programming language or the application domain**. In this way, I ensured that I would neither write nor correct a single line of code, adhering to the pure definition of vibe coding. I only convey intent and describe the behaviors to be observed in the final product.
 
 ## Definition of Vibe Coding
 
