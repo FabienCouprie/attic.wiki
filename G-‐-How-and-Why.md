@@ -192,6 +192,10 @@ This setup makes it possible to detect flaws, patch code, and update vulnerable 
 
 As a non-expert, any security alert must be addressed directly (caution mandates it).
 
+Windows triggers a security warning when executing unsigned binaries. Code signing simply involves using a recognized certificate authority to verify your identity as the publisher and guarantee that the executable hasn't been tampered with since compilation. It functions essentially like a notarized document—and is therefore paid, with a few exceptions.
+
+Research on this topic is ongoing; an unsigned Windows executable is currently available.
+
 ## Legal Aspects
 
 Consulting LLMs on legal compliance is essential.
@@ -200,11 +204,6 @@ Ensuring non-misuse of the software contrary to law (particularly regarding copy
 
 A single LLM is sufficient to handle these considerations and draft an installer bundled with standard disclaimers.
 
-## Code Signing
-
-Windows triggers a security warning when executing unsigned binaries. Code signing simply involves using a recognized certificate authority to verify your identity as the publisher and guarantee that the executable hasn't been tampered with since compilation. It functions essentially like a notarized document—and is therefore paid, with a few exceptions.
-
-Research on this topic is ongoing; an unsigned Windows executable is currently available. A signed package for Ubuntu/Debian will follow.
 
 ## Distribution and Marketing
 
