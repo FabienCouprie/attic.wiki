@@ -119,11 +119,18 @@ The most critical breakthrough occurred when I fed the initial outputs of GLM 5.
 
 Claude adopted a harsh critique of the project, expanded the unit test suite, and forced GLM 5.2 to rewrite its code more than thirty times.
 
+***
+
 *Note:* The debate that unfolded between the two models was genuinely fascinating. Anthropomorphism aside, watching GLM 5.2 shift from being Claude's primary reviewer to playing the role of a lazy, shortcut-seeking developer up against an unyielding, confident (perhaps overly so?), and arrogant Claude was surprising and amusing to watch.
+
+***
 
 *Important takeaway:* When it comes to software architecture and core foundations, using multiple LLMs from different providers seeded with opposing perspectives is indisputably a effective strategy.
 
 The result can still be improved; markdown recommendations at the root of the repository remain to be implemented for maximum robustness. At this stage, it is hard to know whether critical blind spots were missed. This is a known blind spot of pure vibe coding.
+
+***
+
 
 ## Features (Components)
 
@@ -134,6 +141,8 @@ The finding was clear: despite explicit specifications, GLM 5.2 suffered from a 
 Consequently, this model was dropped for the remainder of the project and replaced by Kimi 2.7, which proved significantly more effective at getting from point A to point B.
 
 Over 200 highly diverse features have been implemented to date using this approach. Work is still ongoing.
+
+***
 
 ### Notes:
 
@@ -147,6 +156,9 @@ Over 200 highly diverse features have been implemented to date using this approa
 * Question anything that doesn't work as expected: it may reveal a underlying flaw despite an impressive test suite.
 *A specific example:* Requesting missing interface translations turned out to cause regressions in other components. Instead of using internal aliases, user-facing drop-down text was directly bound to conditional logic branches.
 
+***
+
+
 ## Documentation
 
 When discussing vibe coding, the conversation usually revolves around speed, code quality, cost, technical debt, and deployment. None of these would be my primary takeaway. What stands out to me most is documentation, translation, and knowledge transfer assistance.
@@ -156,6 +168,12 @@ The single most critical success factor: generating and continuously updating do
 Being able to parse complex code and produce a clear, human-understandable explanation is, in my view, a major leap forward. Even accounting for errors and hallucinations (which humans are hardly immune to either, as I observe daily).
 
 Generating descriptive Markdown files with one AI and feeding them into another to debate what the code *actually* does and how to evolve it opens up tremendous possibilities—especially for modernizing legacy software that remains vital but is nearing end-of-life due to a lack of maintainers.
+
+***
+
+### Notes:
+When providing project documentation to an AI, start by asking questions to get it on track. What does this application do? Remind me of the contract requirements. Create a diagram of the chosen architecture—does this architecture seem suitable for meeting the contract's goals?
+***
 
 ## Security
 
