@@ -199,6 +199,12 @@ Windows triggers a security warning when executing unsigned binaries. Code signi
 
 Research on this topic is ongoing; an unsigned Windows executable is currently available only.
 
+
+***
+Note : security is not only virus or malware. In that case to prevent excessively loud playback, each sample generated via mathematical formulas is clamped to the [-0.5, 0.5] range. Even if the formula returns values such as 1000 or mag * 10000, the output remains within the standard audio range. The node’s volume setting is then applied, ensuring the final level remains controlled. The default volume for these components is set to 30%. If the users wish to amplify the resulting effect, they can choose to use an amplifier component after listening. Each component features a color-coded intensity indicator that ranges from green to red as a precaution.
+
+***
+
 ## Legal Aspects
 
 Consulting LLMs on legal compliance is essential.
