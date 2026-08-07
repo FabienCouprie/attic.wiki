@@ -180,7 +180,7 @@ When providing project documentation to an AI, start by asking questions to get 
 
 ## Learning
 
-Each new concept or acronym must be clarified. To conserve credits, local models such as Gemma 4:12b or Qwen3:4b (for faster processing) are perfectly sufficient for learning key concepts without any credit consumption. So, using locally Ollama or LM studio seems to be a good practice.
+Each new concept or acronym must be clarified. To conserve credits, local models such as Gemma 4:12b or Qwen3:4b (for faster processing) are perfectly sufficient for learning key concepts without any credit consumption. So, using locally Ollama, LM studio, Anything LLM, seems to be a good practice.
 
 ## Security
 
