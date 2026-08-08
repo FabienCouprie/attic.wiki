@@ -1,5 +1,5 @@
 # Vibe Coding: A Limited-Time Case Study of a Full Process
-
+Start of experiment, July 11, 2026
 Created on Monday, August 03, 2026
 
 This document is not written by an expert—quite the opposite, in fact. It is an experiential report on a pure vibe coding session.
