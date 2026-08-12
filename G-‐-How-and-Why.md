@@ -221,7 +221,7 @@ Out of scope for this experiment.
 
 An application featuring over 200 diverse components, fully functional, and extensible in Python and Julia. Ollama enables full workflow control via natural language using a local Qwen3:4b model.
 
-The component library is broad enough that Sonnet 5 can independently combine modules to build new effects using only validated building blocks; a subtractive synthesizer was created spontaneously following an open-ended request to expand functionality.
+The component library is broad enough that Sonnet 5 can independently combine modules to build new effects **using only validated building blocks**; a subtractive synthesizer was created spontaneously following an open-ended request to expand functionality. **This could be a key to resolve the responsibility problem.**
 
 Since the outcome represents an intersection of high school physics, music theory, theoretical computer science, mixing boards, and contemporary art, it is clear that both the promise of vibe coding and that of ad-hoc software are successfully met.
 
