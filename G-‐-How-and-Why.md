@@ -213,10 +213,6 @@ Ensuring non-misuse of the software contrary to law (particularly regarding copy
 A single LLM is sufficient to handle these considerations and draft an installer bundled with standard disclaimers.
 
 
-## Distribution and Marketing
-
-Out of scope for this experiment.
-
 ## Final Outcome
 
 An application featuring over 200 diverse components, fully functional, and extensible in Python and Julia. Ollama enables full workflow control via natural language using a local Qwen3:4b model.
