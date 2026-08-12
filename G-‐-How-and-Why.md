@@ -1,230 +1,220 @@
-# Vibe Coding: A Limited-Time Case Study of a Full Process
-Start of experiment, July 11, 2026
-Created on Monday, August 03, 2026
+Vibe Coding : Étude de cas en temps limité d'un processus complet
+=================================================================
 
-Dates are important because even during this short project we saw the very rapid evolutions of the technics at stake.
+Début de l'expérience : 11 juillet 2026
+Créé le : Lundi 3 août 2026
 
-This document is not written by an expert—quite the opposite, in fact. It is an experiential report on a pure vibe coding session.
+Les dates sont importantes car, même au cours de ce court projet , nous avons observé des évolutions très rapides des techniques en jeu.
 
-## Context
+Ce document n'a pas été rédigé par un expert — c'est même tout l'inverse. Il s'agit d'un rapport d'expérience sur une session de vibe coding pure.
 
-Many contradictory claims are being made regarding security, code quality, and the risks surrounding this production method. Between marketing, self-promotion, and articles written entirely by AI, it is quite difficult to evaluate the true potential and reach of the technologies at play.
+Contexte
+========
 
-The only way to see things clearly and form your own opinion is to put it into practice. This document is the report of that experiment. For it to be thorough, **I needed to have no prior knowledge of either the programming language or the application domain**. In this way, I ensured that I would neither write nor correct a single line of code, adhering to the pure definition of vibe coding. I only convey intent and describe the behaviors to be observed in the final product.
+De nombreuses affirmations contradictoires circulent concernant la sécurité, la qualité du code et les risques entourant ce mode de production. Entre le marketing, l'auto-promotion et les articles entièrement rédigés par IA, il est assez difficile d'évaluer le potentiel réel et la portée des technologies utilisées.
 
-## Definition of Vibe Coding
+La seule façon d'y voir clair et de se forger une opinion est de mettre la théorie en pratique. Ce document est le compte-rendu de cette expérience. Pour qu'elle soit rigoureuse, je devais n'avoir aucune connaissance préalable du langage de programmation ni du domaine d'application. De cette manière, je me suis assuré de ne pas être tenté d'écrire ni corriger une seule ligne de code, respectant ainsi la définition pure du vibe coding. Je me contente de transmettre l'intention et de décrire les comportements à observer dans un produit final.
 
-The term was introduced by Andrej Karpathy in February 2025. It refers to programming by intent, exclusively through prompts. The person conveying their intentions via prompts does not systematically understand or intervene in the code produced by artificial intelligence, focusing solely on the consistency of the outcome. (Source: Wikipedia)
+Définition du Vibe Coding
+=========================
+Le terme a été introduit par Andrej Karpathy en février 2025. Il désigne la programmation par l'intention, exclusivement à travers des prompts. La personne qui transmet ses intentions via ces consignes ne comprend pas et n'intervient pas systématiquement dans le code produit par l'intelligence artificielle, se concentrant uniquement sur la cohérence du résultat. (Source : Wikipédia)
 
-## Where I'm Coming From
+D'où je viens
+=============
+Cela compte, car cela fait partie des conditions de production. J'ai une expérience du code en tant que data scientist. J'ai travaillé du côté des éditeurs/prestataires, mais sur du prototypage et du conseil. Je ne suis en aucun cas un ingénieur logiciel ou un architecte. J'ai des connaissances dans le domaine, mais elles sont déclaratives : il me manque à la fois la largeur des connaissances et les réflexes forgés par l'expérience dans ces deux métiers.
 
-This matters because it forms part of the production conditions. I have experience with code as a data scientist. I have worked on the vendor side, but on prototyping and consulting. I am by no means a software engineer or architect. I have knowledge in the field, but it is declarative: I lack both the extensive knowledge and the reflexes forged by experience in those two professions.
+Objectifs
+=========
+Obtenir un framework réutilisable (cœur du programme, interface utilisateur [UI]). Une fois l'architecture établie, elle doit pouvoir être adaptée à d'autres projets pour réduire les coûts. L'objectif est d'amortir l'investissement initial.
 
-## Objectives
+Le premier domaine  choisi : le son. Nous allons donc créer un laboratoire sonore.
 
-* Obtain a reusable framework (core program, user interface [UI]). Once the architecture is established, it should be adaptable to other projects to reduce costs. The goal is to amortize the initial investment.
-* The initial domain chosen: sound. We will therefore create a sonic laboratory.
-* The final product must be a lightweight client so it can easily be ported to a web-based model if needed.
-* It must run on a standard workstation with a minimum of 8 GB of RAM.
+Le produit final doit être en client léger afin de pouvoir être facilement porté vers un modèle web si nécessaire.
 
-## Domain Choice
+Il doit fonctionner sur un poste de travail standard équipé d'au moins 8 Go de RAM.
 
-Why sound?
+Choix du premier domaine
+========================
 
-* An unfamiliar domain;
-* Involves artistic elements, allowing for bold choices;
-* Involves scientific elements, making it sufficiently complex;
-* When coding blindly, being able to *hear* a bug can be helpful;
+Pourquoi le son ?
 
-Also, because I know the first crêpe is always a flop, but absolutely necessary.
+- Un domaine inconnu ;
 
+- Comporte des éléments artistiques, permettant des choix audacieux ;
+- Comporte des éléments scientifiques, ce qui le rend suffisamment complexe ;
+- Quand on code à l'aveugle, pouvoir entendre un bug peut être utile ;
 
-These characteristics make it a great candidate for testing the final product's robustness and the limits of the architecture:
+Et aussi parce que je sais que la première crêpe est toujours ratée, mais absolument nécessaire.
 
-* What works?
-* What doesn't work?
-* Why?
+Ces caractéristiques en font un excellent candidat pour tester la robustesse du produit final et les limites de l'architecture :
 
-## The Market
+- Qu'est-ce qui fonctionne ?
+- Qu'est-ce qui ne fonctionne pas ?
+- Pourquoi ?
 
-Looking into existing applications and user requests on forums:
+Le marché
+=========
 
-Many applications are emerging in this space, mostly online and paid, relying on open-source (and thus fundamentally free) libraries wrapped in UI shells that can now be built very quickly.
+En examinant les applications existantes et les demandes des utilisateurs sur les forums (cela aurait du faire l'objet d'une collecte automatisée, cela n'a pas été le cas) :
 
-There are, of course, legacy applications for standard effects (like Audacity). You can also find numerous experimental libraries (Magenta), or even dedicated programming languages (SuperCollider).
+De nombreuses applications émergent dans ce domaine, principalement en ligne et payantes, s'appuyant sur des bibliothèques open-source (et donc fondamentalement gratuites) encapsulées dans des interfaces graphiques pouvant désormais être développées très rapidement.
 
-The closest free alternative is "Pure Data", though it remains highly technical and experimental.
+Il existe bien sûr des applications historiques pour les effets standards (comme Audacity). On trouve également de nombreuses bibliothèques expérimentales (Magenta de Google), ou même des langages de programmation dédiés (SuperCollider).
 
-Humanity is apparently trying to make music out of absolutely everything imaginable (fractals, random neural networks, cellular automata...).
+L'alternative gratuite la plus proche est « Pure Data », bien qu'elle reste très technique et expérimentale.
 
-However, an open-source, free, and extensible tool that lets users combine simple copy/paste workflows, basic AI, and experimental random sound generation techniques without writing domain-specific code is much rarer.
+En revanche, un outil open-source, gratuit et extensible permettant de combiner des flux de travail simples par copier/coller, de l'IA basique et des techniques expérimentales de génération sonore aléatoire, sans avoir à coder dans un langage spécifique au domaine, est beaucoup plus rare.
 
-To be frank, after searching, I found nothing that satisfied my needs.
+Pour être franc, après recherche, je n'ai rien trouvé qui répondait au besoin.
 
-## UI Choice
+Choix de l'UI
+=============
 
-The operating model will be visual programming—specifically, a node-based (box and arrow) diagram system.
+Le modèle de fonctionnement sera la programmation visuelle — plus précisément un système de diagramme basé sur des nœuds (boîtes et flèches).
 
-<img width="936" height="399" alt="image" src="https://github.com/user-attachments/assets/772fe8f4-d081-45dc-9cd9-12c261ef0daa" />
+Pourquoi ce choix ?
+-------------------
+Flexibilité adaptative : L'interface peut facilement être portée vers de nombreux autres domaines. Par exemple, les menus principaux sont : Entrées, Traitements, Sorties.
 
-### Why this choice?
+Séparation visuelle : Cela sépare nettement l'architecture sous-jacente des fonctionnalités individuelles. Comme les fonctionnalités apparaissent sous forme de blocs visibles, cela met en évidence ce qui devient critique dans cette méthodologie de codage : les spécifications fonctionnelles et les tests de recette. C'est également important pour le contrôle des coûts : pas besoin de LLM haut de gamme pour coder les briques individuelles — ils ne sont utilisés que pour l'architecture centrale.
 
-* Adaptive flexibility: The interface can easily be ported to many other domains. For instance, the main menus are: Inputs, Processing, Outputs.
-* Visual separation: It cleanly separates the underlying architecture from the individual features. Because features appear as visible blocks, it highlights what becomes critical in this coding methodology: functional specifications and acceptance testing. This is also important for cost control: high-end LLMs aren't needed to code the individual building blocks—they are only used for the core architecture.
-* Promotes creativity: All blocks are visible and can communicate with one another. In other words, you can make unexpected connections (not just as a human user, but as an AI too).
-* Visual and educational appeal.
+Favorise la créativité : Tous les blocs sont visibles et peuvent communiquer entre eux. En d'autres termes, on peut créer des connexions inattendues (non seulement en tant qu'utilisateur humain, mais aussi en tant qu'IA).
 
-*Note:* Features are encapsulated not only in code, but also visually for the user. Components are developed one by one, allowing for progressive functional validation, component by component. This improves clarity, momentum, and overall understanding. Functions must break the initial problem down into simple, basic building blocks. The prompter's mindset naturally aligns with software engineering best practices.
+Attrait visuel et pédagogique.
 
-## Architecture and Programming Language
+Note : les fonctionnalités sont encapsulées non seulement dans le code, mais aussi visuellement pour l'utilisateur. Les composants sont développés un par un, permettant une validation fonctionnelle progressive, composant par composant. Cela améliore la clarté, la dynamique et la compréhension globale. Les fonctions doivent décomposer le problème initial en briques élémentaires simples. L'état d'esprit de celui qui rédigera les prompts s'aligne naturellement sur une bonne pratique de gestion.
 
-This was the trickiest part, requiring cross-examinations between different LLMs and careful trade-offs.
+Architecture et langage de programmation
+========================================
+C'était la partie la plus délicate, nécessitant des recoupements entre différents LLM et des arbitrages soigneux.
 
-Selected stack: TypeScript and Node.js.
+Stack sélectionné : TypeScript et Node.js.
 
-### Technical Specification of the Framework
+Spécification technique du Framework
+Spécification technique dérivée du projet Attic (un éditeur audio basé sur des nœuds), conçue pour être réutilisable dans d'autres domaines (traitement d'image, données/ETL, Machine Learning, shaders, IoT, ou tout outil de flux de données éducatif).
 
-Technical spec derived from the Attic project (a node-based audio editor), designed to be reusable across other domains (image processing, data/ETL, ML, shaders, IoT, or any educational dataflow tool).
+1. Objectif et principe
+-----------------------
+Un éditeur de graphe de flux : l'utilisateur place des blocs (nœuds) sur un canevas, connecte leurs ports typés, ajuste les paramètres et exécute le graphe. Chaque bloc est un plugin autonome décrit par une spécification (PluginDef) et une fonction execute(ctx). Un moteur DAG (Graphe Orienté Acyclique) évalue le graphe.
 
-#### 1. Objective and Principle
+Invariants transversaux (valables pour tous les domaines) :
 
-A flow-graph editor: the user places blocks (nodes) on a canvas, connects their typed ports, adjusts parameters, and executes the graph. Each block is an autonomous plugin described by a specification (`PluginDef`) and an `execute(ctx)` function. A DAG engine evaluates the graph.
+- Ports typés et codes couleur : Les connexions ne sont autorisées que si les types correspondent.
+- Documentation de premier ordre : Chaque bloc inclut un résumé et une documentation ; chaque paramètre dispose d'une infobulle. Entièrement bilingue. Un garde-fou rejette les blocs mal documentés.
+- Exécution déterministe et mise en cache basées sur des empreintes numériques (fingerprints : paramètres + entrées).
+- Composition : Les sous-graphes peuvent être encapsulés dans des méta-composants réutilisables.
+- Persistance : Les graphes (et leurs méta-composants) sont sérialisés en JSON.
 
-Cross-Cutting Invariants (valid for all domains):
+2. Architecture en couches
+--------------------------
+Règle d'or : Ajouter un nouveau domaine = fournir un adaptateur (types + plugins + vues), sans modifier le moteur central ni l'enveloppe de l'interface utilisateur.
 
-* Typed and color-coded ports: Connections are only allowed if types match.
-* First-class documentation: Each block includes a summary and documentation; each parameter features a tooltip. Fully bilingual. A guard rail rejects poorly documented blocks.
-* Deterministic execution and caching based on fingerprints (parameters + inputs).
-* Composition: Sub-graphs can be encapsulated into reusable meta-components.
-* Persistence: Graphs (and their meta-components) are serialized to JSON.
+Exception de Build :
+Les plugins Vite, les alias de résolution et les règles d'optimisation des dépendances (optimizeDeps) ne sont pas des plugins d'exécution : ils ne sont donc pas enregistrés dans le registre central. Ils sont spécifiques au domaine et doivent résider dans l'adaptateur de domaine (ex. src/audio/build-plugins.ts). Le fichier racine vite.config.ts les importe, maintenant le point d'entrée de build indépendant du domaine.
 
-#### 2. Layered Architecture
+La documentation complète est disponible à la racine du dépôt dans le fichier : architecture.md.
 
-<img width="976" height="204" alt="pasted_image001" src="https://github.com/user-attachments/assets/4c0738a9-7699-46ec-a85d-b47607d50aec" />
+Méthode
+=======
+Les premières lignes de code ont été générées par Claude Opus 4.8 réglé sur un effort de raisonnement élevé, GLM 5.2 prenant le relais pour construire les premiers composants.
 
+La percée la plus critique s'est produite lorsque j'ai réinjecté les premiers résultats de GLM 5.2 dans Claude Opus 4.8 (effort de raisonnement élevé, en utilisant l'interface standard plutôt que Claude Code).
 
-Golden Rule: Adding a new domain = providing an adapter (types + plugins + views), without modifying the core engine or the UI shell.
+Comment ?
+---------
+Nous avons fourni les spécifications de GLM 5.2 à Gemini (les fichiers Markdown à la racine du projet : développement d'un nouveau composant, suppression d'un composant, architecture et tests unitaires) après avoir demandé à Gemini de rédiger un plaidoyer en faveur du vibe coding.
 
-Build Exception:
+Ensuite, nous avons utilisé Claude, en le plaçant dans une posture critique vis-à-vis du vibe coding. Nous lui avons alors fourni la défense flatteuse de Gemini ainsi que les spécifications de GLM 5.2.
 
-Vite plugins, resolution aliases, and dependency optimization rules (`optimizeDeps`) are not execution plugins, so they are not registered in the central registry. They are domain-specific and must reside within the domain adapter (e.g., `src/audio/build-plugins.ts`). The root `vite.config.ts` imports them, keeping the build entry point domain-agnostic.
+Claude a adopté une critique sévère du projet, a élargi la suite de tests unitaires et a forcé GLM 5.2 à réécrire son code plus de trente fois.
 
-Full documentation is available at the repository root in the file: `architecture.md`.
+Note : Le débat qui s'est déroulé entre les deux modèles était sincèrement fascinant. Anthropomorphisme mis à part, voir GLM 5.2 passer du rôle de réviseur principal de Claude à celui d'un développeur paresseux cherchant des raccourcis face à un Claude inflexible, confiant (peut-être un peu trop ?) et arrogant était surprenant et amusant à observer.
 
-## Methodology
+À retenir : Lorsqu'il s'agit d'architecture logicielle et de fondations centrales, utiliser plusieurs LLM de fournisseurs différents alimentés par des perspectives opposées est indiscutablement une stratégie efficace.
 
-The first lines of code were generated by Claude Opus 4.8 set to high reasoning effort, with GLM 5.2 taking over to build the initial components.
+Le résultat peut encore être amélioré ; des recommandations en Markdown à la racine du dépôt restent à mettre en œuvre pour une robustesse maximale. À ce stade, il est difficile de savoir si des "angles morts" critiques ont été manqués.
 
-The most critical breakthrough occurred when I fed the initial outputs of GLM 5.2 back into Claude Opus 4.8 (high reasoning effort, using the standard interface rather than Claude Code).
+Fonctionnalités (Composants)
+----------------------------
 
-### How?
+Une fois l'architecture et le premier lot de fonctionnalités (environ 60 composants) livrés, nous sommes passés aux tests de recette fonctionnelle.
 
-1. We supplied GLM 5.2's specifications to Gemini (the markdown files at the root of the project: developing a new component, deleting a component, architecture, and unit tests) after asking Gemini to write a defense in favor of vibe coding.
-2. Next, we used Claude, putting it in a critical stance against vibe coding. We then provided it with Gemini's flattering defense along with GLM 5.2's specifications.
+Le constat a été sans appel : malgré des spécifications explicites, GLM 5.2 souffrait d'une tendance aux initiatives inutiles, écrivant souvent des fonctions « passe-plat » (où la sortie est simplement égale à l'entrée).
+Par conséquent, ce modèle a été abandonné pour le reste du projet et remplacé par Kimi 2.7, qui s'est avéré nettement plus efficace pour aller d'un point A à un point B malgré le buzz autour de GLM 5.2.
+Plus de 230 fonctionnalités très diverses ont été implémentées à ce jour grâce à cette approche. Le travail est toujours en cours.
 
-Claude adopted a harsh critique of the project, expanded the unit test suite, and forced GLM 5.2 to rewrite its code more than thirty times.
+Notes de méthode :
 
-***
+Fournir aux modèles des listes de tâches ordonnées pour l'ajout de fonctionnalités et la correction de bugs via des fichiers Markdown générés par Zim évite les coûts de relecture de contexte. Un simple bloc-notes ferait probablement l'affaire, mais Zim permet de maintenir un journal de projet et un wiki tout en exportant proprement les pages en Markdown.
 
-*Note:* The debate that unfolded between the two models was genuinely fascinating. Anthropomorphism aside, watching GLM 5.2 shift from being Claude's primary reviewer to playing the role of a lazy, shortcut-seeking developer up against an unyielding, confident (perhaps overly so?), and arrogant Claude was surprising and amusing to watch.
+Savoir changer de perspective est essentiel : les modèles s'entêtent souvent à vouloir résoudre un problème d'une seule manière, même lorsqu'il existe une alternative beaucoup plus simple. Ne vous laissez pas entraîner dans l'ornière avec eux.
 
-***
+Prenez des pauses : les modèles sont rapides et infatigables ; vous deviendrez la source d'erreurs d'architecture si vous vous laissez bousculer par le rythme de la machine. Ne laissez pas le modèle ou le système de facturation dicter votre emploi du temps. Réfléchir clairement fait gagner beaucoup plus de temps en matière de qualité globale et de pertinence des demandes.
 
-*Important takeaway:* When it comes to software architecture and core foundations, using multiple LLMs from different providers seeded with opposing perspectives is indisputably an effective strategy.
+Une tendance intrigante aux initiatives non sollicitées de la part des LLM : commits Git non demandés, réagencements de code (refactoring) indésirables, etc. Ce comportement était particulièrement visible chez GLM 2.5. Des rappels fréquents concernant le périmètre et la nécessité d'une validation explicite sont nécessaires. En réalité, ces initiatives spontanées peuvent être très utiles et créatives dans le bon sens du terme, mais elles peuvent aussi vous faire perdre beaucoup de temps si elles ne sont pas détectées immédiatement. A noter que cette tendance s'est drastiquement réduite au fil du temps concernant Claude dont les paramètres ont du être réajustés par Anthropic.
 
-The result can still be improved; markdown recommendations at the root of the repository remain to be implemented for maximum robustness. At this stage, it is hard to know whether critical blind spots were missed.
+Exécuter des suites de tests, des revues de code et le nettoyage du code mort aux bons moments n'est pas du temps perdu — c'est vital après un gros lot de modifications. Demandez d'abord des revues à blanc (dry-run), avec des propositions d'actions classées par niveau de risque.
 
-***
+Les défauts des LLM de codage pourraient en fait être une qualité : ils maintiennent le pilote en alerte et peuvent occasionnellement mener à d'heureux accidents créatifs.
 
+Les LLM de codage peuvent être des partenaires proactifs dans un projet comme celui-ci. Leurs suggestions sont souvent très justes — mais pas toujours. Par exemple, la génération de pièces musicales via des algorithmes génétiques a finalement été abandonnée.
 
-## Features (Components)
+**Remettez en question tout ce qui ne fonctionne pas comme prévu** : cela peut révéler un défaut sous-jacent malgré une suite de tests impressionnante. Un exemple concret : demander les traductions manquantes de l'interface a causé des régressions dans d'autres composants. Au lieu d'utiliser des alias internes, le texte des menus déroulants destinés à l'utilisateur était directement lié à des branches de logique conditionnelle (et il a été assez difficile de remettre les choses dans l'ordre).
 
-Once the architecture and the first batch of features (around 60 components) were delivered, we transitioned to functional acceptance testing.
+Documentation
+=============
+Lorsque l'on parle de vibe coding, la conversation tourne généralement autour de la vitesse, de la qualité du code, du coût, de la dette technique et du déploiement. Il ne seraont pas mon point d'intérêt  principal. Ce qui m'aura le plus marqué, c'est l'aide apportée à la documentation, à la traduction et au transfert de connaissances.
 
-The finding was clear: despite explicit specifications, GLM 5.2 suffered from a tendency toward unhelpful initiative, often writing pass-through functions—i.e., functions where output simply equals input.
+Le facteur clé de succès le plus critique : générer et mettre à jour continuellement la documentation pour consigner les problèmes rencontrés, les défauts et les configurations de test — tout ce qui est nécessaire pour permettre à un tiers de reprendre le code de manière fluide. Être capable d'analyser un code complexe et de produire une explication claire et compréhensible par un humain constitue, selon moi, une avancée majeure. Même en tenant compte des erreurs et des hallucinations (auquelles les humains ne sont pas non plus immunisés, comme je le constate quotidiennement). C'est un point  important car il est écrit partout que le pilote humain doit assumer la responsabilité de la production du matériel généré par l'IA. Certes, mais comment cela est-il seulement possible dans le monde réel dans de telles conditions de production, c'est à dire avec un déséquilibre de compétences aussi flagrant ?
 
-Consequently, this model was dropped for the remainder of the project and replaced by Kimi 2.7, which proved significantly more effective at getting from point A to point B despite the buzz around GLM 5.2.
+Générer des fichiers Markdown descriptifs avec une IA et les injecter dans une autre pour débattre de ce que fait réellement le code et de la manière de le faire évoluer ouvre des possibilités — en particulier pour moderniser des logiciels anciens qui restent vitaux mais approchent de leur fin de vie par manque de mainteneurs.
 
-Over 230 highly diverse features have been implemented to date using this approach. Work is still ongoing.
+Notes :
+Lorsque vous fournissez la documentation d'un projet à une IA, commencez par poser des questions pour la mettre sur la bonne voie. Que fait cette application ? Rappelle-moi les exigences du cahier des charges. Crée un diagramme de l'architecture choisie — cette architecture te semble-t-elle adaptée pour répondre aux objectifs du contrat ?
 
-***
+Apprentissage
+=============
+Chaque nouveau concept ou acronyme doit être clarifié. Pour économiser les crédits, des modèles locaux tels que Gemma 4:12b ou Qwen3:4b (pour un traitement plus rapide) sont parfaitement suffisants pour apprendre les concepts clés sans aucune consommation de crédits. Ainsi, l'utilisation locale d'Ollama, LM Studio ou Anything LLM semble être une bonne pratique.
 
-### Notes:
+Sécurité
+========
+Appliquer tous les paramètres de sécurité Git, notamment :
 
-* Providing models with ordered task lists for feature additions and bug fixes via Markdown files generated by Zim avoids context re-reading costs. A simple notepad would likely work as well, but Zim allows maintaining a project log and wiki while exporting pages cleanly to Markdown.
-* Knowing when to reframe your perspective is key: models often stubbornly attempt to resolve a problem one way, even when a much simpler alternative path exists. Don't let yourself get dragged into the rut with them.
-* Take breaks: models are fast and untiring; you will become the source of architectural mistakes if you let yourself be rushed by the machine's pace. Don't let the model or the billing system dictate your timing. Clear thinking and reflection save far more time in terms of overall code quality and relevance.
-* An intriguing tendency toward unsolicited initiatives: unprompted Git commits, unwanted refactoring, etc. This behavior was particularly noticeable in GLM 2.5. Frequent reminders regarding scope and explicit approval are necessary. In fact, those unsolicited initiatives can be very useful and creative in the good sense but, it can too waste a lot of your time when not detected at once.
-* Running test suites, code reviews, and dead-code cleanup at the right moments is not lost time—it is vital after a large batch of changes. Request dry-run reviews first, with suggested actions categorized by risk level.
-* The flaws of coding LLMs might actually be a feature: they keep the driver alert and can occasionally lead to happy creative accidents.
-* Coding LLMs can be proactive partners in a project like this. Their suggestions are often spot-on—though not always. For instance, generating musical pieces via genetic algorithms was ultimately abandoned.
-* Question anything that doesn't work as expected: it may reveal a underlying flaw despite an impressive test suite.
-*A specific example:* Requesting missing interface translations turned out to cause regressions in other components. Instead of using internal aliases, user-facing drop-down text was directly bound to conditional logic branches (and it has been rather difficult getting things in the right way) .
+- dependabot[bot] : gestion des dépendances et suivi des vulnérabilités ;
+- github-advanced-security[bot] : sécurité du code source, prévention des fuites de données, détection des mots de passe exposés et des secrets codés en dur ;
 
-***
+Passer aux jetons d'accès personnels à portée restreinte (Fine-Grained Personal Access Tokens) plutôt qu'aux anciens jetons ;
 
+Activer l'authentification à deux facteurs (2FA)- devenue entre temps obligatoire.
 
-## Documentation
+Cette configuration permet de détecter les failles, de corriger le code et de mettre à jour proprement les dépendances vulnérables. Soyez conscient que cela peut déclencher des mises à jour majeures et risquées (par exemple, la mise à jour d'Electron sur plusieurs versions majeures). Surveillez ces éléments régulièrement.
 
-When discussing vibe coding, the conversation usually revolves around speed, code quality, cost, technical debt, and deployment. None of these would be my primary takeaway. What stands out to me most is documentation, translation, and knowledge transfer assistance.
+En tant que non-expert, toute alerte de sécurité doit être traitée directement (la prudence l'exige).
 
-The single most critical success factor: generating and continuously updating documentation to log encountered issues, flaws, and test setups—everything required to allow a third party to take over the codebase smoothly. Being able to parse complex code and produce a clear, human-understandable explanation is, in my view, a major leap forward. Even accounting for errors and hallucinations (which humans are hardly immune to either, as I observe daily). This is a very important point because it's written everywhere that the human pilot must shoulder the responsibility for production of AI generated material. Of course, but how is this even possible in real world?
+Windows déclenche un avertissement de sécurité lors de l'exécution de fichiers binaires non signés. La signature de code consiste simplement à utiliser une autorité de certification reconnue pour vérifier votre identité en tant qu'éditeur et garantir que l'exécutable n'a pas été altéré depuis sa compilation. Cela fonctionne essentiellement comme un acte notarié — et c'est donc payant, à quelques exceptions près.
+Les recherches sur ce sujet sont en cours ; seul un exécutable Windows non signé est disponible pour le moment, le code est exécutable sous Linux et Mac via git clone et npm run [dev:electron]() dans le dossier local cible.
 
-Generating descriptive Markdown files with one AI and feeding them into another to debate what the code *actually* does and how to evolve it opens up tremendous possibilities—especially for modernizing legacy software that remains vital but is nearing end-of-life due to a lack of maintainers.
+Note sur la sécurité physique : la sécurité ne concerne pas seulement les virus ou les logiciels malveillants. Dans le cas présent, pour éviter une lecture excessivement forte, chaque échantillon généré via des formules mathématiques est bridé dans la plage [-0.5, 0.5]. Même si la formule renvoie des valeurs telles que 1000 ou mag * 10000, la sortie reste dans la plage audio standard. Le réglage du volume du nœud est ensuite appliqué, garantissant que le niveau final reste sous contrôle. Le volume par défaut de ces composants est réglé à 30 %. Si les utilisateurs souhaitent cependant amplifier l'effet obtenu, ils peuvent choisir d'utiliser un composant amplificateur après écoute. Chaque composant dispose d'un indicateur d'intensité par code couleur allant du vert au rouge par mesure de précaution.
 
-***
+Aspects juridiques
+==================
+Consulter les LLM sur la conformité légale est essentiel :
 
-### Notes:
-When providing project documentation to an AI, start by asking questions to get it on track. What does this application do? Remind me of the contract requirements. Create a diagram of the chosen architecture—does this architecture seem suitable for meeting the contract's goals?
-***
+S'assurer de la non-utilisation abusive du logiciel contrairement à la loi (notamment concernant le droit d'auteur et la propriété intellectuelle) ;
+Vérifier la compatibilité des licences de dépendance et évaluer les obligations.
+Un seul LLM suffit pour gérer ces considérations et rédiger un installateur accompagné des clauses de non-responsabilité standards.
 
-## Learning
 
-Each new concept or acronym must be clarified. To conserve credits, local models such as Gemma 4:12b or Qwen3:4b (for faster processing) are perfectly sufficient for learning key concepts without any credit consumption. So, using locally Ollama, LM studio, Anything LLM, seems to be a good practice.
+Résultat final
+==============
+Une application proposant plus de 200 composants divers, fonctionnelle (malgré quelques options en défaut laissées pour de futures corrections), extensible en Python et Julia. Ollama permet un contrôle complet du flux de travail en langage naturel à l'aide d'un modèle local [Qwen3:4b]() (Ollama doit être installé donc).
 
-## Security
+La bibliothèque de composants est suffisamment vaste pour que Sonnet 5 puisse combiner de manière autonome des modules afin de créer de nouveaux effets en utilisant uniquement des briques validées ; un synthétiseur soustractif a été créé spontanément à la suite d'une demande ouverte d'extension des fonctionnalités. **Cela pourrait être une clé pour résoudre le problème de la responsabilité.**
 
-Enforce all Git security settings, specifically:
+Puisque le résultat représente une intersection entre la physique du secondaire, la théorie musicale, l'informatique théorique, les tables de mixage et l'art contemporain, il est clair que la promesse du vibe coding et celle des logiciels ad hoc sont toutes deux tenues avec succès.
 
-* `dependabot[bot]`: management of dependencies and vulnerability tracking;
-* `github-advanced-security[bot]`: source code security, data leak prevention, detection of exposed passwords and hardcoded secrets;
-* Switch to Fine-Grained Personal Access Tokens over legacy tokens;
-* Enable mandatory Two-Factor Authentication (2FA).
+La qualité globale du code reste à évaluer rigoureusement, et le scepticisme reste de mise.
 
-This setup makes it possible to detect flaws, patch code, and update vulnerable dependencies cleanly. Be aware that this can trigger major, risky upgrades (e.g., updating Electron across multiple major versions). Monitor these items routinely.
-
-As a non-expert, any security alert must be addressed directly (caution mandates it).
-
-Windows triggers a security warning when executing unsigned binaries. Code signing simply involves using a recognized certificate authority to verify your identity as the publisher and guarantee that the executable hasn't been tampered with since compilation. It functions essentially like a notarized document—and is therefore paid, with a few exceptions.
-
-Research on this topic is ongoing; an unsigned Windows executable is currently available only.
-
-
-***
-Note : security is not only virus or malware. In that case to prevent excessively loud playback, each sample generated via mathematical formulas is clamped to the [-0.5, 0.5] range. Even if the formula returns values such as 1000 or mag * 10000, the output remains within the standard audio range. The node’s volume setting is then applied, ensuring the final level remains controlled. The default volume for these components is set to 30%. If the users wish to amplify the resulting effect, they can choose to use an amplifier component after listening. Each component features a color-coded intensity indicator that ranges from green to red as a precaution.
-
-***
-
-## Legal Aspects
-
-Consulting LLMs on legal compliance is essential.
-
-Ensuring non-misuse of the software contrary to law (particularly regarding copyright and intellectual property), verifying dependency license compatibility, and assessing obligations.
-
-A single LLM is sufficient to handle these considerations and draft an installer bundled with standard disclaimers.
-
-
-## Final Outcome
-
-An application featuring over 200 diverse components, fully functional, and extensible in Python and Julia. Ollama enables full workflow control via natural language using a local Qwen3:4b model.
-
-The component library is broad enough that Sonnet 5 can independently combine modules to build new effects **using only validated building blocks**; a subtractive synthesizer was created spontaneously following an open-ended request to expand functionality. **This could be a key to resolve the responsibility problem.**
-
-Since the outcome represents an intersection of high school physics, music theory, theoretical computer science, mixing boards, and contemporary art, it is clear that both the promise of vibe coding and that of ad-hoc software are successfully met.
-
-Overall code quality remains to be rigorously evaluated, and healthy skepticism is warranted.
-
-## Future developments
-
-Getting down to serious business : going local
+Développements futurs
+Passons aux choses sérieuses : le passage au tout local.
 
