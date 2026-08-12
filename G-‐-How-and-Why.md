@@ -158,7 +158,7 @@ Over 230 highly diverse features have been implemented to date using this approa
 * The flaws of coding LLMs might actually be a feature: they keep the driver alert and can occasionally lead to happy creative accidents.
 * Coding LLMs can be proactive partners in a project like this. Their suggestions are often spot-on—though not always. For instance, generating musical pieces via genetic algorithms was ultimately abandoned.
 * Question anything that doesn't work as expected: it may reveal a underlying flaw despite an impressive test suite.
-*A specific example:* Requesting missing interface translations turned out to cause regressions in other components. Instead of using internal aliases, user-facing drop-down text was directly bound to conditional logic branches.
+*A specific example:* Requesting missing interface translations turned out to cause regressions in other components. Instead of using internal aliases, user-facing drop-down text was directly bound to conditional logic branches (and it has been rather difficult getting things in the right way) .
 
 ***
 
@@ -167,9 +167,7 @@ Over 230 highly diverse features have been implemented to date using this approa
 
 When discussing vibe coding, the conversation usually revolves around speed, code quality, cost, technical debt, and deployment. None of these would be my primary takeaway. What stands out to me most is documentation, translation, and knowledge transfer assistance.
 
-The single most critical success factor: generating and continuously updating documentation to log encountered issues, flaws, and test setups—everything required to allow a third party to take over the codebase smoothly.
-
-Being able to parse complex code and produce a clear, human-understandable explanation is, in my view, a major leap forward. Even accounting for errors and hallucinations (which humans are hardly immune to either, as I observe daily).
+The single most critical success factor: generating and continuously updating documentation to log encountered issues, flaws, and test setups—everything required to allow a third party to take over the codebase smoothly. Being able to parse complex code and produce a clear, human-understandable explanation is, in my view, a major leap forward. Even accounting for errors and hallucinations (which humans are hardly immune to either, as I observe daily). This is a very important point because it's written everywhere that the human pilot must shoulder the responsibility for production of AI generated material. Of course, but how is this even possible in real world?
 
 Generating descriptive Markdown files with one AI and feeding them into another to debate what the code *actually* does and how to evolve it opens up tremendous possibilities—especially for modernizing legacy software that remains vital but is nearing end-of-life due to a lack of maintainers.
 
