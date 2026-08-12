@@ -230,5 +230,5 @@ Overall code quality remains to be rigorously evaluated, and healthy skepticism 
 
 ## Future developments
 
-Getting down to serious business
+Getting down to serious business : going local
 
