@@ -21,7 +21,7 @@ This matters because it forms part of the production conditions. I have experien
 ## Objectives
 
 * Obtain a reusable framework (core program, user interface [UI]). Once the architecture is established, it should be adaptable to other projects to reduce costs. The goal is to amortize the initial investment.
-* The initial domain chosen: sound. We will therefore create a sound laboratory.
+* The initial domain chosen: sound. We will therefore create a sonic laboratory.
 * The final product must be a lightweight client so it can easily be ported to a web-based model if needed.
 * It must run on a standard workstation with a minimum of 8 GB of RAM.
 
