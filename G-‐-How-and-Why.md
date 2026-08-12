@@ -128,7 +128,7 @@ Claude adopted a harsh critique of the project, expanded the unit test suite, an
 
 ***
 
-*Important takeaway:* When it comes to software architecture and core foundations, using multiple LLMs from different providers seeded with opposing perspectives is indisputably a effective strategy.
+*Important takeaway:* When it comes to software architecture and core foundations, using multiple LLMs from different providers seeded with opposing perspectives is indisputably an effective strategy.
 
 The result can still be improved; markdown recommendations at the root of the repository remain to be implemented for maximum robustness. At this stage, it is hard to know whether critical blind spots were missed.
 
@@ -141,9 +141,9 @@ Once the architecture and the first batch of features (around 60 components) wer
 
 The finding was clear: despite explicit specifications, GLM 5.2 suffered from a tendency toward unhelpful initiative, often writing pass-through functions—i.e., functions where output simply equals input.
 
-Consequently, this model was dropped for the remainder of the project and replaced by Kimi 2.7, which proved significantly more effective at getting from point A to point B.
+Consequently, this model was dropped for the remainder of the project and replaced by Kimi 2.7, which proved significantly more effective at getting from point A to point B despite the buzz around GLM 5.2.
 
-Over 200 highly diverse features have been implemented to date using this approach. Work is still ongoing.
+Over 230 highly diverse features have been implemented to date using this approach. Work is still ongoing.
 
 ***
 
