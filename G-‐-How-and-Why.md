@@ -55,7 +55,7 @@ The closest free alternative is "Pure Data", though it remains highly technical 
 
 Humanity is apparently trying to make music out of absolutely everything imaginable (fractals, random neural networks, cellular automata...).
 
-However, an open-source, free, and extensible tool that lets users combine simple copy/paste workflows, basic AI, and experimental random sound generation techniques without writing domain-specific code—in other words, a sound laboratory—is much rarer.
+However, an open-source, free, and extensible tool that lets users combine simple copy/paste workflows, basic AI, and experimental random sound generation techniques without writing domain-specific code is much rarer.
 
 To be frank, after searching, I found nothing that satisfied my needs.
 
