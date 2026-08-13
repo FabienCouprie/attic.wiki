@@ -223,6 +223,28 @@ Because the result represents an intersection between high school physics, music
 
 The overall quality of the code remains to be rigorously evaluated, and healthy skepticism is still required.
 
+***
+
+Note: Doing this exercise, one runs into a situation of logical ambiguity — and that is the most important lesson I take away from it.
+
+Everywhere it is written that we must take responsibility for what the machine produces. But is that actually possible?
+
+#1 — At a given moment t, I hold expertise in my field, yet I am fallible; I make mistakes, and I know it.
+#2 — I know the machine holds knowledge superior to mine within my own domain, but that it too makes mistakes.
+#3 — It offers me a passage [of code] I do not yet understand, and repeatedly certifies to me that it is better than mine.
+
+=> Consequences:
+
+- Choice 1 => I favor my own path because I know it.
+Associated risk: I hold the machine back within my own field of expertise; the solution may end up suboptimal or over-engineered relative to the goal to be reached in the project's context. I am potentially the weak link, and I take on the responsibility. So where does the machine's usefulness lie? Coding speed? That's rather thin justification for such power. The probability that I degrade the product goes up.
+
+- Choice 2 => I favor the machine's path and plunge into the unknown.
+I put it through a battery of standard tests to vary the use cases and see whether it holds up. The machine is more competent than I am, and I know it, so I ask it to add its own tests.
+=> and we are back to the Choice 1 situation, now applied to the tests: a co-construction with its own share of shadow and uncertainty. Who is to say we have assessed the situation well enough to avoid silent errors?
+=> So, whatever happens, I delegate a share of my responsibility to a machine that knows more than I do.
+
+The proposition "we bear responsibility for what the machine produces" therefore does not hold — and yet the probability that this solution is the best one is high. Otherwise, I bear the responsibility but am liable to degrade the quality of the final product.
+
 # Complements
 
 <img width="573" height="594" alt="image" src="https://github.com/user-attachments/assets/e1fc188e-aab9-49dc-ae03-f93009353226" />
