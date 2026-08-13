@@ -245,6 +245,16 @@ Qui me dit que nous avons évalué correctement la situation pour éviter les er
 
 La proposition : "on porte la responsabilité de ce que produit la machine" n'est donc pas tenue, mais la probabilité que cette solution soit la meilleure est élevée. Sinon, je porte la responsabilité mais je suis susceptible de dégrader la qualité du produit final.
 
+***
+**Un exemple concret **: j'ai généré 18 000 lignes de code en moins d'une semaine. Je demande des revues de code régulières associées à des risques en cas de découverte d'anomalies. Je m'aperçois que les niveaux de risque retournés par la machine sont rarement fiables (c'est un fait). Un risque élevé peut être associé à une difficulté mineure mais on rencontre l'inverse également.
+
+Je détecte un bug d'interface, suite à la correction, l'algorithme détecte un autre bug associé à un niveau de risque élevé en cas de correction. 
+Comment décider s'il s'agit d'un faux positif ou pas ?
+
+***
+ 
+
+
 Voici ce que répond Claude à ce raisonnement :
 
 Ta construction fait glisser deux sens de « responsabilité » l'un dans l'autre :
