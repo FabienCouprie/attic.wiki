@@ -17,6 +17,8 @@ De nombreuses affirmations contradictoires circulent concernant la sécurité, l
 
 La seule façon d'y voir clair et de se forger une opinion est de mettre la théorie en pratique. Ce document est le compte-rendu de cette expérience. Pour qu'elle soit rigoureuse, je devais n'avoir aucune connaissance préalable du langage de programmation ni du domaine d'application. De cette manière, je me suis assuré de ne pas être tenté d'écrire ni corriger une seule ligne de code, respectant ainsi la définition pure du vibe coding. Je me contente de transmettre l'intention et de décrire les comportements à observer dans un produit final.
 
+Il s'agit de se placer dans une situation d'extreme faiblesse face à la machine. Pourquoi ? Parce que c'est ce qui se passe dans une moindre mesure lorsque vous les utilisées. Se mettre dans une situation de difficulté maximale pour apprendre.
+
 Définition du Vibe Coding
 =========================
 Le terme a été introduit par Andrej Karpathy en février 2025. Il désigne la programmation par l'intention, exclusivement à travers des prompts. La personne qui transmet ses intentions via ces consignes ne comprend pas et n'intervient pas systématiquement dans le code produit par l'intelligence artificielle, se concentrant uniquement sur la cohérence du résultat. (Source : Wikipédia)
@@ -216,6 +218,32 @@ La bibliothèque de composants est suffisamment vaste pour que Sonnet 5 puisse c
 Puisque le résultat représente une intersection entre la physique du secondaire, la théorie musicale, l'informatique théorique, les tables de mixage et l'art contemporain, il est clair que la promesse du vibe coding et celle des logiciels ad hoc sont toutes deux tenues avec succès.
 
 La qualité globale du code reste à évaluer rigoureusement, et le scepticisme reste de mise.
+
+***
+
+Note : On rencontre une situation d'ambiguïté logique en faisant cet exercice, c'est l'enseignement le plus important que je tire de cette expérience.
+
+Partout on voit écrit que l'on doit endosser la responsabilité de ce que produit la machine. Est-ce bien possible ? 
+
+#1 - A un instant t, je dispose d'une expertise dans mon métier, mais je suis faillible, je commets des erreurs et je le sais.
+#2 - Je sais que la machine dispose d'une connaissance supérieure à la mienne dans mon propre domaine mais qu'elle commet aussi des erreurs.
+#3 - Elle me propose un passage que j'ignore encore et me certifie plusieurs fois qu'il est meilleur que le mien.
+
+=> Conséquences : 
+
+- choix 1 => je privilégie mon chemin parce que je le connais. 
+
+Risque associé : je bride la machine sur mon domaine d'expertise, la solution peut être sous optimale ou sur dimensionnée pour l'objectif à atteindre dans le contexte du projet. Je suis potentiellement la faille et j'endosse la responsabilité. Où est l'utilité de la machine ? La vitesse de codage ? C'est un peu faible pour une telle puissance. La probabilité que je dégrade le produit s'élève.
+
+- choix 2 => je privilégie le chemin de la machine et je plonge dans l'inconnu 
+Je fais subir une série de tests classiques pour varier les situations d'usage et voir si cela tient.
+La machine est plus compétente que moi et je le sais, je lui demande d'ajouter ses propres tests.
+=> retour à la situation du choix 1 sur les tests : une co-construction avec sa part d'ombre et d'incertitude.
+Qui me dit que nous avons évalué correctement la situation pour éviter les erreurs silencieuses ?
+
+=> Je délègue donc quoiqu'il arrive une part de ma responsabilité à une machine qui en sait plus que moi.
+
+La proposition : "on porte la responsabilité de ce que produit la machine" n'est donc pas tenue, mais la probabilité que cette solution soit la meilleure est élevée. Sinon, je porte la responsabilité mais je suis susceptible de dégrader la qualité du produit final.
 
 Développements futurs
 Passons aux choses sérieuses : le passage au tout local.
