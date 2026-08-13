@@ -258,7 +258,10 @@ Ton point le plus fort reste les erreurs silencieuses — et là je ne te contre
 
 Enfin, l'alternative n'est pas vraiment binaire. Entre « je connais déjà » et « je plonge dans l'inconnu », il y a une position intermédiaire : adopter la proposition de la machine seulement une fois que tu l'as comprise assez pour en juger. Le passage que tu ignores à l'instant t, tu peux le maîtriser à t+1. La délégation de responsabilité n'est irréductible que si l'opacité est permanente ; si l'outil te fait aussi monter en compétence, alors une partie de ce que tu délègues aujourd'hui, tu le récupères demain. Ce qui répond, au passage, à ta question « où est l'utilité, à part la vitesse ? » : ce n'est pas la vitesse, c'est l'exposition à des chemins que tu n'aurais pas explorés seul — à condition de les intégrer, pas seulement de les accepter.
 
-En somme : la responsabilité au sens fort (tout garantir) est effectivement intenable, tu as raison ; mais la responsabilité au sens où l'injonction l'entend (répondre du choix, sous un standard de diligence raisonnable) l'est parfaitement — et le vrai travail se déplace vers quel régime de vérification indépendante je me donne pour que ce standard soit crédible.
+En somme : la responsabilité au sens fort (tout garantir) est effectivement intenable, tu as raison ; mais la responsabilité au sens où l'injonction l'entend (répondre du choix, sous un standard de diligence raisonnable) l'est parfaitement — **et le vrai travail se déplace vers quel régime de vérification indépendante je me donne pour que ce standard soit crédible**.
+
+
+Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue.
 
 #Développements futurs
 Passons aux choses sérieuses : le passage au tout local.
