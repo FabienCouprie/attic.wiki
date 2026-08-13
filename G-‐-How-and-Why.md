@@ -1,4 +1,5 @@
 # Vibe Coding: Time-Limited Case Study of an End-to-End Process
+## No blah blah without Git hub episode 1
 
 **Start of the experiment:** July 11, 2026  
 **Created on:** Monday, August 3, 2026  
