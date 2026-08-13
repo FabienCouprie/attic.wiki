@@ -225,9 +225,9 @@ Note : On rencontre une situation d'ambiguïté logique en faisant cet exercice,
 
 Partout on voit écrit que l'on doit endosser la responsabilité de ce que produit la machine. Est-ce bien possible ? 
 
-#1 - A un instant t, je dispose d'une expertise dans mon métier, mais je suis faillible, je commets des erreurs et je le sais.
-#2 - Je sais que la machine dispose d'une connaissance supérieure à la mienne dans mon propre domaine mais qu'elle commet aussi des erreurs.
-#3 - Elle me propose un passage que j'ignore encore et me certifie plusieurs fois qu'il est meilleur que le mien.
+1.  - A un instant t, je dispose d'une expertise dans mon métier, mais je suis faillible, je commets des erreurs et je le sais.
+1.  - Je sais que la machine dispose d'une connaissance supérieure à la mienne dans mon propre domaine mais qu'elle commet aussi des erreurs.
+1.  - Elle me propose un passage que j'ignore encore et me certifie plusieurs fois qu'il est meilleur que le mien.
 
 => Conséquences : 
 
