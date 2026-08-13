@@ -275,7 +275,7 @@ Et le fond reste ta phrase du serpent : 18 000 lignes en une semaine, personne n
 
 ***
 
-Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue, en pratique précisément les deux notions de responsabilité ne sont pas distinctes. Dans les conditions de production de l'entreprise (comme le MVP se retrouve régulièrement en production, ce n'est qu'un exemple), on imagine sans problème ce qui va finir par arriver. L'entreprise coupera les budgets sur la vérification et la qualité et jouera la vitesse, la faute sera rejetée sur l'individu, après que la responsabilité ait été transférée à la machine.
+Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue, en pratique précisément les deux notions de responsabilité ne sont pas distinctes. Dans les conditions de production de l'entreprise (comme le MVP se retrouve régulièrement en production, ce n'est qu'un exemple), on imagine sans problème ce qui va finir par arriver. L'entreprise coupera les budgets sur la vérification et la qualité et jouera la vitesse, la faute sera rejetée sur l'individu, après que la majorité de la responsabilité ait été transférée à la machine.
 
 # Développements futurs
 
