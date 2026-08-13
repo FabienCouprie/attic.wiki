@@ -263,6 +263,7 @@ En somme : la responsabilité au sens fort (tout garantir) est effectivement int
 
 Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue. Dans les conditions de production de l'entreprise comme le MVP se retrouve régulièrement en production, on imagine sans problème ce qui va finir par arriver.
 
-#Développements futurs
+# Développements futurs
+
 Passons aux choses sérieuses : le passage au tout local.
 
