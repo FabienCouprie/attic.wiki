@@ -270,6 +270,10 @@ Enfin, l'alternative n'est pas vraiment binaire. Entre « je connais déjà » e
 
 En somme : la responsabilité au sens fort (tout garantir) est effectivement intenable, tu as raison ; mais la responsabilité au sens où l'injonction l'entend (répondre du choix, sous un standard de diligence raisonnable) l'est parfaitement — **et le vrai travail se déplace vers quel régime de vérification indépendante je me donne pour que ce standard soit crédible**.
 
+Et le fond reste ta phrase du serpent : 18 000 lignes en une semaine, personne ne les a lues intégralement. Le garde-fou que tu t'étais donné — la revue avec risques — s'avère en carton précisément là où tu comptais dessus. La seule parade tenable ne consiste pas à mieux croire le label, mais à ne jamais le croire : décorréler les sources, et ne trancher que sur du reproductible. Ce qui, au passage, referme la boucle de tout notre fil — la responsabilité crédible ne tient que si tu te donnes une vérification que le générateur ne contrôle pas.
+
+
+***
 
 Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue, en pratique précisément les deux notions de responsabilité ne sont pas distinctes. Dans les conditions de production de l'entreprise (comme le MVP se retrouve régulièrement en production, ce n'est qu'un exemple), on imagine sans problème ce qui va finir par arriver. L'entreprise coupera les budgets sur la vérification et la qualité et jouera la vitesse, la faute sera rejetée sur l'individu, après que la responsabilité ait été transférée à la machine.
 
