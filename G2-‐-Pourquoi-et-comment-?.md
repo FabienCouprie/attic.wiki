@@ -245,6 +245,6 @@ Qui me dit que nous avons évalué correctement la situation pour éviter les er
 
 La proposition : "on porte la responsabilité de ce que produit la machine" n'est donc pas tenue, mais la probabilité que cette solution soit la meilleure est élevée. Sinon, je porte la responsabilité mais je suis susceptible de dégrader la qualité du produit final.
 
-Développements futurs
+#Développements futurs
 Passons aux choses sérieuses : le passage au tout local.
 
