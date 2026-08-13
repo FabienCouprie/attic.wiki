@@ -15,6 +15,9 @@ Many contradictory claims are circulating regarding security, code quality, and 
 
 The only way to gain clarity and form an informed opinion is to put theory into practice. This document serves as the debrief of that experiment. To keep it rigorous, I needed to have zero prior knowledge of the programming language or the application domain. In this way, I ensured I would not be tempted to write or correct a single line of code, thus adhering strictly to the pure definition of vibe coding. I confined myself to conveying intent and describing the target behaviors to observe in the final product.
 
+It’s about placing oneself in a position of extreme vulnerability against the machine. Why? Because that's what happens, to a lesser degree, when you use them. Putting yourself in a situation of maximum difficulty is how you learn.
+
+
 ---
 
 ## Definition of Vibe Coding
