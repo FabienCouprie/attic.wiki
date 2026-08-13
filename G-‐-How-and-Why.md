@@ -275,7 +275,7 @@ And the core remains your snake’s phrase: 18,000 lines in a week — nobody ha
 
 In short: responsibility in the strong sense (guarantee everything) is indeed untenable — you're right; but responsibility in the sense the injunction intends (answer for the choice, under a standard of reasonable diligence) is perfectly tenable — and the real work shifts to which regime of independent verification I give myself so that this standard is credible.
 
-
+**Here we find the workaround that was intuitively set up, using two LLMs in competition for code review.**
 
 
 ***
