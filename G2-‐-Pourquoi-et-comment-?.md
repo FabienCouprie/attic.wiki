@@ -261,7 +261,7 @@ Enfin, l'alternative n'est pas vraiment binaire. Entre « je connais déjà » e
 En somme : la responsabilité au sens fort (tout garantir) est effectivement intenable, tu as raison ; mais la responsabilité au sens où l'injonction l'entend (répondre du choix, sous un standard de diligence raisonnable) l'est parfaitement — **et le vrai travail se déplace vers quel régime de vérification indépendante je me donne pour que ce standard soit crédible**.
 
 
-Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue. Dans les conditions de production de l'entreprise comme le MVP se retrouve régulièrement en production, on imagine sans problème ce qui va finir par arriver. L'entreprise coupera les budgets et jouera la vitesse, la faute sera rejetée sur l'individu.
+Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue, en pratique précisément les deux notions de responsabilité ne sont pas distinctes. Dans les conditions de production de l'entreprise (comme le MVP se retrouve régulièrement en production, ce n'est qu'un exemple), on imagine sans problème ce qui va finir par arriver. L'entreprise coupera les budgets sur la vérification et la qualité et jouera la vitesse, la faute sera rejetée sur l'individu, après que la responsabilité ait été transférée à la machine.
 
 # Développements futurs
 
