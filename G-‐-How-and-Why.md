@@ -268,6 +268,8 @@ In short: responsibility in the strong sense (guarantee everything) is indeed un
 ***
 Me in return :
 
+That last point is a contradiction and theoretical. Since these products often go live immediately, it’s easy to see what will happen. We can have a situation where the company moves fast but the employees are the only ones blamed when things go wrong.
+
 ***
 
 # Complements
