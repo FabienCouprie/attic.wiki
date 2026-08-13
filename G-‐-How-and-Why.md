@@ -219,3 +219,7 @@ The component library is extensive enough that **Sonnet 5** can autonomously com
 Because the result represents an intersection between high school physics, music theory, theoretical computer science, mixing consoles, and contemporary art, it is clear that the promise of vibe coding and that of ad-hoc software are both successfully fulfilled.
 
 The overall quality of the code remains to be rigorously evaluated, and healthy skepticism is still required.
+
+# Complements
+
+<img width="573" height="594" alt="image" src="https://github.com/user-attachments/assets/e1fc188e-aab9-49dc-ae03-f93009353226" />
