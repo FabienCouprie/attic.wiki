@@ -251,9 +251,9 @@ La proposition : "on porte la responsabilité de ce que produit la machine" n'es
 Je détecte un bug d'interface, suite à la correction, l'algorithme détecte un autre bug associé à un niveau de risque élevé en cas de correction. 
 Comment décider s'il s'agit d'un faux positif ou pas ?
 
+***
 
  
-
 
 Voici ce que répond Claude à ce raisonnement :
 
