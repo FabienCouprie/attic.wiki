@@ -1,5 +1,6 @@
 # français test AI
 Vibe Coding : Étude de cas en temps limité d'un processus complet
+Pas de blabla sans Git-hub - épisode 1
 =================================================================
 
 Début de l'expérience : 11 juillet 2026
