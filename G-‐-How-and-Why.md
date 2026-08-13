@@ -245,6 +245,15 @@ I put it through a battery of standard tests to vary the use cases and see wheth
 
 The proposition "we bear responsibility for what the machine produces" therefore does not hold — and yet the probability that this solution is the best one is high. Otherwise, I bear the responsibility but am liable to degrade the quality of the final product.
 
+***
+Concrete example: I generated 18,000 lines of code in less than a week. I require regular code reviews linked to risks when anomalies are detected. I realize that the risk levels returned by the machine are rarely reliable (this is a fact). A high risk level may be associated with a minor issue, but the opposite also occurs.
+
+I detect an interface bug; after its correction, the algorithm detects another bug with a high risk level. How can I determine whether this is a false positive or not?
+
+***
+
+
+
 Claude response to that : 
 
 A few remarks, because your reasoning puts its finger on something real.
