@@ -272,6 +272,8 @@ En somme : la responsabilité au sens fort (tout garantir) est effectivement int
 
 Et le fond reste ta phrase du serpent : 18 000 lignes en une semaine, personne ne les a lues intégralement. Le garde-fou que tu t'étais donné — la revue avec risques — s'avère en carton précisément là où tu comptais dessus. La seule parade tenable ne consiste pas à mieux croire le label, mais à ne jamais le croire : décorréler les sources, et ne trancher que sur du reproductible. Ce qui, au passage, referme la boucle de tout notre fil — la responsabilité crédible ne tient que si tu te donnes une vérification que le générateur ne contrôle pas.
 
+**On retrouve ici la parade qui avait été installée intuitivement, utiliser 2 LLM en compétition pour la revue de code.**
+
 
 ***
 
