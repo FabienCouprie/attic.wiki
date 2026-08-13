@@ -245,6 +245,31 @@ I put it through a battery of standard tests to vary the use cases and see wheth
 
 The proposition "we bear responsibility for what the machine produces" therefore does not hold — and yet the probability that this solution is the best one is high. Otherwise, I bear the responsibility but am liable to degrade the quality of the final product.
 
+Claude response to that : 
+
+A few remarks, because your reasoning puts its finger on something real.
+
+First, through practice you've rediscovered a problem the literature calls the responsibility gap (Andreas Matthias, 2004), which overlaps with the debate on meaningful human control: as soon as a system learns or decides beyond what the operator can anticipate, the classical attribution "whoever acts answers for the act" begins to crack. Your intuition isn't a personal quirk, then — it's a genuine hard point.
+
+That said, I think one distinction defuses part of the paradox, because your demonstration lets two senses of "responsibility" slide into one another:
+
+epistemic responsibility: knowing, verifying, guaranteeing that the output is correct;
+responsibility / accountability: being the one who answers for the consequences.
+
+Your argument rigorously proves that the first cannot be upheld (we can't guarantee the absence of silent errors). But the injunction "we bear responsibility for what the machine produces" actually targets the second. And accountability has never required omniscience. A team lead answers for the work of specialists whose output they don't reread line by line; a captain remains responsible under autopilot; a physician following a protocol they didn't design remains on the hook. What we answer for isn't mastery of every detail — it's the choice: having decided to use the tool, having set a given level of testing, having judged the confidence threshold sufficient to ship. Responsibility is an act of attribution, not a state of perfect knowledge. Seen this way, your claim that "it isn't tenable" misses its target: it refutes a demand no serious person makes (understand and guarantee everything), not the one actually being made (own the decision).
+
+Your strongest point remains the silent errors — and here I don't contradict you; I'd sharpen why it bites so hard in your scenario. When you ask the machine to also write its own tests (the end of Choice 2), you introduce a correlation of errors: if the model has a blind spot, it risks reproducing it both in the code and in the test meant to catch it. The verifier isn't independent of the generator. That's precisely what makes a silent error more likely than with a separate human reviewer. So the countermeasure isn't "I understand everything" (impossible), but "I break the correlation": independent oracles, property-based testing, test suites that you specify without showing them to the model, cross-review by a third party or a different model. This doesn't remove the risk, it decorrelates it — and that's the real lever your binary framing (Choice 1 / Choice 2) leaves in the dark.
+
+Finally, the alternative isn't truly binary. Between "I already know this" and "I plunge into the unknown" lies a middle position: adopting the machine's proposal only once you've understood it enough to judge it. The passage you don't grasp at moment t, you can master at t+1. The delegation of responsibility is irreducible only if the opacity is permanent; if the tool also builds your competence, then part of what you delegate today, you reclaim tomorrow. Which, incidentally, answers your question "where's the usefulness, beyond speed?": it isn't speed, it's exposure to paths you wouldn't have explored alone — provided you integrate them rather than merely accept them.
+
+In short: responsibility in the strong sense (guarantee everything) is indeed untenable — you're right; but responsibility in the sense the injunction intends (answer for the choice, under a standard of reasonable diligence) is perfectly tenable — and the real work shifts to which regime of independent verification I give myself so that this standard is credible.
+
+
+***
+Me in return :
+
+***
+
 # Complements
 
 <img width="573" height="594" alt="image" src="https://github.com/user-attachments/assets/e1fc188e-aab9-49dc-ae03-f93009353226" />
