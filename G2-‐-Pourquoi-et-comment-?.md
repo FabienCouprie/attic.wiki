@@ -223,7 +223,7 @@ La qualité globale du code reste à évaluer rigoureusement, et le scepticisme 
 
 Note : On rencontre une situation d'ambiguïté logique en faisant cet exercice, c'est l'enseignement le plus important que je tire de cette expérience.
 
-Partout on voit écrit que l'on doit endosser la responsabilité de ce que produit la machine. Est-ce bien possible ? 
+Partout on voit écrit que l'on doit endosser la responsabilité de ce que produit la machine, faire preuve de jugement est la notion clé la plus citée. Est-ce bien possible ? 
 
 1.  - A un instant t, je dispose d'une expertise dans mon métier, mais je suis faillible, je commets des erreurs et je le sais.
 1.  - Je sais que la machine dispose d'une connaissance supérieure à la mienne dans mon propre domaine mais qu'elle commet aussi des erreurs.
