@@ -1,4 +1,4 @@
-# français test AI
+
 Vibe Coding : Étude de cas en temps limité d'un processus complet
 
 =================================================================
