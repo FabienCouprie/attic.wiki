@@ -281,5 +281,5 @@ Ajout de l'auteur : dans cette dernière phrase, le serpent se mord la queue, en
 
 # Développements futurs
 
-Passons aux choses sérieuses : le passage au local.
+Passons aux choses sérieuses : le passage au local et des applications métier.
 
