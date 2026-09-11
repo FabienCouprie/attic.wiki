@@ -285,6 +285,3 @@ That last point is a contradiction and theoretical. Since these products often g
 
 ***
 
-# Complements
-
-<img width="573" height="594" alt="image" src="https://github.com/user-attachments/assets/e1fc188e-aab9-49dc-ae03-f93009353226" />
