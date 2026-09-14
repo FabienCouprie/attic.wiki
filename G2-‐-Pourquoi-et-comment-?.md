@@ -285,7 +285,7 @@ Passons aux choses sérieuses : le passage au local et des applications métier.
 
 La méthode devient donc : 
 
-1 - utiliser le framework pour des prototypes rapides dans des univers fermés.
-2 - test des nouvelles briques (composants créés) si nécessaire)
-3 - le prototype devient le contexte du produit final.
+1. utiliser le framework pour des prototypes rapides dans des univers fermés.
+1. test des nouvelles briques (composants créés) si nécessaire)
+1. le prototype devient le contexte du produit final.
 
