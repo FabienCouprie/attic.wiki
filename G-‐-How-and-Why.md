@@ -287,6 +287,8 @@ That last point is a contradiction and theoretical. Since these products often g
 
 # The method therefore becomes
 
-# Use the framework for rapid prototypes in self-contained environments.
-# Test new components (custom-built features) if needed.
-# The prototype becomes the context for the final product.
+# The method therefore becomes
+
+1.  Use the framework for rapid prototypes in self-contained environments.
+1.  Test new components (custom-built features) if needed.
+1.  The prototype becomes the context for the final product. 
