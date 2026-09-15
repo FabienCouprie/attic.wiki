@@ -65,3 +65,6 @@ On the right pannel, the inspector, you can find there the parameters of a compo
 <img width="279" height="553" alt="image" src="https://github.com/user-attachments/assets/fb4cd1dc-daaf-4eff-bf34-ce2fdfeba612" />
 
 
+***
+
+[The node graph softwares](https://en.wikipedia.org/wiki/Node_graph_architecture)
