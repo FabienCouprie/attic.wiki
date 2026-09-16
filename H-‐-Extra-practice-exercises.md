@@ -11,13 +11,6 @@
 
 ---
 
-## Before you start
-
-### Build checks (from a source checkout)
-
-- [ ] `npx tsc -b` reports no error
-- [ ] `npm test` is green
-- [ ] `npm run build` succeeds
 
 ### How to run
 
