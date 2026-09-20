@@ -1,6 +1,7 @@
 # Attic Component Catalog
 
-<img width="1577" height="923" alt="image" src="https://github.com/user-attachments/assets/4237401e-9619-4304-88be-29d175bcfcbb" />
+<img width="1045" height="608" alt="image" src="https://github.com/user-attachments/assets/7adf9a6b-20ee-4079-8276-f1f4c333245e" />
+
 
 
 > Generated from the live node registry by `src/docs/catalogue-markdown.ts` — do not edit by hand.  
