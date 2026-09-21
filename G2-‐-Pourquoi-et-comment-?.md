@@ -289,3 +289,10 @@ La méthode devient donc :
 1. test des nouvelles briques (composants créés) si nécessaire)
 1. le prototype devient le contexte du produit final.
 
+# Notes complémentaires
+
+* Quand on travaille de cette façon penser à demander régulièrement au modèle si on a rien oublié d'important dans les fonctionnalités en donnant un exemple déjà implémenté.
+
+* Ajouter une demande insistance d'optimisation à chaque fonctionnalité et pour l'application générale.
+
+
