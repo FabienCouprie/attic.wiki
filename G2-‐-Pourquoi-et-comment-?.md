@@ -295,4 +295,5 @@ La méthode devient donc :
 * Ajouter une demande insistance d'optimisation à chaque fonctionnalité et pour l'application générale.
 * Faire les fonctionnalités graphique et de compte rendu en premier, elles serviront dans les tests.
 * Plus vaste est l'univers en nombres de fonctions, meilleure est la qualité, le programme utilise les fonctions déjà formées pour s'auto-corriger et assurer la cohérence de l'ensemble.
+* Ajouter tout de suite un indicateur de consommation de la ram sur votre interface.
 
