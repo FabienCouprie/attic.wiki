@@ -62,5 +62,6 @@ The audio join component places a second track directly after the first.
 
 # The Montage component 
 provides an 8-track mixer.
-<img width="1310" height="1169" alt="image" src="https://github.com/user-attachments/assets/a303a457-1f81-4247-a194-856044cd55b1" />
+<img width="690" height="844" alt="image" src="https://github.com/user-attachments/assets/62891e9a-e4bb-4a35-b50d-8a75ec3f69cc" />
+
 
