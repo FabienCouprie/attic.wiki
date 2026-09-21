@@ -295,4 +295,6 @@ La méthode devient donc :
 
 * Ajouter une demande insistance d'optimisation à chaque fonctionnalité et pour l'application générale.
 
+* Faire les fonctionnalités graphique et de compte rendu en premier, elles serviront dans les tests.
+
 
