@@ -296,4 +296,9 @@ La méthode devient donc :
 * Faire les fonctionnalités graphique et de compte rendu en premier, elles serviront dans les tests.
 * Plus vaste est l'univers en nombres de fonctions, meilleure est la qualité, le programme utilise les fonctions déjà formées pour s'auto-corriger et assurer la cohérence de l'ensemble.
 * Ajouter tout de suite un indicateur de consommation de la ram sur votre interface.
+* Donner des directives par prompt est une erreur la plupart du temps. Contractualiser des règles de conduite à réactiver via documentation spécifique et un test quand un cas similaire à un autre se présente est une solution fiable. Autrement dit une documentation qui est rappelée via un programme dans un cas spécifique via un déclencheur. C'est à nous de l'exprimer clairement. 
+
+Exemple : dès qu'une rédaction de notice apparait, l'écrire dans un style fonctionnel, sobre, professionnel, avec du texte espacé par paragraphe et contenant des références scientifiques validées et validables. Ecrit un programme qui réactivera cette règle juste après qu'un demande de notice ou de modification de notice apparait.
+
+Dans le cas contraire, des textes de commentaires poétiques ou des éléments de réflexion intermédiaire vont apparaitre dans les textes des manuels d'utilisation.
 
