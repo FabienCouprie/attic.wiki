@@ -302,3 +302,6 @@ Exemple : dès qu'une rédaction de notice apparait, l'écrire dans un style fon
 
 Dans le cas contraire, des textes de commentaires poétiques ou des éléments de réflexion intermédiaire vont apparaitre dans les textes des manuels d'utilisation.
 
+probablement la phrase la plus importane de ce projet a été dite par Claude Sonnet 5 : tout ce qui finit comme identifiant d'option dans un projet enregistré est une nomenclature, puisque le renommer ou le réordonner change en silence le projet de quelqu'un. 
+J'interroge le registre vivant.
+
