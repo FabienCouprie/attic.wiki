@@ -5,6 +5,9 @@ Warning : some AI LLM are embarked in the software, this is the reason why it's 
 
 setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.0.0/Attic-Setup-5.0.0.exe)
 
+le téléchargement des modèles se fait indépendamment via l'interface : 
+<img width="705" height="642" alt="image" src="https://github.com/user-attachments/assets/f11d2d7b-c66c-44d0-9cb6-4ac0a9af8477" />
+ 
 
 <img width="824" height="354" alt="image" src="https://github.com/user-attachments/assets/4667cd71-4980-40e5-9de4-be6f5ba93079" />
 
