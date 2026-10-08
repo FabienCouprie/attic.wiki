@@ -13,7 +13,7 @@ Some sounds produced :
 1. [waterdrop.mp3](https://github.com/user-attachments/files/30341055/sortie.mp3)
 1. [example.mp3](https://github.com/user-attachments/files/30341067/example.mp3)
 
-le téléchargement des modèles se fait indépendamment via l'interface : 
+Models are downloaded independently via the interface for a fully functional application.
 
 <img width="705" height="642" alt="image" src="https://github.com/user-attachments/assets/f11d2d7b-c66c-44d0-9cb6-4ac0a9af8477" />
 
