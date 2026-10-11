@@ -305,6 +305,8 @@ Dans le cas contraire, des textes de commentaires poétiques ou des éléments d
 Probablement la phrase la plus importane de ce projet a été dite par Claude Sonnet 5 : tout ce qui finit comme identifiant d'option dans un projet enregistré est une nomenclature, puisque le renommer ou le réordonner change en silence le projet de quelqu'un. 
 J'interroge le registre vivant.
 
+Toutes les nomenclatures doivent être centralisées et être accompagnées de tables de transcodage si besoin est. 
+
 A l'arrivée une refonte globale nécessaire et des recommandationss :
 
 * cache mal géré
@@ -314,3 +316,4 @@ A l'arrivée une refonte globale nécessaire et des recommandationss :
 * les bot de git hub ne sont pas suffisants pour gérer les problèmes de sécurité et les problèmes de dépendance.
 * gérer un cloud local et faire des copies des sources avant chaque opération iomportante (exemple : génerer un exécutable du programme) - cette copie doit être déclenchée à la main par l'utilisateur.
 * gérer des boucles imbriquées graphiques de types différents peut être fastidieux. Penser à tous les types de boucles et leurs imbrications en recettes. Un graphe acyclique est censé être...acyclique. C'est un vrai point faible.
+
