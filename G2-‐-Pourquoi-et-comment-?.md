@@ -311,6 +311,6 @@ A l'arrivée une refonte globale nécessaire et des recommandationss :
 * répétition d'une fonction x fois inutile dans un composant (une suffit)
 * relâchement de la mémoire inexistant dans certains cas de figures
 * cache mal géré dans le graphe (on peut entendre le son associé dans un composant dans un autre)
-* les bot de git hub ne sont pas suffisant pour gérer les problèmes de sécurité
+* les bot de git hub ne sont pas suffisants pour gérer les problèmes de sécurité et les problèmes de dépendance.
 * gérer un cloud local et faire des copies des sources avant chaque opération iomportante (exemple : génerer un exécutable du programme) - cette copie doit être déclenchée à la main par l'utilisateur.
 * gérer des boucles imbriquées graphiques de types différents peut être fastidieux. Penser à tous les types de boucles et leurs imbrications en recettes. Un graphe acyclique est censé être...acyclique. C'est un vrai point faible.
