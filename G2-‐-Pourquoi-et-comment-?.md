@@ -293,15 +293,24 @@ La méthode devient donc :
 
 * Quand on travaille de cette façon penser à demander régulièrement au modèle si on a rien oublié d'important dans les fonctionnalités en donnant un exemple déjà implémenté.
 * Ajouter une demande insistance d'optimisation à chaque fonctionnalité et pour l'application générale.
-* Faire les fonctionnalités graphique et de compte rendu en premier, elles serviront dans les tests.
-* Plus vaste est l'univers en nombres de fonctions, meilleure est la qualité, le programme utilise les fonctions déjà formées pour s'auto-corriger et assurer la cohérence de l'ensemble.
-* Ajouter tout de suite un indicateur de consommation de la ram sur votre interface.
-* Donner des directives par prompt est une erreur la plupart du temps. Contractualiser des règles de conduite à réactiver via documentation spécifique et un test quand un cas similaire à un autre se présente est une solution fiable. Autrement dit une documentation qui est rappelée via un programme dans un cas spécifique via un déclencheur. C'est à nous de l'exprimer clairement. 
+* Faire les fonctionnalités graphiques et de compte rendu en premier, elles serviront dans les tests.
+* Plus vaste est l'univers en nombre de fonctions, meilleure est la qualité, le programme utilise les fonctions déjà formées pour s'auto-corriger et assurer la cohérence de l'ensemble.
+* Ajouter tout de suite un indicateur de consommation de la ram sur l'interface.
+* Donner des directives par prompt est une erreur la plupart du temps. Contractualiser des règles de conduite à réactiver via documentation spécifique et un test quand un cas similaire à un autre se présente est une solution fiable. Autrement dit une documentation qui est rappelée via un programme dans un cas spécifique via un déclencheur. C'est à nous de l'exprimer clairement et e l'inscrire dans une notice de fonctionnement. 
 
 Exemple : dès qu'une rédaction de notice apparait, l'écrire dans un style fonctionnel, sobre, professionnel, avec du texte espacé par paragraphe et contenant des références scientifiques validées et validables. Ecrit un programme qui réactivera cette règle juste après qu'un demande de notice ou de modification de notice apparait.
 
 Dans le cas contraire, des textes de commentaires poétiques ou des éléments de réflexion intermédiaire vont apparaitre dans les textes des manuels d'utilisation.
 
-probablement la phrase la plus importane de ce projet a été dite par Claude Sonnet 5 : tout ce qui finit comme identifiant d'option dans un projet enregistré est une nomenclature, puisque le renommer ou le réordonner change en silence le projet de quelqu'un. 
+Probablement la phrase la plus importane de ce projet a été dite par Claude Sonnet 5 : tout ce qui finit comme identifiant d'option dans un projet enregistré est une nomenclature, puisque le renommer ou le réordonner change en silence le projet de quelqu'un. 
 J'interroge le registre vivant.
 
+A l'arrivée une refonte globale nécessaire et des recommandationss :
+
+* cache mal géré
+* répétition d'une fonction x fois inutile dans un composant (une suffit)
+* relâchement de la mémoire inexistant dans certains cas de figures
+* cache mal géré dans le graphe (on peut entendre le son associé dans un composant dans un autre)
+* les bot de git hub ne sont pas suffisant pour gérer les problèmes de sécurité
+* gérer un cloud local et faire des copies des sources avant chaque opération iomportante (exemple : génerer un exécutable du programme) - cette copie doit être déclenchée à la main par l'utilisateur.
+* gérer des boucles imbriquées graphiques de types différents peut être fastidieux. Penser à tous les types de boucles et leurs imbrications en recettes. Un graphe acyclique est censé être...acyclique. C'est un vrai point faible.
