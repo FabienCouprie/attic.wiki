@@ -290,3 +290,23 @@ That last point is a contradiction and theoretical. Since these products often g
 1.  Use the framework for rapid prototypes in self-contained environments.
 1.  Test new components (custom-built features) if needed.
 1.  The prototype becomes the context for the final product. 
+
+
+Additional Notes
+
+• When working this way, remember to regularly ask the model if anything important has been overlooked in the features, by providing an example that is already implemented.
+• Add an insistent request for optimization for each feature and for the application as a whole.
+• Build the graphical and reporting features first; they will be useful during testing.
+• The wider the universe in terms of the number of functions, the better the quality. The program uses already established functions to self-correct and ensure overall consistency.
+• Add a RAM consumption indicator to the interface right away.
+• Giving directives via prompts is a mistake most of the time. Formalizing rules of conduct to be reactivated through specific documentation—and a test whenever a similar case arises—is a reliable solution. In other words, documentation that is recalled by a program in a specific case via a trigger. It is up to us to express it clearly and record it in an operating manual.
+Example: as soon as manual drafting is required, write it in a functional, sober, professional style, with text spaced out by paragraphs and containing validated and verifiable scientific references. Write a program that will reactivate this rule right after a request for a manual or a manual modification appears. Otherwise, poetic commentary or intermediate thoughts will end up in the user manuals.
+• Probably the most important sentence of this project was said by Claude 3.5 Sonnet: "Everything that ends up as an option identifier in a saved project is a nomenclature, since renaming or reordering it silently breaks someone's project." I question the living registry.
+Ultimately, a global overhaul is necessary, along with several recommendations:
+• Poorly managed cache.
+• Useless repetition of a function X times within a component (one is enough).
+• Non-existent memory release in certain scenarios.
+• Poorly managed cache in the graph (the sound associated with a component can be heard in another).
+• GitHub bots are not enough to manage security and dependency issues.
+• Manage a local cloud and make copies of the source code before every major operation (e.g., generating a program executable). This copy must be triggered manually by the user.
+• Managing nested graphical loops of different types can be tedious. Map out all types of loops and their nesting as recipes. An acyclic graph is supposed to be... acyclic. This is a real weak point.
