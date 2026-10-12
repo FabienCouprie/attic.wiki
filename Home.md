@@ -4,7 +4,10 @@ This software is a sound processing playground, a sonic lab. It is based on the 
 Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy around 1G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some areheavy, so just be patient. It's only the first time. It is particularly the case with the Whisper component. You can use the software without them at all. It is only 10 components among 200.
 
 
-https://github.com/user-attachments/assets/377c974e-a2e7-4f4d-b4bd-afa271967e29
+
+
+https://github.com/user-attachments/assets/7e078b1b-ea49-488e-9a01-986982da8add
+
 
 
 
