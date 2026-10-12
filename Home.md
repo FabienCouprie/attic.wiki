@@ -10,8 +10,6 @@ https://github.com/user-attachments/assets/377c974e-a2e7-4f4d-b4bd-afa271967e29
 
 setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.0.2/Attic-Setup-5.0.2.exe)
 
-<img width="824" height="354" alt="image" src="https://github.com/user-attachments/assets/4667cd71-4980-40e5-9de4-be6f5ba93079" />
-
 
 Some sounds produced : 
 1. [airplane.mp3](https://github.com/user-attachments/files/30341049/airplane.mp3)
