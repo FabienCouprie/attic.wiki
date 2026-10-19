@@ -7,7 +7,7 @@ This software is a sound processing playground, a sonic lab. It is based on the 
 Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy around 1G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some are heavy, so just be patient. It's only the first time. It is particularly the case with the Whisper component. You can use the software without them at all. It is only 10 components among more than 480.
 
 
-setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.0.3/Attic-Setup-5.0.3.exe)
+setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.0.4/Attic-Setup-5.0.4.exe)
 
 
 Some sounds produced : 
