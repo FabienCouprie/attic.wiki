@@ -11,7 +11,9 @@ Warning : some AI LLM are embarked in the software, this is the reason why it's 
 # Warning 
 
 
-Regarding AI generators, they are designed to run on a standard machine with a standard graphics card as well. So do not expect anything extraordinary. But everything is built to scale up quickly if you have a more powerful machine. Connect a LLM for coding (Claude 3.5 Opus or Kimi 1.3, for example) and have it read the documentation at the root of the project. **Then, ask it to adapt the desired component to your machine to achieve the best possible rendering quality.**
+Regarding AI generators and downloadable assets, they are designed to run on a standard machine with a standard graphics card as well. So do not expect anything extraordinary. 
+**But : **
+Everything is built to scale up quickly if you have a more powerful machine. Connect a LLM for coding (Claude 5.5 Opus or Kimi 3.1, for example) and have it read the documentation at the root of the project. **Then, ask it to adapt the desired component to your machine to achieve the best possible rendering quality.**
 
 
 
