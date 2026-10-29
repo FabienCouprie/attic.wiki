@@ -16,6 +16,8 @@ Regarding AI generators and downloadable assets, they are designed to run on a s
 Everything is built to scale up quickly if you have a more powerful machine. Connect a LLM for coding (Claude 5.5 Opus or Kimi 3.1, for example) and have it read the documentation at the root of the project. **Then, ask it to adapt the desired component to your machine to achieve the best possible rendering quality.**
 
 
+***
+
 
 setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.0/Attic-Setup-5.1.0.exe)
 
