@@ -60,6 +60,10 @@ Or, you can use the "random slice" component.
 
 <img width="298" height="231" alt="image" src="https://github.com/user-attachments/assets/46130ede-53be-4360-8072-d0f5fd929e4b" />
 
+Or use the "Neuronal PCA" node with 5 axes parameters and convert your track into a sound fog.
+
+Or even convert it into a midi file flattening nuances with the "Midi transcriber" with the Polyphonic parameter.
+
 # Use case 7
 
 **Building random AI musical generator scripts**
