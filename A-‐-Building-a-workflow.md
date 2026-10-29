@@ -1,3 +1,7 @@
+https://github.com/user-attachments/assets/8125fd53-89f0-40cd-8a1b-e101e54cf4ff
+
+
+
 1 - Just drag and drop your first component from the inputs menu. Here you have the audio input. It means bring one of your mp3 in the system. Charge the file from the component.
 2 - Then drag and drop the second component and  drag a connection from the green output dot to the green input dot of the second.
 3 - Then click on the run of the second component
