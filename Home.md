@@ -1,11 +1,8 @@
 Welcome to the attic wiki!
-
-https://github.com/user-attachments/assets/7e078b1b-ea49-488e-9a01-986982da8add
-
-Building a workflow :
 https://github.com/user-attachments/assets/8125fd53-89f0-40cd-8a1b-e101e54cf4ff
 
-
+Building a workflow :
+https://github.com/user-attachments/assets/7e078b1b-ea49-488e-9a01-986982da8add
 
 
 This software is a sound processing playground, a sonic lab. It is based on the principle of visual programming, meaning no code is required—users arrange function components on a palette directly by drag and drop. It is intended to blend sound functions that are dispersed among different open source tools and make them communicate. We have now more than 500 different components included in the software. The only rule is to find a way to create something that sounds good to you by arranging and connecting blocks.
