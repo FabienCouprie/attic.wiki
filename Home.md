@@ -8,6 +8,12 @@ https://github.com/user-attachments/assets/7e078b1b-ea49-488e-9a01-986982da8add
 This software is a sound processing playground, a sonic lab. It is based on the principle of visual programming, meaning no code is required—users arrange function components on a palette directly by drag and drop. It is intended to blend sound functions that are dispersed among different open source tools and make them communicate. We have now more than 500 different components included in the software. The only rule is to find a way to create something that sounds good to you by arranging and connecting blocks.
 Warning : some AI LLM are embarked in the software, this is the reason why it's a kind of heavy around 1G, some others are uploaded from hugging face with the first use of the corresponding components and then will be available on demand. Some are heavy, so just be patient. It's only the first time. It is particularly the case with the Whisper component. You can use the software without them at all.
 
+# Warning 
+
+
+Regarding AI generators, they are designed to run on a standard machine with a standard graphics card as well. So do not expect anything extraordinary. But everything is built to scale up quickly if you have a more powerful machine. Connect a LLM for coding (Claude 3.5 Opus or Kimi 1.3, for example) and have it read the documentation at the root of the project. **Then, ask it to adapt the desired component to your machine to achieve the best possible rendering quality.**
+
+
 
 setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.0/Attic-Setup-5.1.0.exe)
 
