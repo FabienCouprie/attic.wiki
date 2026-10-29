@@ -15,7 +15,6 @@ Regarding AI generators and downloadable assets, they are designed to run on a s
 **But :**
 Everything is built to scale up quickly if you have a more powerful machine. Connect a LLM for coding (Claude 5.5 Opus or Kimi 3.1, for example) and have it read the documentation at the root of the project. **Then, ask it to adapt the desired component to your machine to achieve the best possible rendering quality.**
 
-
 ***
 
 
@@ -30,6 +29,19 @@ Some sounds produced :
 Models are downloaded independently via the interface for a fully functional application.
 
 <img width="705" height="642" alt="image" src="https://github.com/user-attachments/assets/f11d2d7b-c66c-44d0-9cb6-4ac0a9af8477" />
+
+# Starting 
+
+The best way to learn is to start by doing simple things. For example, drag and drop a sound file or a song onto the palette, then connect a "spaciousness" component to it and listen to the result.
+
+The software is equipped with an interface featuring a semantic layer. Connect your coding LLM to it, ask it questions, and have it generate examples on how to use a node.
+In the main menu (the top bar), you have an icon pointing to a repository of workflow examples.
+
+<img width="990" height="40" alt="image" src="https://github.com/user-attachments/assets/6a7c996f-9cdc-44f5-bbd0-a53ae2b5259e" />
+
+____
+
+
 
 # What is a component ?
 
