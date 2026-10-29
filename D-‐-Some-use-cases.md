@@ -32,7 +32,7 @@ Then we will use a « Melody sequencer » component  then chain it with a «�
 
 # Use case 5
 
-**My workflow is too big there are components everywhere !**
+**I want to build my own effect and keep it as a component !**
 
 
 Just click on components maintaining the Control key of your keyboard. Their borders will change their color.
