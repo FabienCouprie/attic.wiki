@@ -1,3 +1,9 @@
+# Cleaning a workflow using bubbles
+
+https://github.com/user-attachments/assets/644b30c4-a47e-45d7-8a30-081baa4d676c
+
+
+
 # The **loop component** 
 
 repeat the last component output n*
