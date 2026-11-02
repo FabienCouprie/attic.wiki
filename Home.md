@@ -1,6 +1,8 @@
 Welcome to the attic wiki!
 
-https://github.com/user-attachments/assets/7e078b1b-ea49-488e-9a01-986982da8add
+
+https://github.com/user-attachments/assets/c71b217b-5745-4372-8bed-aada66e05508
+
 
 
 
