@@ -20,7 +20,7 @@ Everything is built to scale up quickly if you have a more powerful machine. Con
 ***
 
 
-setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.0/Attic-Setup-5.1.0.exe)
+setup for windows here : [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.1/Attic-Setup-5.1.1.exe)
 
 
 Some sounds produced : 
