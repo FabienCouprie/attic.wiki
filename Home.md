@@ -21,8 +21,9 @@ Everything is built to scale up quickly if you have a more powerful machine. Con
 
 
 setup : 
-[Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.1/Attic-Setup-5.1.1.exe)
-[Linux appimage](https://github.com/FabienCouprie/attic/releases/download/v5.1.2/Attic-5.1.2-x86_64.AppImage)
+* [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.1/Attic-Setup-5.1.1.exe)
+
+* [Linux appimage](https://github.com/FabienCouprie/attic/releases/download/v5.1.2/Attic-5.1.2-x86_64.AppImage)
 
 Some sounds produced : 
 1. [airplane.mp3](https://github.com/user-attachments/files/30341049/airplane.mp3)
