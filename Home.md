@@ -23,7 +23,7 @@ Everything is built to scale up quickly if you have a more powerful machine. Con
 setup : 
 * [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.3/Attic-Setup-5.1.3.exe)
 
-* [Linux appimage](https://github.com/FabienCouprie/attic/releases/download/v5.1.3/Attic-5.1.3-x86_64.AppImage)
+* [Linux appimage](https://github.com/FabienCouprie/attic/releases/download/v5.1.3/Attic-5.1.3-x86_64.AppImage) -> right click -> properties -> authorize execution as a program before double click.
 
 Some sounds produced : 
 1. [airplane.mp3](https://github.com/user-attachments/files/30341049/airplane.mp3)
