@@ -21,7 +21,7 @@ Everything is built to scale up quickly if you have a more powerful machine. Con
 
 
 setup : 
-* [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.1/Attic-Setup-5.1.1.exe)
+* [Windows installer](https://github.com/FabienCouprie/attic/releases/download/v5.1.3/Attic-Setup-5.1.3.exe)
 
 * [Linux appimage](https://github.com/FabienCouprie/attic/releases/download/v5.1.2/Attic-5.1.2-x86_64.AppImage)
 
